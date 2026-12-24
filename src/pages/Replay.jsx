@@ -1,7 +1,7 @@
 // src/pages/Replay.jsx
 // Bar replay: step through 1-second candles, play/pause, change speed,
 // and journal the trade you would have taken at any moment.
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Play,
   Pause,
@@ -120,12 +120,7 @@ export default function Replay({ currentAccount }) {
     };
   }, [isPlaying, speed, candles.length]);
 
-  useEffect(() => {
-    document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
-  }, []);
-
-  const handleKey = (e) => {
+  const handleKey = useCallback((e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
     if (e.code === "Space") {
       e.preventDefault();
@@ -135,7 +130,12 @@ export default function Replay({ currentAccount }) {
     } else if (e.code === "ArrowLeft") {
       setIndex((i) => Math.max(0, i - 1));
     }
-  };
+  }, [candles.length]);
+
+  useEffect(() => {
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [handleKey]);
 
   const current = candles.length ? candles[index] : null;
   const progress = candles.length ? ((index + 1) / candles.length) * 100 : 0;

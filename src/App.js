@@ -1,6 +1,6 @@
 import useIsMobile from "./hooks/useIsMobile";
 import BottomNav from "./components/ui/BottomNav";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense, lazy } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -11,28 +11,6 @@ import {
 import { ThemeProvider } from "./Theme-provider";
 import Sidebar from "./components/ui/Sidebar";
 import Topbar from "./components/ui/Topbar";
-import Dashboard from "./pages/Dashboard";
-import DailyJournal from "./pages/DailyJournal";
-import Trades from "./pages/Trades";
-import Playbooks from "./pages/Playbooks";
-import Notebook from "./pages/Notebook";
-import Reports from "./pages/Reports";
-import Challenges from "./pages/Challenges";
-import MentorMode from "./pages/MentorMode";
-import SettingsPage from "./pages/SettingsPage";
-import Backtest from "./pages/Backtest";
-import Replay from "./pages/Replay";
-import Spaces from "./pages/Spaces";
-import Pricing from "./pages/Pricing";
-import AddTrade from "./components/ui/AddTrade";
-import QuantitativeAnalysis from "./pages/QuantitativeAnalysis";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Landing from "./pages/Landing";
-import AccountSelectionPage from "./pages/AccountSelectionPage";
-import AddAccountPage from "./pages/AddAccountPage";
-import CustomAccountPage from "./pages/CustomAccountPage";
-import MT5ConnectPage from "./pages/MT5ConnectPage";
 import { db, auth } from "./firebase";
 import { clearAccountData } from "./lib/firestoreData";
 import {
@@ -47,6 +25,39 @@ import {
   serverTimestamp,
   getDoc,
 } from "firebase/firestore";
+
+// Route-level code splitting: each page loads on first visit instead of
+// shipping every page in one bundle.
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const DailyJournal = lazy(() => import("./pages/DailyJournal"));
+const Trades = lazy(() => import("./pages/Trades"));
+const Playbooks = lazy(() => import("./pages/Playbooks"));
+const Notebook = lazy(() => import("./pages/Notebook"));
+const Reports = lazy(() => import("./pages/Reports"));
+const Challenges = lazy(() => import("./pages/Challenges"));
+const MentorMode = lazy(() => import("./pages/MentorMode"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const Backtest = lazy(() => import("./pages/Backtest"));
+const Replay = lazy(() => import("./pages/Replay"));
+const Spaces = lazy(() => import("./pages/Spaces"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const QuantitativeAnalysis = lazy(() => import("./pages/QuantitativeAnalysis"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Landing = lazy(() => import("./pages/Landing"));
+const AccountSelectionPage = lazy(() => import("./pages/AccountSelectionPage"));
+const AddAccountPage = lazy(() => import("./pages/AddAccountPage"));
+const CustomAccountPage = lazy(() => import("./pages/CustomAccountPage"));
+const MT5ConnectPage = lazy(() => import("./pages/MT5ConnectPage"));
+const AddTrade = lazy(() => import("./components/ui/AddTrade"));
+
+function PageFallback() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]" style={{ borderTopColor: "#6C47FF" }} />
+    </div>
+  );
+}
 
 // ────────────────────────────────────────────────
 // Shared look (Tradezella-style – same palette as Dashboard / Journal / Sidebar)
@@ -481,6 +492,7 @@ function AppContent() {
                     paddingBottom: isMobile ? "calc(4.5rem + env(safe-area-inset-bottom))" : undefined,
                   }}
                 >
+                  <Suspense fallback={<PageFallback />}>
                   <Routes>
                     <Route path="/dashboard" element={<Dashboard currentAccount={currentAccount} />} />
                     <Route path="/journal" element={<DailyJournal currentAccount={currentAccount} />} />
@@ -504,6 +516,7 @@ function AppContent() {
                     <Route path="/add-trade/mt5" element={<MT5ConnectPage />} />
                     <Route path="*" element={<Dashboard currentAccount={currentAccount} />} />
                   </Routes>
+                  </Suspense>
                 </div>
               </main>
             </div>
@@ -513,12 +526,14 @@ function AppContent() {
           </div>
         </>
       ) : (
+        <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="*" element={<Landing />} />
         </Routes>
+        </Suspense>
       )}
     </div>
   );

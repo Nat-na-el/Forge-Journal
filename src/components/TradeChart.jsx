@@ -201,7 +201,7 @@ export default function TradeChart({
   }, [canPlot, entryTime, exitTime, intervalKey, trade?.pair, demo, attempt, intervalMs]);
 
   const data = result.data;
-  const candles = data?.candles || [];
+  const candles = useMemo(() => data?.candles || [], [data]);
 
   const geometry = useMemo(() => {
     if (!canPlot || !box.w) return null;

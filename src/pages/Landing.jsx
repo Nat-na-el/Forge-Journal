@@ -7,41 +7,20 @@ import {
   BarChart3,
   BookOpen,
   LineChart,
-  Zap,
   ArrowRight,
   TrendingUp,
   Target,
   ShieldCheck,
-  Calendar,
   Brain,
   Trophy,
   Users,
   Globe,
-  Lock,
-  Sparkles,
   CheckCircle2,
-  Star,
-  DollarSign,
-  Clock,
   Infinity,
   ChevronRight,
   ChartLine,
   NotebookPen,
-  Lightbulb,
-  Mail,
-  MessageSquare,
-  Twitter,
-  Linkedin,
-  Github,
-  BarChart2,
-  MessageCircle,
-  Briefcase,
-  Heart,
-  Phone,
-  MapPin,
-  Facebook,
-  Instagram,
-  Youtube
+  Github
 } from 'lucide-react';
 
 const fadeInUp = {
@@ -52,6 +31,8 @@ const fadeInUp = {
     transition: { duration: 0.7, ease: "easeOut" }
   }
 };
+
+const HIGHLIGHT_COUNT = 4;
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -67,15 +48,15 @@ const staggerContainer = {
 export default function Landing() {
   const navigate = useNavigate();
   const [isLoaded, setIsLoaded] = useState(false);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [activeHighlight, setActiveHighlight] = useState(0);
 
   useEffect(() => {
     // Simulate loading for smooth entrance animation
     setTimeout(() => setIsLoaded(true), 300);
   
-    // Auto-rotate testimonials
+    // Auto-rotate highlights
     const interval = setInterval(() => {
-      setActiveTestimonial(prev => (prev + 1) % testimonials.length);
+      setActiveHighlight(prev => (prev + 1) % HIGHLIGHT_COUNT);
     }, 6000);
   
     // Initialize flipping counter logic (adapted from CodePen)
@@ -90,7 +71,7 @@ export default function Landing() {
       this.build(selector);
   
       this.DOM.scope.addEventListener('transitionend', e => {
-        if (e.pseudoElement === "::before" && e.propertyName == 'margin-top') {
+        if (e.pseudoElement === "::before" && e.propertyName === 'margin-top') {
           e.target.classList.remove('blur');
         }
       });
@@ -100,7 +81,7 @@ export default function Landing() {
 
     Counter.prototype = {
       build: function(selector) {
-        var scopeElm = typeof selector == 'string'
+        var scopeElm = typeof selector === 'string'
               ? document.querySelector(selector)
               : selector
                 ? selector
@@ -116,18 +97,17 @@ export default function Landing() {
       },
   
       count: function(newVal) {
-        var countTo, className,
-            settings = this.settings,
+        var countTo, settings = this.settings,
             digitsElms = this.DOM.digits;
         this.value = newVal || this.DOM.scope.dataset.value | 0;
         if (!this.value) return;
         countTo = (this.value + '').split('');
-        if (settings.direction == 'rtl') {
+        if (settings.direction === 'rtl') {
           countTo = countTo.reverse();
           digitsElms = [].slice.call(digitsElms).reverse();
         }
         digitsElms.forEach(function(item, i) {
-          if (+item.dataset.value != countTo[i] && countTo[i] >= 0) {
+          if (+item.dataset.value !== Number(countTo[i]) && countTo[i] >= 0) {
             setTimeout(function(j) {
               var diff = Math.abs(countTo[j] - +item.dataset.value);
               item.dataset.value = countTo[j];
@@ -162,63 +142,55 @@ export default function Landing() {
     {
       icon: <BarChart3 className="w-8 h-8 text-blue-600 dark:text-cyan-400" />,
       title: "Precision Trade Tracking",
-      description: "Log trades in seconds: entry/exit, size, fees, tags, screenshots, broker sync or CSV import. Track multiple accounts, strategies, and instruments with zero hassle."
+      description: "Log trades in seconds: entry/exit, size, fees, tags and screenshots — manually, by CSV import, or synced from MT5. Multiple accounts included."
     },
     {
       icon: <LineChart className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />,
-      title: "60+ Performance Reports",
-      description: "Win rate by setup/time/day, expectancy, profit factor, R multiples distribution, Monte Carlo simulations, equity curves, correlation matrices – all interactive and exportable."
+      title: "Performance Reports",
+      description: "Win rate, profit factor, expectancy, equity curve, calendar P&L and per-pair breakdowns from your own trades — with CSV export."
     },
     {
       icon: <NotebookPen className="w-8 h-8 text-purple-600 dark:text-purple-400" />,
-      title: "AI-Powered Journaling",
-      description: "Auto-generate post-trade analysis with AI. Get sentiment scoring, pattern detection, and personalized coaching. Journal templates for psychology, risk, and strategy reviews."
+      title: "Day View Journaling",
+      description: "A calendar Day View with preparation and end-of-day recap templates, session logs, notes and screenshots for every trading day."
     },
     {
       icon: <ChartLine className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />,
-      title: "Advanced Backtesting",
-      description: "Backtest strategies with walk-forward optimization, Monte Carlo robustness testing, multi-timeframe analysis, and portfolio correlation. Import custom data or use 20+ built-in datasets."
+      title: "Backtest & Replay",
+      description: "Replay historical candles bar by bar and log backtest trades into the same journal, so practice and live results sit side by side."
     },
     {
       icon: <Target className="w-8 h-8 text-amber-600 dark:text-amber-400" />,
       title: "Goal Tracking System",
-      description: "Set smart trading goals with progress tracking, milestone rewards, and AI reminders. Track drawdown limits, consistency streaks, and custom KPIs with visual dashboards."
+      description: "Set challenges for streaks, win rate, discipline and profit, and watch progress update automatically from your logged trades."
     },
     {
       icon: <Users className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />,
-      title: "Community Challenges",
-      description: "Join monthly trading challenges with leaderboards, peer reviews, and prizes. Compete in prop firm simulations, risk management marathons, or consistency streaks."
+      title: "Playbooks & Community",
+      description: "Write your setups as playbooks with rule checklists, tick them off per trade, and share ideas with other traders in Spaces."
     }
   ];
 
-  const testimonials = [
+  const highlights = [
     {
-      name: "Alex Chen",
-      role: "Full-Time Forex Trader",
-      image: "https://randomuser.me/api/portraits/men/32.jpg",
-      content: "Forgex transformed my trading. The AI journal insights alone doubled my win rate in 3 months. It's like having a 24/7 mentor analyzing every move.",
-      rating: 5
+      title: "Built around prop-firm rules",
+      role: "Daily loss, max drawdown, consistency",
+      content: "Track the numbers prop firms actually judge you on — daily P&L, best-day share, drawdown and streaks — before they become a breach."
     },
     {
-      name: "Sarah Thompson",
-      role: "Crypto Swing Trader",
-      image: "https://randomuser.me/api/portraits/women/44.jpg",
-      content: "The backtesting suite is unreal. I optimized my strategy and went from breakeven to 28% monthly returns. Privacy focus is perfect for serious traders.",
-      rating: 5
+      title: "Playbook rule checklists",
+      role: "Discipline you can measure",
+      content: "Every trade can snapshot the rules you followed or broke, so your review shows whether the loss was the market or the execution."
     },
     {
-      name: "Michael Rodriguez",
-      role: "Stock Options Trader",
-      image: "https://randomuser.me/api/portraits/men/75.jpg",
-      content: "Multi-account tracking saved me hours every week. The performance reports are more detailed than my broker's platform. Absolute game-changer.",
-      rating: 5
+      title: "MT5 sync and CSV import",
+      role: "No double entry",
+      content: "Connect a MetaTrader 5 account with a read-only investor password, or import a CSV — re-importing the same file will not duplicate trades."
     },
     {
-      name: "Emily Patel",
-      role: "Futures Day Trader",
-      image: "https://randomuser.me/api/portraits/women/65.jpg",
-      content: "The psychology journaling with AI sentiment analysis helped me conquer emotional trading. Now I'm consistently profitable after years of struggle.",
-      rating: 5
+      title: "An AI mentor grounded in your data",
+      role: "Coaching from your journal",
+      content: "Ask for a review and the mentor answers from your real win rate, profit factor and habits — not generic advice."
     }
   ];
 
@@ -228,12 +200,10 @@ export default function Landing() {
       price: 0,
       period: "forever",
       features: [
-        "Basic trade logging",
-        "5 performance reports",
-        "Single account tracking",
-        "Community challenges",
-        "Standard journaling",
-        "CSV export"
+        "Trade logging and Day View",
+        "Dashboard and reports",
+        "Playbooks and notebook",
+        "CSV import and export"
       ],
       buttonText: "Get Started Free",
       buttonVariant: "outline",
@@ -241,40 +211,32 @@ export default function Landing() {
     },
     {
       name: "Pro",
-      price: 19,
+      price: 35,
       period: "month",
       features: [
-        "Unlimited trade logging",
-        "60+ advanced reports",
+        "Everything in Starter",
         "Multi-account tracking",
-        "AI-powered insights",
-        "Advanced backtesting",
-        "Priority support",
-        "Custom dashboards",
-        "Broker integration"
+        "MT5 account sync",
+        "AI mentor coaching"
       ],
-      buttonText: "Start Free Trial",
+      buttonText: "Start with Pro",
       buttonVariant: "default",
       popular: true,
       buttonAction: () => navigate('/register')
     },
     {
-      name: "Elite",
-      price: 49,
+      name: "Ultra",
+      price: 99,
       period: "month",
       features: [
         "Everything in Pro",
-        "Unlimited backtests",
-        "AI strategy optimizer",
-        "Personal AI coach",
-        "Team collaboration",
-        "Custom API access",
-        "White-label reports",
-        "Dedicated account manager"
+        "Backtest and replay tools",
+        "Challenges and Spaces",
+        "Priority support"
       ],
-      buttonText: "Contact Sales",
+      buttonText: "Start with Ultra",
       buttonVariant: "default",
-      buttonAction: () => window.location.href = 'mailto:sales@forgex.com'
+      buttonAction: () => navigate('/register')
     }
   ];
 
@@ -282,25 +244,25 @@ export default function Landing() {
     {
       step: 1,
       title: "Log Your Trades",
-      description: "Record every detail in seconds. Add screenshots, emotions, and market conditions.",
+      description: "Record entry, exit, size, fees, tags and screenshots — or sync from MT5.",
       icon: <BookOpen className="w-12 h-12 text-blue-500" />
     },
     {
       step: 2,
-      title: "AI Analysis",
-      description: "Get instant insights on patterns, mistakes, and optimization opportunities.",
+      title: "See Your Numbers",
+      description: "See win rate, profit factor, streaks and your best and worst pairs update from your trades.",
       icon: <Brain className="w-12 h-12 text-purple-500" />
     },
     {
       step: 3,
       title: "Track Progress",
-      description: "Watch your performance improve with detailed reports and goal tracking.",
+      description: "Review each day in the Day View and track challenges against your prop-firm limits.",
       icon: <TrendingUp className="w-12 h-12 text-green-500" />
     },
     {
       step: 4,
-      title: "Level Up",
-      description: "Join challenges, get coaching, and become consistently profitable.",
+      title: "Trade Your Playbook",
+      description: "Follow your rule checklists, ask the AI mentor for a review, and repeat what works.",
       icon: <Trophy className="w-12 h-12 text-yellow-500" />
     }
   ];
@@ -308,27 +270,27 @@ export default function Landing() {
   const faqs = [
     {
       question: "How secure is my trading data?",
-      answer: "Forgex uses bank-grade encryption and never shares your data. All analysis happens on-device or in our secure cloud with zero human access."
+      answer: "Your journal is stored in Firebase under your own account, protected by security rules so only you can read or write it. MT5 connections use a read-only investor password — never your master password."
     },
     {
       question: "Can I import my existing trades?",
-      answer: "Yes! Import from CSV, MT4/5 reports, TradingView, or direct broker sync for supported platforms."
+      answer: "Yes. Import from CSV (including semicolon-delimited broker exports) or sync a MetaTrader 5 account. Re-importing the same CSV will not create duplicates."
     },
     {
-      question: "Is AI really useful for trading?",
-      answer: "Absolutely. Our AI detects hidden patterns in your trades that humans often miss, like time-of-day biases or correlated mistakes."
+      question: "What does the AI mentor do?",
+      answer: "It reviews your logged trades — win rate, profit factor, risk habits, best and worst pairs — and suggests concrete process changes. It is a coach, not a signal service, and it never tells you what to buy or sell."
     },
     {
-      question: "What markets does Forgex support?",
-      answer: "All markets: Forex, stocks, crypto, futures, options, CFDs, and custom instruments."
+      question: "What markets does Forge Journal support?",
+      answer: "Anything you can log: forex, indices, metals, crypto, stocks and futures. MT5 sync covers brokers on MetaTrader 5."
     },
     {
-      question: "Can I use Forgex on mobile?",
-      answer: "Yes! Fully responsive web app with PWA support. Native apps coming soon."
+      question: "Can I use Forge Journal on mobile?",
+      answer: "Yes, the web app is responsive and works in a phone browser. There is no native app yet."
     },
     {
       question: "What's the cancellation policy?",
-      answer: "Cancel anytime. No contracts. Get a pro-rated refund for annual plans."
+      answer: "Paid plans are monthly with no contract. You can cancel anytime and keep access until the end of the billing period."
     }
   ];
 
@@ -377,18 +339,18 @@ export default function Landing() {
               Master Your Trades
               <br />
               <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-                Become Profitable
+                Know Your Edge
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto lg:mx-0">
-              The AI-powered trading journal that turns data into edge. Track, analyze, and optimize your performance like never before.
+              The trading journal for prop-firm traders. Track every trade, review every day, and see exactly where your edge — and your leaks — are.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button
                 onClick={() => navigate('/register')}
                 className="group h-14 px-8 text-lg font-bold bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 transition-all duration-300 rounded-xl shadow-lg shadow-blue-900/30"
               >
-                Start Free Trial
+                Start Free
                 <ChevronRight className="ml-2 h-6 w-6 group-hover:translate-x-1 transition-transform" />
               </Button>
               <Button
@@ -402,22 +364,23 @@ export default function Landing() {
             <div className="mt-10 flex justify-center lg:justify-start gap-6 text-sm text-gray-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-green-400" />
-                <span>Bank-Grade Security</span>
+                <span>Your data stays yours</span>
               </div>
               <div className="flex items-center gap-2">
                 <Infinity className="h-5 w-5 text-blue-400" />
-                <span>Unlimited Storage</span>
+                <span>MT5 sync + CSV import</span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="h-5 w-5 text-purple-400" />
-                <span>Works Everywhere</span>
+                <span>Works on phone and desktop</span>
               </div>
             </div>
           </motion.div>
           <motion.div variants={fadeInUp} className="lg:w-1/2 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-900/30 border border-white/10 p-4 backdrop-blur-sm bg-black/30">
-              {/* Mock Dashboard Preview */}
+              {/* Dashboard preview (illustrative numbers) */}
               <div className="space-y-4">
+                <div className="text-[11px] uppercase tracking-wide text-gray-500">Example dashboard</div>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="p-3 bg-black/40 rounded-xl">
                     <div className="text-sm text-gray-400">Win Rate</div>
@@ -460,10 +423,10 @@ export default function Landing() {
       >
         <div className="max-w-7xl mx-auto">
           <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-bold text-center mb-6">
-            Built for Winners
+            Built for Discipline
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-xl text-gray-300 text-center mb-16 max-w-3xl mx-auto">
-            Everything serious traders need. Nothing you don't. AI-powered tools that turn your data into real edge.
+            Everything a serious journal needs: trades, Day View, playbooks, reports, backtest, challenges and an AI mentor.
           </motion.p>
           <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
@@ -493,7 +456,7 @@ export default function Landing() {
       >
         <div className="max-w-7xl mx-auto">
           <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-bold text-center mb-16">
-            From Trader to Master in 4 Steps
+            How It Works
           </motion.h2>
           <div className="grid md:grid-cols-4 gap-8">
             {howItWorks.map((step, index) => (
@@ -521,7 +484,7 @@ export default function Landing() {
         </div>
       </motion.section>
 
-      {/* Testimonials */}
+      {/* Highlights */}
       <motion.section
         initial="hidden"
         whileInView="visible"
@@ -531,52 +494,42 @@ export default function Landing() {
       >
         <div className="max-w-7xl mx-auto text-center">
           <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-bold mb-16">
-            Traders Love Forgex
+            Why Forge Journal
           </motion.h2>
-          <div className="relative max-w-4xl mx-auto">
-            {testimonials.map((testimonial, index) => (
+          <div className="relative max-w-4xl mx-auto min-h-[260px]">
+            {highlights.map((highlight, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: index === activeTestimonial ? 1 : 0 }}
+                animate={{ opacity: index === activeHighlight ? 1 : 0 }}
                 transition={{ duration: 0.5 }}
                 className="absolute top-0 left-0 w-full"
+                style={{ pointerEvents: index === activeHighlight ? "auto" : "none" }}
               >
                 <div className="p-8 rounded-2xl bg-black/30 border border-white/10 backdrop-blur-md shadow-2xl">
                   <div className="flex justify-center mb-6">
-                    <div className="relative">
-                      <img
-                        src={testimonial.image}
-                        alt={testimonial.name}
-                        className="w-20 h-20 rounded-full shadow-lg"
-                      />
-                      <div className="absolute -bottom-2 -right-2 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full p-1 shadow-md">
-                        <CheckCircle2 className="h-4 w-4 text-white" />
-                      </div>
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center">
+                      <BookOpen className="h-8 w-8 text-white" />
                     </div>
                   </div>
-                  <div className="flex justify-center mb-4">
-                    {Array(5).fill(0).map((_, i) => (
-                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-lg text-gray-200 mb-6 italic">"{testimonial.content}"</p>
-                  <div className="text-sm font-semibold">{testimonial.name}</div>
-                  <div className="text-sm text-gray-400">{testimonial.role}</div>
+                  <p className="text-lg text-gray-200 mb-6">{highlight.content}</p>
+                  <div className="text-sm font-semibold">{highlight.title}</div>
+                  <div className="text-sm text-gray-400">{highlight.role}</div>
                 </div>
               </motion.div>
             ))}
-            <div className="flex justify-center gap-2 mt-8">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveTestimonial(index)}
-                  className={`h-2 w-2 rounded-full transition-all ${
-                    index === activeTestimonial ? "bg-blue-500 w-6" : "bg-gray-600"
-                  }`}
-                />
-              ))}
-            </div>
+          </div>
+          <div className="flex justify-center gap-2 mt-8">
+            {highlights.map((_, index) => (
+              <button
+                key={index}
+                aria-label={`Show highlight ${index + 1}`}
+                onClick={() => setActiveHighlight(index)}
+                className={`h-2 rounded-full transition-all ${
+                  index === activeHighlight ? "bg-blue-500 w-6" : "bg-gray-600 w-2"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </motion.section>
@@ -636,7 +589,7 @@ export default function Landing() {
               </motion.div>
             ))}
           </div>
-          <p className="mt-12 text-sm text-gray-500">* 14-day money-back guarantee. Cancel anytime.</p>
+          <p className="mt-12 text-sm text-gray-500">Monthly plans, no contract. Cancel anytime.</p>
         </div>
       </motion.section>
 
@@ -681,17 +634,17 @@ export default function Landing() {
         <div className="max-w-4xl mx-auto relative">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 blur-3xl rounded-full opacity-50"></div>
           <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-bold mb-6 relative">
-            Ready to Level Up Your Trading?
+            Ready to Journal Properly?
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-xl text-gray-300 mb-12 relative">
-            Join thousands of profitable traders. Start your free trial today.
+            Start free, log your first trades today, and upgrade only if you need more.
           </motion.p>
           <motion.div variants={fadeInUp} className="flex justify-center gap-4 relative">
             <Button
               onClick={() => navigate('/register')}
               className="group h-14 px-10 text-lg font-bold bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 transition-all duration-300 rounded-xl shadow-lg shadow-blue-900/30"
             >
-              Start Free Trial
+              Start Free
               <ChevronRight className="ml-2 h-6 w-6 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button
@@ -714,121 +667,46 @@ export default function Landing() {
         variants={staggerContainer}
         className="py-24 px-6 relative z-10"
       >
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-          <div>
-            <h2 className="text-4xl font-bold mb-6">Get in Touch</h2>
-            <p className="text-gray-300 mb-8">Have questions? We're here to help. Reach out anytime.</p>
-            <div className="space-y-6 text-sm">
-              <div className="flex items-center gap-4">
-                <Mail className="h-5 w-5 text-blue-400" />
-                <a href="mailto:support@forgex.com" className="hover:text-white">support@forgex.com</a>
-              </div>
-              <div className="flex items-center gap-4">
-                <Phone className="h-5 w-5 text-blue-400" />
-                <span>+1 (555) 123-4567</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <MapPin className="h-5 w-5 text-blue-400" />
-                <span>San Francisco, CA</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <MessageCircle className="h-5 w-5 text-blue-400" />
-                <a href="/discord" className="hover:text-white">Join our Discord</a>
-              </div>
-            </div>
-          </div>
-          <motion.form variants={fadeInUp} className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium mb-2">Name</label>
-              <input
-                type="text"
-                className="w-full p-4 bg-black/30 border border-white/10 rounded-xl focus:border-blue-500 outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">Email</label>
-              <input
-                type="email"
-                className="w-full p-4 bg-black/30 border border-white/10 rounded-xl focus:border-blue-500 outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">Message</label>
-              <textarea
-                rows={6}
-                className="w-full p-4 bg-black/30 border border-white/10 rounded-xl focus:border-blue-500 outline-none resize-none"
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              className="w-full py-5 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl text-lg font-bold hover:opacity-90 transition-opacity"
-            >
-              Send Message
-            </button>
-          </motion.form>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6">Get in Touch</h2>
+          <p className="text-gray-300 mb-8">
+            Forge Journal is built in the open. Questions, bugs and feature
+            requests are welcome on GitHub.
+          </p>
+          <a
+            href="https://github.com/Nat-na-el/Forge-Journal/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 transition-colors font-semibold"
+          >
+            <Github className="h-5 w-5" />
+            Open an issue on GitHub
+          </a>
         </div>
       </motion.section>
 
-      {/* Professional Footer */}
-      <footer className="py-16 px-6 bg-black text-gray-400 border-t border-gray-800 relative z-10">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-5 gap-12 text-center md:text-left">
-          <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center justify-center md:justify-start gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg">
-                F
-              </div>
-              <span className="text-2xl font-bold text-white">Forgex</span>
+      {/* Footer */}
+      <footer className="py-12 px-6 bg-black text-gray-400 border-t border-gray-800 relative z-10">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-white font-bold text-2xl">
+              F
             </div>
-            <p className="text-sm mb-6">The ultimate trading journal for serious traders. Private, powerful, and performance-driven.</p>
-            <div className="flex justify-center md:justify-start gap-4">
-              <a href="https://twitter.com/forgex" className="hover:text-white"><Twitter className="h-5 w-5" /></a>
-              <a href="https://linkedin.com/company/forgex" className="hover:text-white"><Linkedin className="h-5 w-5" /></a>
-              <a href="https://github.com/forgex" className="hover:text-white"><Github className="h-5 w-5" /></a>
-              <a href="#" className="hover:text-white"><Facebook className="h-5 w-5" /></a>
-              <a href="#" className="hover:text-white"><Instagram className="h-5 w-5" /></a>
-              <a href="#" className="hover:text-white"><Youtube className="h-5 w-5" /></a>
-            </div>
+            <span className="text-xl font-bold text-white">Forge Journal</span>
           </div>
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Product</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
-              <li><a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a></li>
-              <li><a href="/pricing" className="hover:text-white transition-colors">Pricing</a></li>
-              <li><a href="/blog" className="hover:text-white transition-colors">Blog</a></li>
-              <li><a href="/changelog" className="hover:text-white transition-colors">Changelog</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Company</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="/about" className="hover:text-white transition-colors">About Us</a></li>
-              <li><a href="/careers" className="hover:text-white transition-colors">Careers</a></li>
-              <li><a href="/partners" className="hover:text-white transition-colors">Partners</a></li>
-              <li><a href="/contact" className="hover:text-white transition-colors">Contact</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Resources</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="/help" className="hover:text-white transition-colors">Help Center</a></li>
-              <li><a href="/faq" className="hover:text-white transition-colors">FAQ</a></li>
-              <li><a href="/status" className="hover:text-white transition-colors">Status</a></li>
-              <li><a href="/academy" className="hover:text-white transition-colors">Trading Academy</a></li>
-              <li><a href="/wall-of-love" className="hover:text-white transition-colors">Wall of Love</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Legal</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
-              <li><a href="/cookies" className="hover:text-white transition-colors">Cookie Policy</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto mt-12 pt-12 border-t border-gray-800 text-center text-sm">
-          © {new Date().getFullYear()} Forgex. All rights reserved. Made with discipline and caffeine by traders, for traders.
+          <nav className="flex gap-6">
+            <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
+            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+            <a
+              href="https://github.com/Nat-na-el/Forge-Journal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              GitHub
+            </a>
+          </nav>
+          <div>© {new Date().getFullYear()} Forge Journal</div>
         </div>
       </footer>
     </div>

@@ -1,5 +1,5 @@
 {
-  "name": "my-journal-app",
+  "name": "forge-journal",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -11,21 +11,16 @@
     "@radix-ui/react-tabs": "^1.1.1",
     "chart.js": "^4.5.0",
     "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "firebase": "^12.8.0",
     "firebase-admin": "^12.7.0",
     "lucide-react": "^0.453.0",
-    "react": "^18.2.0",
+    "react": "^18.3.1",
     "react-chartjs-2": "^5.3.0",
     "react-dom": "^18.3.1",
-    "react-firebase-hooks": "^5.1.1",
-    "react-hot-toast": "^2.6.0",
     "react-router-dom": "^7.13.0",
     "react-scripts": "^5.0.1",
-    "tailwind-merge": "^2.6.0",
-    "tailwindcss-animate": "^1.0.7",
-    "web-vitals": "^2.1.4"
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.20",
@@ -34,8 +29,8 @@
     "tailwindcss": "^3.4.14"
   },
   "engines": {
-    "node": "18.x",
-    "npm": "10.x"
+    "node": ">=18",
+    "npm": ">=10"
   },
   "scripts": {
     "start": "react-app-rewired start",
@@ -60,14 +55,15 @@
       "last 1 safari version"
     ]
   },
-  "description": "Tradeass is a program designed to help users journal while backtesting trading strategies.",
+  "description": "Forge Journal is a trading journal for prop-firm traders: log trades, review each day, follow playbook rules, sync MT5 and track prop-firm limits.",
   "main": "config-overrides.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Nat-na-el/Tradeas.git"
+    "url": "git+https://github.com/Nat-na-el/Forge-Journal.git"
   },
   "bugs": {
-    "url": "https://github.com/Nat-na-el/Tradeas/issues"
+    "url": "https://github.com/Nat-na-el/Forge-Journal/issues"
   },
-  "license": "ISC"
+  "license": "ISC",
+  "homepage": "https://forgejournal.netlify.app"
 }

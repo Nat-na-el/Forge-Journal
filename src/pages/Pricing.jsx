@@ -3,18 +3,12 @@
 // the stripe-checkout / stripe-session Netlify functions. When payments are
 // not configured, the Subscribe button opens a coming-soon dialog instead
 // of failing silently.
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  sendEmailVerification,
-  signOut,
-  updateProfile,
-} from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-import { useTheme } from "../Theme-provider";
 import useAccent from "../hooks/useAccent";
 import AccentPicker from "../components/ui/AccentPicker";
 import {
@@ -29,7 +23,6 @@ import {
   HEAD,
   DIVIDER,
   CARD,
-  FIELD,
   POS_T,
   FOCUS,
 } from "../lib/uiTokens";
@@ -101,9 +94,7 @@ const TIERS = [
 
 export default function Pricing() {
   const { accent, setAccent, ac } = useAccent();
-  const { theme } = useTheme();
   const navigate = useNavigate();
-  const isDark = theme === "dark";
 
   const [subscription, setSubscription] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -221,10 +212,6 @@ export default function Pricing() {
     subscription &&
     subscription.status === "active" &&
     (subscription.tier === "pro" || subscription.tier === "ultra");
-  const isUltra =
-    subscription &&
-    subscription.status === "active" &&
-    subscription.tier === "ultra";
   const currentTier = subscription
     ? TIERS.find((t) => t.id === subscription.tier)
     : TIERS[0];
@@ -249,6 +236,15 @@ export default function Pricing() {
           </div>
           <AccentPicker accent={accent} setAccent={setAccent} className="mr-1" />
         </div>
+
+        {error && (
+          <div className="mb-4 rounded-lg border border-[#f2556e]/40 bg-[#f2556e]/[0.06] px-4 py-3 text-xs font-medium text-[#d93a57] dark:text-[#ff6b86]">
+            {error}
+          </div>
+        )}
+        {loading && (
+          <p className={"mb-4 text-xs " + MUTED}>Loading your current plan…</p>
+        )}
 
         {/* Current subscription */}
         <Card className={CARD + " mb-5 p-0"}>

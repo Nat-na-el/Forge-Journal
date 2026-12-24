@@ -127,7 +127,7 @@ export default function AddTrade({ currentAccount }) {
       }
     };
     loadAccount();
-  }, [location.search, currentAccount?.id]);
+  }, [location.search, currentAccount]);
 
   const [form, setForm] = useState(emptyForm);
   const [tags, setTags] = useState([]);
