@@ -1,31 +1,30 @@
 // src/pages/Spaces.jsx
 // Community feed: share trade ideas and setups with other traders.
 // Posts are stored in a shared `spaces` collection so anyone can see them.
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   collection,
   getDocs,
   query,
   orderBy,
+  limit,
   serverTimestamp,
   addDoc,
   doc,
   updateDoc,
-  writeBatch,
+  arrayUnion,
+  arrayRemove,
+  increment,
 } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-import { useTheme } from "../Theme-provider";
 import useAccent from "../hooks/useAccent";
 import AccentPicker from "../components/ui/AccentPicker";
 import {
   Share2,
   ThumbsUp,
-  MessageCircle,
   User,
-  Clock,
-  Plus,
 } from "lucide-react";
 import {
   MUTED,
@@ -33,15 +32,12 @@ import {
   DIVIDER,
   CARD,
   FIELD,
-  POS_T,
 } from "../lib/uiTokens";
 
 const POSTS_PER_PAGE = 20;
 
 export default function Spaces({ currentAccount }) {
   const { accent, setAccent, ac } = useAccent();
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
 
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -58,7 +54,8 @@ export default function Spaces({ currentAccount }) {
       try {
         const q = query(
           collection(db, "spaces"),
-          orderBy("createdAt", "desc")
+          orderBy("createdAt", "desc"),
+          limit(POSTS_PER_PAGE)
         );
         const snap = await getDocs(q);
         if (!cancelled) {
@@ -83,17 +80,30 @@ export default function Spaces({ currentAccount }) {
   const createPost = async () => {
     const content = input.trim();
     if (!content || !user) return;
+    if (content.length > 280) {
+      setError("Posts are limited to 280 characters.");
+      return;
+    }
     setPosting(true);
     setError("");
     try {
-      await addDoc(collection(db, "spaces"), {
+      // Never publish the user's email as their display name.
+      const userName = user.displayName || "A trader";
+      const ref = await addDoc(collection(db, "spaces"), {
         content,
         userId,
-        userName: user.displayName || user.email || "A trader",
+        userName,
         createdAt: serverTimestamp(),
         likes: 0,
         likedBy: [],
       });
+      // Show the new post immediately instead of waiting for a refresh.
+      setPosts((prev) =>
+        [
+          { id: ref.id, content, userId, userName, createdAt: new Date(), likes: 0, likedBy: [] },
+          ...prev,
+        ].slice(0, POSTS_PER_PAGE)
+      );
       setInput("");
     } catch (err) {
       setError(err?.message || "Could not post. Try again.");
@@ -105,22 +115,17 @@ export default function Spaces({ currentAccount }) {
   const toggleLike = async (post) => {
     if (!user) return;
     const alreadyLiked = (post.likedBy || []).includes(userId);
-    setLiking(new Set([...liking, post.id]));
+    setLiking((prev) => new Set([...prev, post.id]));
     try {
       const postRef = doc(db, "spaces", post.id);
-      if (alreadyLiked) {
-        await updateDoc(postRef, {
-          likes: Math.max(0, (post.likes || 0) - 1),
-          likedBy: (post.likedBy || []).filter((id) => id !== userId),
-        });
-      } else {
-        await updateDoc(postRef, {
-          likes: (post.likes || 0) + 1,
-          likedBy: [...(post.likedBy || []), userId],
-        });
-      }
-      // Optimistically refresh
-      setPosts(posts.map((p) => {
+      // Atomic updates so concurrent likes don't overwrite each other.
+      await updateDoc(
+        postRef,
+        alreadyLiked
+          ? { likes: increment(-1), likedBy: arrayRemove(userId) }
+          : { likes: increment(1), likedBy: arrayUnion(userId) }
+      );
+      setPosts((prev) => prev.map((p) => {
         if (p.id !== post.id) return p;
         const likedBy = alreadyLiked
           ? (p.likedBy || []).filter((id) => id !== userId)
@@ -134,13 +139,18 @@ export default function Spaces({ currentAccount }) {
     } catch (err) {
       console.error("Like failed:", err);
     } finally {
-      setLiking(new Set([...liking].filter((id) => id !== post.id)));
+      setLiking((prev) => new Set([...prev].filter((id) => id !== post.id)));
     }
   };
 
-  const formatTime = (iso) => {
+  const formatTime = (value) => {
     try {
-      return new Date(iso).toLocaleString([], {
+      // Firestore timestamps need toDate(); plain Dates/strings also occur
+      // for a just-posted item shown optimistically.
+      const date =
+        value && typeof value.toDate === "function" ? value.toDate() : new Date(value);
+      if (Number.isNaN(date.getTime())) return "\u2014";
+      return date.toLocaleString([], {
         month: "short",
         day: "numeric",
         hour: "2-digit",
@@ -196,6 +206,7 @@ export default function Spaces({ currentAccount }) {
               onChange={(e) => setInput(e.target.value)}
               placeholder="What are you watching? Share a setup, a chart observation, or a lesson learned…"
               rows={3}
+              maxLength={280}
               className={FIELD + " min-h-[80px] resize-y"}
             />
             <div className="mt-3 flex items-center justify-between">
@@ -270,14 +281,6 @@ export default function Spaces({ currentAccount }) {
                       >
                         <ThumbsUp size={14} />
                         <span>{(post.likes || 0)}</span>
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className={"flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold " + DIVIDER}
-                      >
-                        <MessageCircle size={14} />
-                        <span>Comment</span>
                       </Button>
                       <span className={"ml-auto text-[10px] " + MUTED}>
                         Public post

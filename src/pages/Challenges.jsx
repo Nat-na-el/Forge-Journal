@@ -89,14 +89,22 @@ const CHALLENGE_PRESETS = [
   },
 ];
 
+// Local calendar date (YYYY-MM-DD). toISOString() is UTC, which put
+// early-morning trades (UTC+3 in Ethiopia) on the previous day.
+const localDateKey = (d) => {
+  const date = d instanceof Date ? d : new Date(d);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+};
+
 const EMPTY_CHALLENGE = {
   title: "",
   description: "",
   type: "streak",
   target: 10,
   reward: "",
-  startDate: new Date().toISOString().split("T")[0],
-  endDate: endOfMonth(new Date()).toISOString().split("T")[0],
+  startDate: localDateKey(new Date()),
+  endDate: localDateKey(endOfMonth(new Date())),
 };
 
 // ─── Progress evaluation ─────────────────────────────────────────────────
@@ -104,8 +112,8 @@ const EMPTY_CHALLENGE = {
 export function evaluateChallenge(challenge, trades = [], accountBalance = 0) {
   const executed = trades.filter((t) => t.status !== "pending");
   const now = new Date();
-  const start = new Date(challenge.startDate || now);
-  const end = new Date(challenge.endDate || now);
+  const start = new Date(`${challenge.startDate || localDateKey(now)}T00:00:00`);
+  const end = new Date(`${challenge.endDate || localDateKey(now)}T23:59:59`);
   const inWindow = (t) => {
     const d = new Date(t.closeDateTime || t.openDateTime || t.date);
     return d >= start && d <= end;
@@ -158,7 +166,7 @@ export function evaluateChallenge(challenge, trades = [], accountBalance = 0) {
       const days = new Set(
         windowTrades.map((t) => {
           const d = new Date(t.closeDateTime || t.openDateTime || t.date);
-          return d.toISOString().slice(0, 10);
+          return localDateKey(d);
         })
       );
       return { current: days.size, met: days.size >= challenge.target, violated, violationNote };
@@ -202,13 +210,13 @@ export function evaluateChallenge(challenge, trades = [], accountBalance = 0) {
       let cleanDays = 0;
       const days = new Set(
         windowTrades.map((t) =>
-          new Date(t.closeDateTime || t.openDateTime || t.date).toISOString().slice(0, 10)
+          localDateKey(t.closeDateTime || t.openDateTime || t.date)
         )
       );
       days.forEach((day) => {
         Object.values(byPair).forEach((list) => {
           const dayList = list.filter(
-            (t) => new Date(t.closeDateTime || t.openDateTime || t.date).toISOString().slice(0, 10) === day
+            (t) => localDateKey(t.closeDateTime || t.openDateTime || t.date) === day
           );
           const losses = dayList.filter((t) => (Number(t.pnl) || 0) < 0).sort(
             (a, b) => Number(a.pnl) - Number(b.pnl)
@@ -252,8 +260,8 @@ export default function Challenges({ currentAccount }) {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     title: "", description: "", type: "streak", target: "10",
-    startDate: new Date().toISOString().split("T")[0],
-    endDate: endOfMonth(new Date()).toISOString().split("T")[0], reward: "",
+    startDate: localDateKey(new Date()),
+    endDate: localDateKey(endOfMonth(new Date())), reward: "",
   });
 
   // Load challenges + payouts + trades for this account
@@ -347,8 +355,8 @@ export default function Challenges({ currentAccount }) {
   const openCreate = () => {
     setForm({
       title: "", description: "", type: "streak", target: "10",
-      startDate: new Date().toISOString().split("T")[0],
-      endDate: endOfMonth(new Date()).toISOString().split("T")[0], reward: "",
+      startDate: localDateKey(new Date()),
+      endDate: localDateKey(endOfMonth(new Date())), reward: "",
     });
     setModal({ mode: "create" });
   };
@@ -358,8 +366,8 @@ export default function Challenges({ currentAccount }) {
       description: challenge.description || "",
       type: challenge.type || "streak",
       target: String(challenge.target || ""),
-      startDate: challenge.startDate || new Date().toISOString().split("T")[0],
-      endDate: challenge.endDate || endOfMonth(new Date()).toISOString().split("T")[0],
+      startDate: challenge.startDate || localDateKey(new Date()),
+      endDate: challenge.endDate || localDateKey(endOfMonth(new Date())),
       reward: challenge.reward || "",
     });
     setModal({ mode: "edit", challenge });
@@ -374,8 +382,8 @@ export default function Challenges({ currentAccount }) {
       const payload = {
         ...values,
         target: Number(values.target),
-        startDate: values.startDate || new Date().toISOString().split("T")[0],
-        endDate: values.endDate || endOfMonth(new Date()).toISOString().split("T")[0],
+        startDate: values.startDate || localDateKey(new Date()),
+        endDate: values.endDate || localDateKey(endOfMonth(new Date())),
         createdAt: serverTimestamp(),
       };
       if (modal.mode === "create") {

@@ -1,0 +1,96 @@
+rules_version = '2';
+
+// Forge Journal Firestore rules.
+//
+// IMPORTANT: these rules were reconstructed from the app code on 2026-12-24
+// because no rules were committed to the repo. Before deploying, compare
+// them with the rules currently live in the Firebase console
+// (Firestore Database -> Rules) and test in the Rules Playground.
+// Deploy with: firebase deploy --only firestore:rules
+//
+// Server code (Netlify functions using firebase-admin) bypasses these rules.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // A user's own profile document. The client may edit profile fields,
+    // but may never grant itself a subscription or AI credits: subscription
+    // is written only by the Stripe server function, and credits may only
+    // be decremented by one (MentorMode) or left unchanged.
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && !('subscription' in request.resource.data)
+        && !('credits' in request.resource.data);
+      allow update: if isOwner(uid)
+        && request.resource.data.get('subscription', null)
+             == resource.data.get('subscription', null)
+        && (
+          request.resource.data.get('credits', 0) == resource.data.get('credits', 0)
+          || (
+            request.resource.data.get('credits', 0)
+              == resource.data.get('credits', 0) - 1
+            && request.resource.data.get('credits', 0) >= 0
+          )
+        );
+    }
+
+    // Everything under a user: accounts and their trades / journal / notes /
+    // playbooks / challenges / challengePayouts / backtests, plus the legacy
+    // users/{uid}/trades collection. Only the owner can touch it.
+    match /users/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // Community feed. Signed-in users can read; posts are created as
+    // yourself with a 280-character limit; likes may only add/remove your
+    // own uid and move the counter by one; only the author can delete.
+    match /spaces/{postId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0
+        && request.resource.data.content.size() <= 280
+        && request.resource.data.likes == 0
+        && request.resource.data.likedBy == [];
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data)
+             .affectedKeys().hasOnly(['likes', 'likedBy'])
+        && (
+          (
+            !(request.auth.uid in resource.data.likedBy)
+            && request.auth.uid in request.resource.data.likedBy
+            && request.resource.data.likes == resource.data.likes + 1
+          )
+          || (
+            request.auth.uid in resource.data.likedBy
+            && !(request.auth.uid in request.resource.data.likedBy)
+            && request.resource.data.likes == resource.data.likes - 1
+          )
+        );
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Server-only: MetaApi token and MT5 connection bookkeeping.
+    // The Netlify mt5 function reads these with firebase-admin.
+    match /mt5Config/{document=**} {
+      allow read, write: if false;
+    }
+    match /mt5Credentials/{document=**} {
+      allow read, write: if false;
+    }
+
+    // Deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

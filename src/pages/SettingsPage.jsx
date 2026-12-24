@@ -387,6 +387,10 @@ export default function SettingsPage() {
                 <h2 className={`text-[15px] font-semibold ${HEAD}`}>Notifications</h2>
               </div>
 
+              <p className={`px-4 pt-3 text-xs ${MUTED}`}>
+                Email notifications are not live yet — these preferences are
+                saved for when they launch.
+              </p>
               <div className={`divide-y ${DIVIDER}`}>
                 {NOTIFICATIONS.map(([key, label]) => (
                   <label key={key} className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3.5">
