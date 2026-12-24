@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Forge Journal Storage rules (trade screenshots).
+// Reconstructed from the app code on 2026-12-24; compare with the live
+// rules in the Firebase console before deploying.
+// Deploy with: firebase deploy --only storage
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Screenshots live at users/{uid}/accounts/{accountId}/trades/{file}.
+    // Only the owner can read or write them; uploads must be images
+    // under 10 MB.
+    match /users/{uid}/{allPaths=**} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

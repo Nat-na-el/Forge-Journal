@@ -239,12 +239,17 @@ function AppContent() {
   const [currentAccount, setCurrentAccount] = useState(null);
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [authUser, setAuthUser] = useState(null);
 
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Subscribe to auth once. (This used to depend on location.pathname, so
+  // every navigation re-subscribed, reloaded accounts from Firestore and
+  // flashed the full-screen loading spinner.)
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
+      setAuthUser(user);
       if (PREVIEW_MODE) {
         const demo = { id: "demo", name: "Demo Account", currency: "USD", starting_balance: 10000 };
         setAccounts([demo]);
@@ -258,13 +263,20 @@ function AppContent() {
         setAccounts([]);
         setCurrentAccount(null);
         setLoading(false);
-        if (!["/", "/login", "/register"].includes(location.pathname)) {
-          navigate("/login", { replace: true });
-        }
       }
     });
     return unsubscribe;
-  }, [location.pathname, navigate]);
+    // loadAccounts is stable enough for a mount-only subscription.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Redirect signed-out users away from protected routes.
+  useEffect(() => {
+    if (loading || PREVIEW_MODE || authUser) return;
+    if (!["/", "/login", "/register"].includes(location.pathname)) {
+      navigate("/login", { replace: true });
+    }
+  }, [loading, authUser, location.pathname, navigate]);
 
   const loadAccounts = async (user) => {
     setLoading(true);
@@ -348,6 +360,15 @@ function AppContent() {
     const user = auth.currentUser;
     if (!user) return false;
     try {
+      // Firestore does not delete subcollections with the parent document,
+      // so clear trades/journal/notes/etc. first or they are orphaned.
+      const { skipped } = await clearAccountData(user.uid, accountId);
+      if (skipped.length) {
+        alert(
+          `Could not delete: ${skipped.join(", ")}. Account was not deleted.`
+        );
+        return false;
+      }
       await deleteDoc(doc(db, "users", user.uid, "accounts", accountId));
       const updated = accounts.filter(a => a.id !== accountId);
       setAccounts(updated);
@@ -420,7 +441,7 @@ function AppContent() {
     );
   }
 
-  const isLoggedIn = !!auth.currentUser || PREVIEW_MODE;
+  const isLoggedIn = !!authUser || PREVIEW_MODE;
 
   // Sidebar is flush with the left edge: 12rem open, 4rem collapsed (drawer on phones)
   const sidebarWidth = isMobile ? "0rem" : open ? "12rem" : "4rem";

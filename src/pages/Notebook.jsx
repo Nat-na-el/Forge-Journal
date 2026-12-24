@@ -83,7 +83,13 @@ const MarkdownRenderer = ({ text, accent }) => {
           <p
             key={i}
             dangerouslySetInnerHTML={{
+              // Escape HTML first so note text can never inject markup,
+              // then apply the simple **bold** / *italic* formatting.
               __html: line
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
                 .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
                 .replace(/\*(.*?)\*/g, "<em>$1</em>"),
             }}

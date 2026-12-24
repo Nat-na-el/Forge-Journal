@@ -1,7 +1,8 @@
 // src/pages/Pricing.jsx
-// Pricing / paywall page. Shows subscription tiers and a Stripe checkout
-// stub. When STRIPE_SECRET_KEY is not configured, the Subscribe button opens
-// a coming-soon dialog instead of failing silently.
+// Pricing / paywall page. Shows subscription tiers and Stripe checkout via
+// the stripe-checkout / stripe-session Netlify functions. When payments are
+// not configured, the Subscribe button opens a coming-soon dialog instead
+// of failing silently.
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -9,7 +10,7 @@ import {
   signOut,
   updateProfile,
 } from "firebase/auth";
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
@@ -202,14 +203,8 @@ export default function Pricing() {
         data = await res.json();
       } catch {}
       if (res.ok && data.subscription) {
-        await setDoc(
-          doc(db, "users", user.uid),
-          {
-            subscription: data.subscription,
-            updatedAt: serverTimestamp(),
-          },
-          { merge: true }
-        );
+        // The server function records the subscription; the client must
+        // never write that field itself (firestore.rules blocks it).
         setSubscription(data.subscription);
         window.history.replaceState({}, document.title, window.location.pathname);
       }

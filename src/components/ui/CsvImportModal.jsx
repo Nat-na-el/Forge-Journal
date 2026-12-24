@@ -68,8 +68,14 @@ const findField = (header) => {
   return null;
 };
 
-// Simple CSV parser that handles quoted fields
+// Simple CSV parser that handles quoted fields. Delimiter is auto-detected
+// from the header line: MetaTrader/broker exports often use semicolons.
 function parseCSV(text) {
+  const firstLine = text.split(/\r?\n/, 1)[0] || "";
+  const delimiter =
+    (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length
+      ? ";"
+      : ",";
   const rows = [];
   let i = 0;
   const len = text.length;
@@ -94,12 +100,12 @@ function parseCSV(text) {
           }
         }
       } else {
-        while (i < len && text[i] !== "," && text[i] !== "\n" && text[i] !== "\r") {
+        while (i < len && text[i] !== delimiter && text[i] !== "\n" && text[i] !== "\r") {
           cell += text[i++];
         }
       }
       row.push(cell.trim());
-      if (text[i] === ",") {
+      if (text[i] === delimiter) {
         i++;
         continue;
       }
@@ -145,6 +151,33 @@ const normalizeDateTime = (v) => {
   return s;
 };
 
+// Stable id for an imported row: re-importing the same file produces the
+// same ids, so Firestore overwrites instead of duplicating trades. The row
+// index keeps two identical trades within one file as separate records.
+function importDocId(trade, rowIndex) {
+  const key = [
+    rowIndex,
+    trade.openDateTime,
+    trade.closeDateTime || "",
+    trade.pair,
+    trade.direction,
+    trade.entry,
+    trade.exit,
+    trade.pnl,
+    trade.lotSize,
+  ].join("|");
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < key.length; i++) {
+    const ch = key.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return `csv_${(h2 >>> 0).toString(16)}${(h1 >>> 0).toString(16)}`;
+}
+
 export default function CsvImportModal({ currentAccount, onClose, onImported }) {
   const fileRef = useRef(null);
   const [step, setStep] = useState("upload"); // upload | preview | importing | done
@@ -160,6 +193,10 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
   const handleFile = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setError("CSV file is too large (max 5 MB). Split it and import in parts.");
+      return;
+    }
     setError("");
     setFileName(file.name);
 
@@ -247,7 +284,7 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
       setError("You must be logged in and have an account selected.");
       return;
     }
-    if (!mapping.pair && !mapping.pnl) {
+    if (mapping.pair === undefined && mapping.pnl === undefined) {
       setError("At least map a Pair/Symbol column (and ideally P&L).");
       return;
     }
@@ -264,17 +301,22 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
 
     try {
       for (let i = 0; i < mapped.length; i += BATCH_SIZE) {
+        const chunkStart = i;
         const chunk = mapped.slice(i, i + BATCH_SIZE);
         const batch = writeBatch(db);
 
-        chunk.forEach((trade) => {
-          const ref = doc(tradesRef);
-          batch.set(ref, {
-            ...trade,
-            createdAt: serverTimestamp(),
-            importedAt: serverTimestamp(),
-            source: "csv",
-          });
+        chunk.forEach((trade, i) => {
+          const ref = doc(tradesRef, importDocId(trade, i + chunkStart));
+          batch.set(
+            ref,
+            {
+              ...trade,
+              createdAt: serverTimestamp(),
+              importedAt: serverTimestamp(),
+              source: "csv",
+            },
+            { merge: true }
+          );
         });
 
         await batch.commit();

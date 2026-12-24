@@ -12,6 +12,7 @@ export const ACCOUNT_DATA_COLLECTIONS = [
   "notes",
   "playbooks",
   "challenges",
+  "challengePayouts",
   "backtests",
 ];
 

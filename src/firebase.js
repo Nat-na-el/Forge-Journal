@@ -35,4 +35,3 @@ enableIndexedDbPersistence(db)
     }
   });
 
-console.log("Firebase + Firestore initialized");
