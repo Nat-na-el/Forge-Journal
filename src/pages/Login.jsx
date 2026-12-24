@@ -1,7 +1,12 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
+import {
+  sendEmailVerification,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+} from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,7 +28,7 @@ export default function Login() {
     if (!account) {
       account = {
         id: uid,
-        name: user.displayName || (email ? email.split('@')[0] : "Trader"),
+        name: user.displayName || (user.email ? user.email.split('@')[0] : "Trader"),
         startingBalance: 10000,
         totalPnL: 0,
         createdAt: new Date().toISOString(),
@@ -45,11 +50,39 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const normalizedEmail = email.trim().toLowerCase();
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        normalizedEmail,
+        password
+      );
+      await userCredential.user.reload();
+
+      if (!userCredential.user.emailVerified) {
+        await sendEmailVerification(userCredential.user);
+        await signOut(auth);
+        setError(
+          `Please confirm your email first. We sent a new confirmation link to ${normalizedEmail}.`
+        );
+        return;
+      }
+
       syncFirebaseUserToLocalAccount(userCredential.user);
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(err.message || "Login failed. Check your credentials.");
+      if (
+        err.code === 'auth/invalid-credential' ||
+        err.code === 'auth/user-not-found' ||
+        err.code === 'auth/wrong-password'
+      ) {
+        setError('Email or password is incorrect. If you do not have an account, please sign up first.');
+      } else if (err.code === 'auth/invalid-email') {
+        setError('Please enter a valid email address.');
+      } else if (err.code === 'auth/too-many-requests') {
+        setError('Too many attempts. Please wait a little and try again.');
+      } else {
+        setError(err.message || "Login failed. Check your credentials.");
+      }
     } finally {
       setLoading(false);
     }
@@ -97,6 +130,7 @@ export default function Login() {
               required
               className="mt-1"
               disabled={loading}
+              autoComplete="email"
             />
           </div>
 
@@ -113,6 +147,7 @@ export default function Login() {
               required
               className="mt-1"
               disabled={loading}
+              autoComplete="current-password"
             />
           </div>
 
