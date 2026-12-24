@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { collection, getDoc, getDocs, doc, updateDoc, query, orderBy, limit, increment } from "firebase/firestore";
 import { format, subDays } from "date-fns";
-import { Send, Loader2, Trash2, Sparkles, AlertCircle, Database, ShieldAlert, Flame, Calendar, DollarSign } from "lucide-react";
+import { Send, Loader2, Trash2, Sparkles, AlertCircle, Database, Calendar, DollarSign } from "lucide-react";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { db, auth } from "../firebase";
@@ -292,8 +292,8 @@ export default function MentorMode({ currentAccount }) {
 
   const context = useMemo(() => buildContext(trades, currentAccount), [trades, currentAccount]);
 
-  const weekAgo = subDays(new Date(), 7);
   const weeklyTrades = useMemo(() => {
+    const weekAgo = subDays(new Date(), 7);
     return trades.filter((t) => {
       if (t.status !== "executed") return false;
       const d = new Date(t.closeDateTime || t.openDateTime || t.date);
@@ -587,7 +587,7 @@ Provide: (1) a one-line summary of the week, (2) 2-3 specific observations from 
                       >
                         <Sparkles size={14} />
                       </div>
-                      <span className={`text-xs font-semibold ${MUTED}`}>Forgex Mentor</span>
+                      <span className={`text-xs font-semibold ${MUTED}`}>Forge Journal Mentor</span>
                     </div>
                   )}
                   {m.role === "assistant" ? <Markdown text={m.content} /> : <p className="whitespace-pre-wrap">{m.content}</p>}

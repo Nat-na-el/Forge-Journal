@@ -277,7 +277,7 @@ export default function Topbar({
       <Dialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
         <DialogContent className="max-w-sm rounded-2xl border border-[#e6e8f2] bg-white p-6 text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white">
           <DialogHeader>
-            <DialogTitle>Log out of Forgex?</DialogTitle>
+            <DialogTitle>Log out of Forge Journal?</DialogTitle>
             <DialogDescription className="text-[#6b7090] dark:text-[#8a8fb5]">
               You will need to sign in again to see your journal.
             </DialogDescription>

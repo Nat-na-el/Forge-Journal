@@ -27,14 +27,12 @@ import {
   Clock,
   AlertCircle,
   X,
-  Trash2,
   Plus,
   ShieldAlert,
   DollarSign,
 } from "lucide-react";
 import {
   POS_T,
-  NEG_T,
   MUTED,
   HEAD,
   DIVIDER,
@@ -97,15 +95,6 @@ const localDateKey = (d) => {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 };
 
-const EMPTY_CHALLENGE = {
-  title: "",
-  description: "",
-  type: "streak",
-  target: 10,
-  reward: "",
-  startDate: localDateKey(new Date()),
-  endDate: localDateKey(endOfMonth(new Date())),
-};
 
 // ─── Progress evaluation ─────────────────────────────────────────────────
 // Returns { current, met, violated, violationNote } for a challenge given the account's trades.
@@ -213,17 +202,9 @@ export function evaluateChallenge(challenge, trades = [], accountBalance = 0) {
           localDateKey(t.closeDateTime || t.openDateTime || t.date)
         )
       );
-      days.forEach((day) => {
-        Object.values(byPair).forEach((list) => {
-          const dayList = list.filter(
-            (t) => localDateKey(t.closeDateTime || t.openDateTime || t.date) === day
-          );
-          const losses = dayList.filter((t) => (Number(t.pnl) || 0) < 0).sort(
-            (a, b) => Number(a.pnl) - Number(b.pnl)
-          );
-        });
-        cleanDays += 1;
-      });
+      // A day counts as clean unless the revenge-trading violation above
+      // already fired for the whole window.
+      cleanDays = days.size;
       return { current: cleanDays, met: cleanDays >= challenge.target, violated, violationNote };
     }
     default: // streak
@@ -264,7 +245,7 @@ export default function Challenges({ currentAccount }) {
     endDate: localDateKey(endOfMonth(new Date())), reward: "",
   });
 
-  // Load challenges + payouts + trades for this account
+  // Load challenges + payouts for this account (trades load separately below)
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
@@ -281,14 +262,13 @@ export default function Challenges({ currentAccount }) {
       setError("");
       try {
         const base = ["users", user.uid, "accounts", accountId];
-        const [chSnap, paySnap, tradeSnap] = await Promise.all([
+        const [chSnap, paySnap] = await Promise.all([
           getDocs(
             query(collection(db, ...base, "challenges"), orderBy("createdAt", "desc"))
           ),
           getDocs(
             query(collection(db, ...base, "challengePayouts"), orderBy("createdAt", "desc"))
           ),
-          getDocs(collection(db, ...base, "trades")),
         ]);
         if (!cancelled) {
           setChallenges(chSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
@@ -648,6 +628,14 @@ export default function Challenges({ currentAccount }) {
                             >
                               Archive
                             </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => deleteChallenge(challenge)}
+                              className="border border-[#f2556e]/40 text-[#d93a57] hover:bg-[#f2556e]/10 dark:text-[#ff6b86] font-semibold text-xs"
+                            >
+                              Delete
+                            </Button>
                           </div>
                         </div>
                       </Card>
@@ -749,6 +737,32 @@ export default function Challenges({ currentAccount }) {
                 </button>
               </div>
               <div className="p-4 sm:p-5 space-y-4">
+                {modal.mode === "create" && (
+                  <div>
+                    <div className={`mb-1.5 text-xs font-semibold ${MUTED}`}>Start from a preset</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {CHALLENGE_PRESETS.map((preset) => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() =>
+                            setForm((f) => ({
+                              ...f,
+                              title: preset.title,
+                              description: preset.description,
+                              type: preset.type,
+                              target: String(preset.target),
+                              reward: preset.reward,
+                            }))
+                          }
+                          className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${DIVIDER} ${MUTED} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a]`}
+                        >
+                          {preset.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <div>
                   <label className={`mb-1.5 block text-xs font-semibold ${MUTED}`}>Title *</label>
                   <input

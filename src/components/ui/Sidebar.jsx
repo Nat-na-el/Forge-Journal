@@ -256,7 +256,7 @@ export default function Sidebar({
           >
             <button
               onClick={() => navigate("/")}
-              aria-label="Forgex home"
+              aria-label="Forge Journal home"
               className={`mb-1 flex h-9 w-9 items-center justify-center rounded-lg ${FOCUS}`}
             >
               <LogoMark />
@@ -314,7 +314,7 @@ export default function Sidebar({
                   className="select-none font-serif text-[15px] uppercase text-[#cfc6f0]"
                   style={{ letterSpacing: "0.22em" }}
                 >
-                  Forgex
+                  Forge Journal
                 </span>
                 <button
                   onClick={toggleSidebar}

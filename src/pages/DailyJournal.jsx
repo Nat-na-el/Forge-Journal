@@ -1,5 +1,5 @@
 // src/pages/DailyJournal.jsx
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Trash2,
@@ -16,21 +16,11 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
-  ChevronUp,
-  Palette,
   Target,
   Search,
-  Flame,
   CalendarDays,
   Settings,
   DollarSign,
-  Percent,
-  Clock,
-  CreditCard,
-  Maximize,
-  Edit,
-  TrendingUp,
-  TrendingDown,
   BarChart3,
   Star,
   RefreshCw,
@@ -78,7 +68,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
-import { Radar, Line } from "react-chartjs-2";
+import { Line } from "react-chartjs-2";
 import { useTheme } from "../Theme-provider";
 import demoDashboardTrades from "../lib/demoDashboardData";
 import DeleteConfirmModal from "../components/ui/DeleteConfirmModal";
@@ -124,18 +114,10 @@ const HEAD = "text-[#14142b] dark:text-white";
 const DIVIDER = "border-[#e6e8f2] dark:border-[#262645]";
 const CARD =
   "gap-0 rounded-[10px] bg-white dark:bg-[#15152b] border border-[#e6e8f2] dark:border-[#262645] shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:shadow-none";
-const PANEL =
-  "rounded-xl border border-[#e6e8f2] dark:border-[#262645] bg-[#f7f8fc] dark:bg-[#101024]";
 const FIELD =
   "w-full h-10 rounded-lg border border-[#e6e8f2] dark:border-[#262645] bg-white dark:bg-[#101024] px-3 text-sm outline-none focus:ring-2 focus:ring-[#6C47FF]";
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C47FF]";
-const ICON_BTN =
-  "flex h-9 w-9 items-center justify-center rounded-lg text-[#6b7090] transition-colors hover:bg-[#f1f2f8] hover:text-[#14142b] dark:text-[#8a8fb5] dark:hover:bg-[#1e1e3a] dark:hover:text-white " +
-  FOCUS;
-const GHOST_BTN =
-  "inline-flex items-center gap-1.5 rounded-lg border border-[#e6e8f2] px-2.5 py-1.5 text-[11.5px] font-medium text-[#14142b] transition-colors hover:bg-[#f1f2f8] dark:border-[#262645] dark:text-[#e8e9f7] dark:hover:bg-[#1e1e3a] " +
-  FOCUS;
 const TOOL_BTN =
   "inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e6e8f2] bg-white px-2.5 text-[12px] font-medium text-[#475467] transition-colors hover:bg-[#f9fafb] dark:border-[#262645] dark:bg-[#15152b] dark:text-[#c9ccea] dark:hover:bg-[#1e1e3a] " +
   FOCUS;
@@ -153,8 +135,6 @@ const ACCENTS = {
   rose: { name: "Rose", hex: "#f43f5e", hex2: "#ec4899" },
 };
 
-const MOODS = ["Disciplined", "Focused", "Confident", "Neutral", "Anxious", "FOMO", "Revenge", "Tired"];
-const SCORE_LABELS = ["Win Rate", "Notes", "Screenshots", "Confluences", "Risk Plan", "R:R ≥ 1.5"];
 
 // Preview builds have no Firestore session, so the picker gets these instead
 const DEMO_PLAYBOOKS = [
@@ -226,11 +206,6 @@ const money = (v, signed = true) => {
 
 const pnlClass = (v) => (Number(v) >= 0 ? POS_T : NEG_T);
 
-const fmtAxis = (v) => {
-  const a = Math.abs(v);
-  const s = a >= 1000 ? `${(a / 1000).toFixed(a >= 10000 ? 0 : 1)}k` : a;
-  return `${v < 0 ? "-" : ""}$${s}`;
-};
 
 const emptyForm = (base = formatDateTimeLocal()) => ({
   openDateTime: base,
@@ -288,22 +263,6 @@ const compressImage = (file, maxWidth = 1200, quality = 0.8) => {
   });
 };
 
-// Scores a set of entries on six journalling-discipline axes (each 0–100)
-function scoreEntries(list) {
-  const n = list.length;
-  if (!n) return null;
-  const ex = list.filter(isExec);
-  const pct = (c, t) => (t ? (c / t) * 100 : 0);
-  const scores = [
-    pct(ex.filter((e) => Number(e.pnl) > 0).length, ex.length),
-    pct(list.filter((e) => (e.notes || "").trim().length > 0).length, n),
-    pct(list.filter((e) => e.screenshotUrl).length, n),
-    pct(list.filter((e) => Array.isArray(e.confluences) && e.confluences.length > 0).length, n),
-    pct(list.filter((e) => Number(e.stopLoss) > 0 && Number(e.takeProfit) > 0).length, n),
-    pct(ex.filter((e) => e.rr === "∞" || Number(e.rr) >= 1.5).length, ex.length),
-  ].map(Math.round);
-  return { scores, score: Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) };
-}
 
 // Stats for one list of entries (a day or a month)
 function dayStats(list) {
@@ -812,7 +771,7 @@ export default function DailyJournal({ currentAccount }) {
   const [viewMode, setViewMode] = useState("day");
   const [noteModalOpen, setNoteModalOpen] = useState(false);
   const [noteDateKey, setNoteDateKey] = useState(selectedDate);
-  const [accent, setAccent] = useState(() => {
+  const [accent] = useState(() => {
     try {
       const saved = localStorage.getItem("forgexAccent");
       return ACCENTS[saved] ? saved : "zella";
@@ -957,10 +916,13 @@ export default function DailyJournal({ currentAccount }) {
       }
     });
     return unsubscribe;
-  }, []);
+  }, [PREVIEW]);
 
   useEffect(() => {
     if (currentAccount && (user || PREVIEW)) refreshEntries();
+    // refreshEntries is recreated each render; re-running on account/user
+    // change is the intended trigger.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAccount, user, PREVIEW]);
 
   // ─── Playbooks for this account (shown in the entry form) ──────────
@@ -1144,7 +1106,10 @@ export default function DailyJournal({ currentAccount }) {
 
   const monthStartKey = dayKey(startOfMonth(viewMonth));
   const monthEndKey = dayKey(endOfMonth(viewMonth));
-  const inMonth = (k) => k >= monthStartKey && k <= monthEndKey;
+  const inMonth = useCallback(
+    (k) => k >= monthStartKey && k <= monthEndKey,
+    [monthStartKey, monthEndKey]
+  );
 
   const hasNote = (n) =>
     !!n &&
@@ -1154,28 +1119,8 @@ export default function DailyJournal({ currentAccount }) {
       Object.values(n.plan || {}).some((value) => String(value || "").trim().length > 0) ||
       Object.values(n.recap || {}).some((value) => String(value || "").trim().length > 0));
 
-  // Journal streak: consecutive days (ending today) with entries or a note
-  const journaledSet = useMemo(() => {
-    const s = new Set(Object.keys(grouped));
-    Object.entries(dayNotes).forEach(([k, n]) => hasNote(n) && s.add(k));
-    return s;
-  }, [grouped, dayNotes]);
 
-  const streak = useMemo(() => {
-    let count = 0;
-    let d = new Date();
-    if (!journaledSet.has(dayKey(d))) d = subDays(d, 1); // today not logged yet doesn't break it
-    while (journaledSet.has(dayKey(d))) {
-      count++;
-      d = subDays(d, 1);
-    }
-    return count;
-  }, [journaledSet]);
 
-  const monthJournaled = [...journaledSet].filter(inMonth).length;
-  const monthDaysElapsed = isSameMonth(viewMonth, new Date())
-    ? new Date().getDate()
-    : endOfMonth(viewMonth).getDate();
 
   // The feed: newest day first
   const feedDays = useMemo(() => {
@@ -1199,17 +1144,8 @@ export default function DailyJournal({ currentAccount }) {
         if (term && !d.list.some((e) => String(e.pair || "").toLowerCase().includes(term))) return false;
         return true;
       });
-  }, [grouped, dayNotes, filter, search, selectedDate, monthStartKey, monthEndKey]);
+  }, [grouped, dayNotes, filter, search, selectedDate, inMonth]);
 
-  // ─── Scorecard: selected day vs last 30 days ────────────────────────
-  const selectedList = grouped[selectedDate] || [];
-  const scoreDay = useMemo(() => scoreEntries(selectedList), [selectedList]);
-  const score30 = useMemo(() => {
-    const from = dayKey(subDays(new Date(), 29));
-    return scoreEntries(entries.filter((e) => entryDay(e) >= from && entryDay(e) <= todayKey));
-  }, [entries, todayKey]);
-  const scoreMain = scoreDay || score30;
-  const selectedIsToday = selectedDate === todayKey;
 
   // ─── Calendar (right rail) ──────────────────────────────────────────
   const calendarDays = useMemo(
@@ -1222,8 +1158,6 @@ export default function DailyJournal({ currentAccount }) {
   );
 
   // ─── Chart theming ───────────────────────────────────────────────────
-  const chartText = isDark ? "#8a8fb5" : "#6b7090";
-  const chartGrid = isDark ? "rgba(138,143,181,0.14)" : "rgba(107,112,144,0.16)";
   const tooltipBase = {
     backgroundColor: isDark ? "#0b0b19" : "#ffffff",
     titleColor: isDark ? "#ffffff" : "#14142b",
@@ -1235,57 +1169,7 @@ export default function DailyJournal({ currentAccount }) {
     displayColors: false,
   };
 
-  const radarData = {
-    labels: SCORE_LABELS,
-    datasets: [
-      score30 && {
-        label: "Last 30 days",
-        data: score30.scores,
-        borderColor: isDark ? "rgba(138,143,181,0.85)" : "rgba(107,112,144,0.85)",
-        backgroundColor: "rgba(138,143,181,0.07)",
-        borderDash: [5, 4],
-        borderWidth: 1.5,
-        pointRadius: 0,
-      },
-      scoreDay && {
-        label: selectedIsToday ? "Today" : format(parseISO(selectedDate), "d MMM"),
-        data: scoreDay.scores,
-        borderColor: ac.hex,
-        backgroundColor: ac.hex + "38",
-        borderWidth: 2.5,
-        pointBackgroundColor: ac.hex,
-        pointBorderColor: isDark ? "#15152b" : "#fff",
-        pointRadius: 4,
-        pointHoverRadius: 6,
-      },
-    ].filter(Boolean),
-  };
 
-  const radarOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    scales: {
-      r: {
-        min: 0,
-        max: 100,
-        ticks: { display: false, stepSize: 25 },
-        grid: { color: chartGrid },
-        angleLines: { color: chartGrid },
-        pointLabels: { color: chartText, font: { size: 10, weight: "600" } },
-      },
-    },
-    plugins: {
-      legend: {
-        position: "bottom",
-        labels: { color: chartText, usePointStyle: true, boxWidth: 8, padding: 12 },
-      },
-      tooltip: {
-        ...tooltipBase,
-        displayColors: true,
-        callbacks: { label: (c) => ` ${c.dataset.label}: ${Math.round(c.parsed.r)}%` },
-      },
-    },
-  };
 
   const sparkOptions = {
     responsive: true,

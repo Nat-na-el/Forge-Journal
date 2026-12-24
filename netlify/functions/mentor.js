@@ -1,5 +1,5 @@
 // netlify/functions/mentor.js
-// Secure proxy between the Forgex app and the Anthropic API.
+// Secure proxy between the Forge Journal app and the Anthropic API.
 // The API key never reaches the browser – it lives in Netlify environment variables:
 //   ANTHROPIC_API_KEY  (required)  – from console.anthropic.com
 //   FIREBASE_API_KEY   (required)  – the same apiKey used in src/firebase.js (verifies the logged-in user)
@@ -10,7 +10,7 @@
 const DEFAULT_MODEL = "claude-haiku-5-5";
 const FALLBACK_MODEL = "claude-haiku-4-5";
 
-const SYSTEM_PROMPT = `You are Forgex Mentor, a seasoned, straight-talking trading coach inside a trading-journal app.
+const SYSTEM_PROMPT = `You are the Forge Journal Mentor, a seasoned, straight-talking trading coach inside a trading-journal app.
 
 How you coach:
 - Be direct and honest, never harsh. Praise what is genuinely good, then name the biggest problem clearly.

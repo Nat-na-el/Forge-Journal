@@ -347,7 +347,6 @@ const runEngine = ({
   shouldExit,    // (candle, ctx, idx, tradeDirection) => { exit, price, reason } | null
   onNewDay,      // (ctx) => void, called at start of each new day
 }) => {
-  const { riskReward = 2 } = params;
   const trades = [];
   const equityCurve = [];
   let capital = initialCapital;

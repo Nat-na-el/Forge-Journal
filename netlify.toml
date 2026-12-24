@@ -1,11 +1,6 @@
 [build]
   publish = "build"
-  # Netlify sets CI=true, which makes Create React App fail on any ESLint
-  # warning. The codebase still has legacy warnings, so force it off.
-  command = "CI=false npm run build"
-
-[build.environment]
-  CI = "false"
+  command = "npm run build"
 
 [functions]
   directory = "netlify/functions"

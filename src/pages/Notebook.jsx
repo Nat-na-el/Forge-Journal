@@ -1,5 +1,5 @@
 // src/pages/Notebook.jsx
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -135,7 +135,7 @@ export default function Notebook({ currentAccount }) {
   }, []);
 
   // ─── Fetch notes when account is ready ────────────────────────────
-  const refreshNotes = async () => {
+  const refreshNotes = useCallback(async () => {
     if (!user || !currentAccount?.id) {
       setNotes([]);
       setLoading(false);
@@ -162,7 +162,7 @@ export default function Notebook({ currentAccount }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user, currentAccount]);
 
   useEffect(() => {
     if (user && currentAccount) {
@@ -171,7 +171,7 @@ export default function Notebook({ currentAccount }) {
       setNotes([]);
       setLoading(false);
     }
-  }, [currentAccount, user]);
+  }, [currentAccount, user, refreshNotes]);
 
   // ─── Add new note ──────────────────────────────────────────────────
   const addNote = async () => {

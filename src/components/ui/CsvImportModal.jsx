@@ -1,6 +1,6 @@
 // src/components/ui/CsvImportModal.jsx
 import React, { useRef, useState } from "react";
-import { collection, addDoc, serverTimestamp, writeBatch, doc } from "firebase/firestore";
+import { collection, serverTimestamp, writeBatch, doc } from "firebase/firestore";
 import { db, auth } from "../../firebase";
 import { X, Upload, FileSpreadsheet, Check, AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "./button";
@@ -146,7 +146,7 @@ const normalizeDateTime = (v) => {
   const d = new Date(s);
   if (!isNaN(d.getTime())) {
     const pad = (n) => String(n).padStart(2, "0");
-    return `\( {d.getFullYear()}- \){pad(d.getMonth() + 1)}-\( {pad(d.getDate())}T \){pad(d.getHours())}:${pad(d.getMinutes())}`;
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
   return s;
 };
