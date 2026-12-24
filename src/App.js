@@ -251,6 +251,16 @@ function AppContent() {
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [authUser, setAuthUser] = useState(null);
+  // In-app confirmation dialog. window.confirm is unreliable in embedded /
+  // automated browsers (the dialog never appears and the action silently
+  // does nothing), so destructive actions ask here instead.
+  const [confirmDialog, setConfirmDialog] = useState(null); // { message, resolve }
+  const askConfirm = (message) =>
+    new Promise((resolve) => setConfirmDialog({ message, resolve }));
+  const answerConfirm = (value) => {
+    confirmDialog?.resolve(value);
+    setConfirmDialog(null);
+  };
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -367,7 +377,7 @@ function AppContent() {
   };
 
   const deleteAccount = async (accountId) => {
-    if (!window.confirm("Delete this account? All data will be lost!")) return false;
+    if (!(await askConfirm("Delete this account? All its trades, notes and journals will be lost. This cannot be undone."))) return false;
     const user = auth.currentUser;
     if (!user) return false;
     try {
@@ -375,8 +385,8 @@ function AppContent() {
       // so clear trades/journal/notes/etc. first or they are orphaned.
       const { skipped } = await clearAccountData(user.uid, accountId);
       if (skipped.length) {
-        alert(
-          `Could not delete: ${skipped.join(", ")}. Account was not deleted.`
+        await askConfirm(
+          `Could not delete: ${skipped.join(", ")}. The account was not deleted.`
         );
         return false;
       }
@@ -398,7 +408,7 @@ function AppContent() {
   };
 
   const resetAccount = async (accountId) => {
-    if (!window.confirm("Reset all trades/notes/journals for this account?")) return false;
+    if (!(await askConfirm("Reset all trades, notes and journals for this account? This cannot be undone."))) return false;
     const user = auth.currentUser;
     if (!user) return false;
     try {
@@ -534,6 +544,34 @@ function AppContent() {
           <Route path="*" element={<Landing />} />
         </Routes>
         </Suspense>
+      )}
+      {confirmDialog && (
+        <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            className="w-full max-w-sm rounded-2xl border border-[#e6e8f2] bg-white p-5 text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white"
+          >
+            <p className="text-sm leading-relaxed">{confirmDialog.message}</p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => answerConfirm(false)}
+                className="rounded-lg border border-[#e6e8f2] px-4 py-2 text-sm font-semibold hover:bg-[#f1f2f8] dark:border-[#262645] dark:hover:bg-[#1e1e3a]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => answerConfirm(true)}
+                className="rounded-lg bg-[#d93a57] px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
