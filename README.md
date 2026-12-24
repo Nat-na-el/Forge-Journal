@@ -4,7 +4,7 @@ A trading journal for prop-firm traders: log trades, review each day,
 follow playbook rules, sync MetaTrader 5 accounts, and track the limits
 prop firms actually judge you on.
 
-Live app: https://forgejournal.netlify.app
+Live app: https://journalx.netlify.app
 
 ## What's inside
 

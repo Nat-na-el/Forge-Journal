@@ -48,7 +48,7 @@ async function verifyUser(idToken) {
 function allowedRedirect(url) {
   try {
     const parsed = new URL(url);
-    const allowedHosts = new Set(["forgejournal.netlify.app", "localhost"]);
+    const allowedHosts = new Set(["journalx.netlify.app", "localhost"]);
     if (process.env.SITE_ORIGIN) {
       allowedHosts.add(new URL(process.env.SITE_ORIGIN).host);
     }
