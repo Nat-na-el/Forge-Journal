@@ -531,7 +531,7 @@ export default function Pricing() {
                   </p>
                   <p className={"text-sm " + MUTED}>
                     Contact the administrator to enable payments, or upgrade
-                    directly through the deployed site at forgejournal.netlify.app.
+                    directly through the deployed site at journalx.netlify.app.
                   </p>
                 </>
               ) : (
