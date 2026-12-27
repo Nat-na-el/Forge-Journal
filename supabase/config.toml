@@ -1,0 +1,31 @@
+# Supabase local / GitHub-integration config for Forge Journal.
+# No keys or secrets belong in this file. Project ref: rlntpkecwtylveryqgsq
+# (the ref is public — it is in the project URL — but access keys are not
+# stored here; see supabase/README.md for where each key goes).
+
+project_id = "Forge-Journal"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+enabled = true
+# Production site; confirmation / OAuth links return here.
+site_url = "https://journalx.netlify.app"
+additional_redirect_urls = [
+  "https://journalx.netlify.app/**",
+  "http://localhost:3000/**",
+]
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+# Email/password users must confirm their email before they get a session.
+enable_confirmations = true
+
+[auth.external.google]
+enabled = true
+# client_id / secret are set in the Supabase dashboard (or via env vars
+# locally: SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID / _SECRET), never here.
