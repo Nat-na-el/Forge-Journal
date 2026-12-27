@@ -13,8 +13,17 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Signed in AND allowed to use the app: email/password users must
+    // have confirmed their email first. Google users arrive verified,
+    // and MT5 custom-token users (provider "custom") have no email to
+    // confirm, so neither is blocked.
     function signedIn() {
-      return request.auth != null;
+      return request.auth != null
+        && (
+          request.auth.token.get('firebase', {})
+            .get('sign_in_provider', '') != 'password'
+          || request.auth.token.get('email_verified', false) == true
+        );
     }
     function isOwner(uid) {
       return signedIn() && request.auth.uid == uid;

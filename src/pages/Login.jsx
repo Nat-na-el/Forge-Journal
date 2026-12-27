@@ -59,10 +59,24 @@ export default function Login() {
       await userCredential.user.reload();
 
       if (!userCredential.user.emailVerified) {
-        await sendEmailVerification(userCredential.user);
-        await signOut(auth);
+        // Always sign back out, even if resending the confirmation
+        // email fails, so an unverified account never stays signed in.
+        let verificationError = null;
+        try {
+          await sendEmailVerification(userCredential.user);
+        } catch (sendErr) {
+          verificationError = sendErr;
+        } finally {
+          await signOut(auth);
+        }
         setError(
-          `Please confirm your email first. We sent a new confirmation link to ${normalizedEmail}.`
+          verificationError
+            ? 'Please confirm your email first, but the confirmation email ' +
+              'could not be sent' +
+              (verificationError.code ? ` (${verificationError.code})` : '') +
+              '. Please wait a little and try again.'
+            : `Please confirm your email first. We sent a new confirmation link to ${normalizedEmail}. ` +
+              'If you do not see it, check Spam/Promotions.'
         );
         return;
       }
