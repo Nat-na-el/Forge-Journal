@@ -25,10 +25,10 @@ import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { useTheme } from '../Theme-provider';
-import { db, auth } from '../firebase';
+import { db, auth } from '../lib/backend';
 import {
   collection, doc, writeBatch, serverTimestamp,
-} from 'firebase/firestore';
+} from '../lib/db';
 import {
   POS_T,
   NEG_T,

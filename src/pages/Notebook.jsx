@@ -20,7 +20,7 @@ import {
   FileText,
 } from "lucide-react";
 import { format } from "date-fns";
-import { db, auth } from "../firebase";
+import { db, auth } from "../lib/backend";
 import {
   collection,
   addDoc,
@@ -31,7 +31,7 @@ import {
   query,
   orderBy,
   serverTimestamp,
-} from "firebase/firestore";
+} from "../lib/db";
 import {
   MUTED,
   HEAD,

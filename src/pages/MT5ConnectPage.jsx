@@ -3,7 +3,7 @@
 // Connecting creates a journal account and imports the trade history.
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { connectMT5Account } from "../lib/mt5client";
+import { connectMT5Account, MT5_PARKED_MESSAGE } from "../lib/mt5client";
 import { AlertCircle, Check, Eye, EyeOff, Loader2, Plug, X } from "lucide-react";
 import {
   AT_ACCENT,
@@ -121,7 +121,10 @@ export default function MT5ConnectPage() {
             </div>
           </div>
 
-          {error && (
+          <div className="mb-4 rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+        {MT5_PARKED_MESSAGE}
+      </div>
+      {error && (
             <div
               role="alert"
               className="mb-4 flex items-start gap-2 rounded-lg border border-[#f2556e]/35 bg-[#f2556e]/10 px-3 py-2.5 text-[12px]"

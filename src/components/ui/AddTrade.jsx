@@ -8,8 +8,8 @@ import {
   serverTimestamp,
   doc,
   getDoc,
-} from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+} from "../../lib/db";
+import { ref, uploadBytes, getDownloadURL } from "../../lib/storage";
 import {
   ArrowLeft,
   Check,
@@ -24,7 +24,7 @@ import {
   Plus,
 } from "lucide-react";
 import { useTheme } from "../../Theme-provider";
-import { db, auth, storage } from "../../firebase";
+import { db, auth, storage } from "../../lib/backend";
 import { Card } from "./card";
 import { Button } from "./button";
 import { Input } from "./input";

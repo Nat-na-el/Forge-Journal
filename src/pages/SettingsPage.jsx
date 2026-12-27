@@ -1,16 +1,16 @@
 // src/pages/SettingsPage.jsx
-// Real settings: the signed-in Firebase account, persisted preferences and
-// destructive actions that actually touch Firestore.
+// Real settings: the signed-in account, persisted preferences and
+// destructive actions that actually touch the database.
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   sendEmailVerification,
   signOut,
   updateProfile,
-} from "firebase/auth";
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
-import { auth, db } from "../firebase";
-import { clearAllUserData } from "../lib/firestoreData";
+} from "../lib/auth";
+import { doc, getDoc, setDoc, serverTimestamp } from "../lib/db";
+import { auth, db } from "../lib/backend";
+import { clearAllUserData } from "../lib/accountData";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { useTheme } from "../Theme-provider";
@@ -213,7 +213,7 @@ export default function SettingsPage() {
       if (skipped.length) {
         setDangerStatus({
           type: "error",
-          text: `Deleted ${deleted.toLocaleString()} record${deleted === 1 ? "" : "s"}, but could not clear: ${skipped.join(", ")}. Your Firestore rules may not cover those collections.`,
+          text: `Deleted ${deleted.toLocaleString()} record${deleted === 1 ? "" : "s"}, but could not clear: ${skipped.join(", ")}. Please try again.`,
         });
       } else {
         setDangerStatus({

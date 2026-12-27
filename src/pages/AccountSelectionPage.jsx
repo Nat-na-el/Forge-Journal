@@ -4,8 +4,8 @@
 // come from /add-trade/add-account; logging a trade jumps straight to the form.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { collection, getDocs, query, orderBy } from "../lib/db";
+import { auth, db } from "../lib/backend";
 import { syncMT5Account } from "../lib/mt5client";
 import { findBroker } from "../lib/brokers";
 import demoAccounts from "../lib/demoAccounts";

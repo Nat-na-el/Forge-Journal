@@ -270,7 +270,7 @@ export default function Landing() {
   const faqs = [
     {
       question: "How secure is my trading data?",
-      answer: "Your journal is stored in Firebase under your own account, protected by security rules so only you can read or write it. MT5 connections use a read-only investor password — never your master password."
+      answer: "Your journal is stored in Supabase under your own account, protected by row-level security so only you can read or write it. MT5 connections use a read-only investor password — never your master password."
     },
     {
       question: "Can I import my existing trades?",

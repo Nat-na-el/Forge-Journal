@@ -13,8 +13,8 @@ import {
   startOfMonth,
   subDays,
 } from "date-fns";
-import { collection, getDocs } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { collection, getDocs } from "../lib/db";
+import { auth, db } from "../lib/backend";
 import {
   Activity,
   ArrowUpRight,

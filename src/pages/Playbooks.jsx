@@ -13,8 +13,8 @@ import {
   serverTimestamp,
   updateDoc,
   writeBatch,
-} from "firebase/firestore";
-import { auth, db } from "../firebase";
+} from "../lib/db";
+import { auth, db } from "../lib/backend";
 import demoDashboardTrades from "../lib/demoDashboardData";
 import { money, pct, ratio, tradeDate, tradeStats } from "../lib/analytics";
 import {

@@ -33,3 +33,28 @@ test("signed-out users cannot use the app", () => {
   expect(canUseApp(null)).toBe(false);
   expect(canUseApp(undefined)).toBe(false);
 });
+
+test("raw Supabase email users need email_confirmed_at", () => {
+  const unconfirmed = {
+    id: "u1",
+    email_confirmed_at: null,
+    identities: [{ provider: "email" }],
+  };
+  const confirmed = {
+    id: "u1",
+    email_confirmed_at: "2026-12-28T00:00:00Z",
+    identities: [{ provider: "email" }],
+  };
+  expect(canUseApp(unconfirmed)).toBe(false);
+  expect(canUseApp(confirmed)).toBe(true);
+});
+
+test("raw Supabase Google users are not blocked", () => {
+  const googleUser = {
+    id: "g2",
+    email_confirmed_at: null,
+    identities: [{ provider: "google" }],
+    app_metadata: { provider: "google" },
+  };
+  expect(canUseApp(googleUser)).toBe(true);
+});

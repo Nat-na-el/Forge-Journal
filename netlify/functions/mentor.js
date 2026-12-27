@@ -2,7 +2,8 @@
 // Secure proxy between the Forge Journal app and the Anthropic API.
 // The API key never reaches the browser – it lives in Netlify environment variables:
 //   ANTHROPIC_API_KEY  (required)  – from console.anthropic.com
-//   FIREBASE_API_KEY   (required)  – the same apiKey used in src/firebase.js (verifies the logged-in user)
+//   SUPABASE_URL + SUPABASE_PUBLISHABLE_KEY (required) – verify the logged-in
+//     user; the REACT_APP_-prefixed equivalents are accepted as fallbacks
 //   MENTOR_MODEL       (optional)  – defaults to claude-haiku-5-5 (fast; keeps replies inside Netlify's 10s limit)
 
 // If MENTOR_MODEL points at a retired/invalid id the API answers 404. Falling back to
@@ -37,22 +38,26 @@ function rateLimited(uid) {
   return recent.length > 25;
 }
 
-// The Firebase web API key is public (it ships in the client bundle), so it is a
-// safe default for token verification. Set FIREBASE_API_KEY only if it changes.
-const FIREBASE_WEB_API_KEY =
-  process.env.FIREBASE_API_KEY || "AIzaSyCay5sKLrtUZuQbexMLOT2t0gZcnPMIeak";
+// Verify the caller's Supabase access token. The publishable key is
+// public (it ships in the client bundle); the user's token is what
+// proves who they are.
+const SUPABASE_URL =
+  process.env.SUPABASE_URL || process.env.REACT_APP_SUPABASE_URL;
+const SUPABASE_PUBLISHABLE_KEY =
+  process.env.SUPABASE_PUBLISHABLE_KEY ||
+  process.env.REACT_APP_SUPABASE_PUBLISHABLE_KEY;
 
-async function verifyUser(idToken) {
-  const key = FIREBASE_WEB_API_KEY;
-  if (!key || !idToken) return null;
-  const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${key}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ idToken }),
+async function verifyUser(accessToken) {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !accessToken) return null;
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${accessToken}`,
+    },
   });
   if (!res.ok) return null;
   const data = await res.json();
-  return data.users?.[0]?.localId || null;
+  return data.id || null;
 }
 
 // Rule-based coaching used when ANTHROPIC_API_KEY is not configured, so the

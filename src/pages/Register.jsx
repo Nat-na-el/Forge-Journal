@@ -3,11 +3,9 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   createUserWithEmailAndPassword,
-  sendEmailVerification,
-  signInWithPopup,
-  signOut,
-} from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
+  signInWithGoogle,
+} from '../lib/auth';
+import { auth } from '../lib/backend';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -34,36 +32,24 @@ export default function Register() {
     setLoading(true);
     const normalizedEmail = email.trim().toLowerCase();
     try {
+      // Supabase sends the confirmation email itself and returns no
+      // session until the link is clicked, so there is nothing to
+      // sign back out of and no second email to send.
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         normalizedEmail,
         password
       );
-      // Always sign back out, even if sending the confirmation email
-      // fails. Previously a failed send skipped signOut, leaving the
-      // unverified account signed in and usable with no email sent.
-      let verificationError = null;
-      try {
-        await sendEmailVerification(userCredential.user);
-      } catch (sendErr) {
-        verificationError = sendErr;
-      } finally {
-        await signOut(auth);
-      }
       setPassword('');
       setConfirmPassword('');
-      if (verificationError) {
-        setError(
-          'Account created, but the confirmation email could not be sent' +
-          (verificationError.code ? ` (${verificationError.code})` : '') +
-          '. Please sign in to try sending it again.'
-        );
-      } else {
+      if (userCredential.needsConfirmation) {
         setNotice(
           `Account created. We sent a confirmation email to ${normalizedEmail}. ` +
           'Open that email and click the confirmation link, then sign in. ' +
           'If you do not see it, check Spam/Promotions.'
         );
+      } else {
+        navigate('/dashboard', { replace: true });
       }
     } catch (err) {
       if (err.code === 'auth/email-already-in-use') {
@@ -85,29 +71,11 @@ export default function Register() {
     setNotice('');
     setLoading(true);
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const uid = result.user.uid;
-      let accounts = JSON.parse(localStorage.getItem("accounts") || "[]");
-      if (!accounts.find(acc => acc.id === uid)) {
-        const account = {
-          id: uid,
-          name: result.user.displayName || result.user.email.split('@')[0] || "Google Trader",
-          startingBalance: 10000,
-          totalPnL: 0,
-          createdAt: new Date().toISOString(),
-        };
-        accounts.push(account);
-        localStorage.setItem("accounts", JSON.stringify(accounts));
-        localStorage.setItem(`${uid}_trades`, JSON.stringify([]));
-        localStorage.setItem(`${uid}_notes`, JSON.stringify([]));
-        localStorage.setItem(`${uid}_journals`, JSON.stringify([]));
-        localStorage.setItem(`dashboard_${uid}`, JSON.stringify({}));
-      }
-      localStorage.setItem("currentAccountId", uid);
-      navigate('/dashboard', { replace: true });
+      // Full-page OAuth redirect; the session is picked up by the auth
+      // listener when Google returns to /dashboard.
+      await signInWithGoogle();
     } catch (err) {
       setError(err.message || 'Google sign-up failed. Please try again.');
-    } finally {
       setLoading(false);
     }
   };

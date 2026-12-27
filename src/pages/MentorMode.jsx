@@ -1,11 +1,11 @@
 // src/pages/MentorMode.jsx – AI trading coach (talks to /.netlify/functions/mentor)
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { collection, getDoc, getDocs, doc, updateDoc, query, orderBy, limit, increment } from "firebase/firestore";
+import { collection, getDoc, getDocs, doc, updateDoc, query, orderBy, limit, increment } from "../lib/db";
 import { format, subDays } from "date-fns";
 import { Send, Loader2, Trash2, Sparkles, AlertCircle, Database, Calendar, DollarSign } from "lucide-react";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-import { db, auth } from "../firebase";
+import { db, auth } from "../lib/backend";
 import AccentPicker from "../components/ui/AccentPicker";
 import useAccent from "../hooks/useAccent";
 import {

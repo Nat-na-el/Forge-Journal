@@ -4,8 +4,8 @@
 // under the signed-in user, then opens the trade form on it.
 import React, { useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { addDoc, collection, serverTimestamp } from "../lib/db";
+import { auth, db } from "../lib/backend";
 import { AlertCircle, Check, Loader2, X } from "lucide-react";
 import { findBroker } from "../lib/brokers";
 import {
