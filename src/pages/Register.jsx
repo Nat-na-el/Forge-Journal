@@ -39,14 +39,32 @@ export default function Register() {
         normalizedEmail,
         password
       );
-      await sendEmailVerification(userCredential.user);
-      await signOut(auth);
+      // Always sign back out, even if sending the confirmation email
+      // fails. Previously a failed send skipped signOut, leaving the
+      // unverified account signed in and usable with no email sent.
+      let verificationError = null;
+      try {
+        await sendEmailVerification(userCredential.user);
+      } catch (sendErr) {
+        verificationError = sendErr;
+      } finally {
+        await signOut(auth);
+      }
       setPassword('');
       setConfirmPassword('');
-      setNotice(
-        `Account created. We sent a confirmation email to ${normalizedEmail}. ` +
-        'Open that email and click the confirmation link, then sign in.'
-      );
+      if (verificationError) {
+        setError(
+          'Account created, but the confirmation email could not be sent' +
+          (verificationError.code ? ` (${verificationError.code})` : '') +
+          '. Please sign in to try sending it again.'
+        );
+      } else {
+        setNotice(
+          `Account created. We sent a confirmation email to ${normalizedEmail}. ` +
+          'Open that email and click the confirmation link, then sign in. ' +
+          'If you do not see it, check Spam/Promotions.'
+        );
+      }
     } catch (err) {
       if (err.code === 'auth/email-already-in-use') {
         setError('That email already has an account. Please sign in instead.');

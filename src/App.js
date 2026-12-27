@@ -13,6 +13,7 @@ import Sidebar from "./components/ui/Sidebar";
 import Topbar from "./components/ui/Topbar";
 import { db, auth } from "./firebase";
 import { clearAccountData } from "./lib/firestoreData";
+import { canUseApp } from "./lib/authVerification";
 import {
   collection,
   getDocs,
@@ -278,7 +279,10 @@ function AppContent() {
         setLoading(false);
         return;
       }
-      if (user) {
+      // An unverified email/password user is signed in by Firebase the
+      // moment they register, but must not enter the app (or get a
+      // default account created) until they click the confirmation link.
+      if (canUseApp(user)) {
         loadAccounts(user);
       } else {
         setAccounts([]);
@@ -291,9 +295,10 @@ function AppContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Redirect signed-out users away from protected routes.
+  // Redirect signed-out (or not-yet-email-verified) users away from
+  // protected routes.
   useEffect(() => {
-    if (loading || PREVIEW_MODE || authUser) return;
+    if (loading || PREVIEW_MODE || canUseApp(authUser)) return;
     if (!["/", "/login", "/register"].includes(location.pathname)) {
       navigate("/login", { replace: true });
     }
@@ -462,7 +467,7 @@ function AppContent() {
     );
   }
 
-  const isLoggedIn = !!authUser || PREVIEW_MODE;
+  const isLoggedIn = canUseApp(authUser) || PREVIEW_MODE;
 
   // Sidebar is flush with the left edge: 12rem open, 4rem collapsed (drawer on phones)
   const sidebarWidth = isMobile ? "0rem" : open ? "12rem" : "4rem";
