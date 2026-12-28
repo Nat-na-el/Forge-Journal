@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   sendEmailVerification,
@@ -15,7 +15,19 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
+
+  // Landing here from the confirmation email link.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    if (params.get('confirmed') === '1' || hash.get('type') === 'signup') {
+      setNotice('Email confirmed. Sign in to continue.');
+    }
+    const linkError = hash.get('error_description');
+    if (linkError) setError('That link expired. Sign in to get a new one.');
+  }, []);
   const navigate = useNavigate();
 
   // Sync signed-in user → local account system
@@ -46,6 +58,7 @@ export default function Login() {
   const handleEmailLogin = async (e) => {
     e.preventDefault();
     setError('');
+    setNotice('');
     setLoading(true);
 
     const normalizedEmail = email.trim().toLowerCase();
@@ -63,28 +76,20 @@ export default function Login() {
         // resend the confirmation link so they can finish confirming.
         try {
           await sendEmailVerification(normalizedEmail);
-          setError(
-            `Please confirm your email first. We sent a new confirmation link to ${normalizedEmail}. ` +
-              'If you do not see it, check Spam/Promotions.'
-          );
+          setNotice('Confirm your email first. New link sent.');
         } catch (sendErr) {
-          setError(
-            'Please confirm your email first, but the confirmation email ' +
-              'could not be sent' +
-              (sendErr.code ? ` (${sendErr.code})` : '') +
-              '. Please wait a little and try again.'
-          );
+          setError('Confirm your email first. Wait a moment, then try again.');
         }
       } else if (
         err.code === 'auth/invalid-credential' ||
         err.code === 'auth/user-not-found' ||
         err.code === 'auth/wrong-password'
       ) {
-        setError('Email or password is incorrect. If you do not have an account, please sign up first.');
+        setError('Email or password is incorrect.');
       } else if (err.code === 'auth/invalid-email') {
-        setError('Please enter a valid email address.');
+        setError('Enter a valid email.');
       } else if (err.code === 'auth/too-many-requests') {
-        setError('Too many attempts. Please wait a little and try again.');
+        setError('Too many attempts. Wait a moment.');
       } else {
         setError(err.message || "Login failed. Check your credentials.");
       }
@@ -110,9 +115,14 @@ export default function Login() {
     <div className="min-h-[100dvh] flex items-center justify-center bg-gray-100 dark:bg-gray-900 p-3 sm:p-4">
       <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-xl p-5 sm:p-8">
         <h1 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">
-          Forge Journal Login
+          Welcome to Journalx
         </h1>
 
+        {notice && (
+          <p className="text-green-700 dark:text-green-300 text-center mb-6 bg-green-50 dark:bg-green-950/30 p-3 rounded">
+            {notice}
+          </p>
+        )}
         {error && (
           <p className="text-red-500 text-center mb-6 bg-red-50 dark:bg-red-950/30 p-3 rounded">
             {error}
@@ -159,7 +169,7 @@ export default function Login() {
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white mt-2"
             disabled={loading}
           >
-            {loading ? "Signing in..." : "Sign in with Email"}
+            {loading ? "Signing in..." : "Sign in"}
           </Button>
         </form>
 

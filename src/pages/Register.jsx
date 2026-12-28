@@ -25,7 +25,7 @@ export default function Register() {
     setNotice('');
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match. Please enter the same password twice.');
+      setError('Passwords do not match.');
       return;
     }
 
@@ -43,21 +43,17 @@ export default function Register() {
       setPassword('');
       setConfirmPassword('');
       if (userCredential.needsConfirmation) {
-        setNotice(
-          `Account created. We sent a confirmation email to ${normalizedEmail}. ` +
-          'Open that email and click the confirmation link, then sign in. ' +
-          'If you do not see it, check Spam/Promotions.'
-        );
+        setNotice('Check your email to confirm your account.');
       } else {
         navigate('/dashboard', { replace: true });
       }
     } catch (err) {
       if (err.code === 'auth/email-already-in-use') {
-        setError('That email already has an account. Please sign in instead.');
+        setError('Account already exists. Sign in instead.');
       } else if (err.code === 'auth/weak-password') {
-        setError('Password is too weak. Use at least 6 characters.');
+        setError('Use at least 6 characters.');
       } else if (err.code === 'auth/invalid-email') {
-        setError('Please enter a valid email address.');
+        setError('Enter a valid email.');
       } else {
         setError(err.message || 'Account creation failed. Please try again.');
       }
@@ -83,12 +79,17 @@ export default function Register() {
   return (
     <div className="min-h-[100dvh] flex items-center justify-center bg-gray-100 dark:bg-gray-900 p-3 sm:p-4">
       <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-xl p-5 sm:p-8">
-        <h1 className="text-3xl font-bold text-center mb-8">Create Forge Journal Account</h1>
+        <h1 className="text-3xl font-bold text-center mb-8">Create your Journalx account</h1>
         {error && (
           <p className="text-red-500 text-center mb-6 bg-red-50 dark:bg-red-950/30 p-3 rounded">{error}</p>
         )}
         {notice && (
-          <p className="text-green-700 dark:text-green-300 text-center mb-6 bg-green-50 dark:bg-green-950/30 p-3 rounded">{notice}</p>
+          <div className="text-center mb-6 bg-green-50 dark:bg-green-950/30 p-4 rounded">
+            <p className="text-green-700 dark:text-green-300">{notice}</p>
+            <Button type="button" className="mt-3" onClick={() => navigate('/login')}>
+              Go to sign in
+            </Button>
+          </div>
         )}
         <form onSubmit={handleEmailRegister} className="space-y-5">
           <div>
@@ -140,7 +141,7 @@ export default function Register() {
             className="w-full bg-green-600 hover:bg-green-700 mt-2"
             disabled={loading}
           >
-            {loading ? 'Creating account...' : 'Create Account with Email'}
+            {loading ? 'Creating…' : 'Create account'}
           </Button>
         </form>
         <div className="my-6 text-center text-gray-500 dark:text-gray-400">or</div>
