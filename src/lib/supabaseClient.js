@@ -1,13 +1,18 @@
 // src/lib/supabaseClient.js — single Supabase client for the app.
 //
-// Env vars (Create React App naming, set locally in .env.local and on
-// Netlify): REACT_APP_SUPABASE_URL, REACT_APP_SUPABASE_PUBLISHABLE_KEY.
-// The publishable key is safe in the browser; row-level security is what
+// Env vars (Create React App naming) override the defaults below:
+// REACT_APP_SUPABASE_URL, REACT_APP_SUPABASE_PUBLISHABLE_KEY. The
+// defaults are this app's own Supabase project; the publishable key is
+// designed to be public in the browser, row-level security is what
 // protects the data. Never put the service-role/secret key here.
 import { createClient } from "@supabase/supabase-js";
 
-const url = process.env.REACT_APP_SUPABASE_URL;
-const publishableKey = process.env.REACT_APP_SUPABASE_PUBLISHABLE_KEY;
+const url =
+  process.env.REACT_APP_SUPABASE_URL ||
+  "https://rlntpkecwtylveryqgsq.supabase.co";
+const publishableKey =
+  process.env.REACT_APP_SUPABASE_PUBLISHABLE_KEY ||
+  "sb_publishable_Tr-Bz48Fzclzx55_5CWJOA_jfT_RXr1";
 
 export const supabaseConfigured = Boolean(url && publishableKey);
 
