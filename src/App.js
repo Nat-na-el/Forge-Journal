@@ -11,8 +11,8 @@ import {
 import { ThemeProvider } from "./Theme-provider";
 import Sidebar from "./components/ui/Sidebar";
 import Topbar from "./components/ui/Topbar";
-import { db, auth } from "./firebase";
-import { clearAccountData } from "./lib/firestoreData";
+import { db, auth } from "./lib/backend";
+import { clearAccountData } from "./lib/accountData";
 import { canUseApp } from "./lib/authVerification";
 import {
   collection,
@@ -25,7 +25,7 @@ import {
   orderBy,
   serverTimestamp,
   getDoc,
-} from "firebase/firestore";
+} from "./lib/db";
 
 // Route-level code splitting: each page loads on first visit instead of
 // shipping every page in one bundle.

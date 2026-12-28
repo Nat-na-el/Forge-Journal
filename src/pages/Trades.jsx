@@ -63,7 +63,7 @@ import { MistakePicker, StarRating } from "../components/ui/TradeGrading";
 import demoDashboardTrades from "../lib/demoDashboardData";
 import useAccent from "../hooks/useAccent";
 import { useTheme } from "../Theme-provider";
-import { auth, db } from "../firebase";
+import { auth, db } from "../lib/backend";
 import {
   collection,
   deleteDoc,
@@ -74,7 +74,7 @@ import {
   serverTimestamp,
   updateDoc,
   writeBatch,
-} from "firebase/firestore";
+} from "../lib/db";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Filler, Tooltip);
 

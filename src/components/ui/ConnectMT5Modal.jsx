@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, AlertCircle, Check, Loader2, Plug } from 'lucide-react';
-import { connectMT5Account } from '../../lib/mt5client';
+import { connectMT5Account, MT5_PARKED_MESSAGE } from '../../lib/mt5client';
 import { CARD, HEAD, MUTED, DIVIDER, FIELD, POS_T } from '../../lib/uiTokens';
 
 // Connect a MetaTrader 5 account (read-only investor password) and import its trades
@@ -56,6 +56,10 @@ export default function ConnectMT5Modal({ isOpen, onClose }) {
           >
             <X size={20} />
           </button>
+        </div>
+
+        <div className="mb-4 rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-600 dark:text-amber-200">
+          {MT5_PARKED_MESSAGE}
         </div>
 
         <p className={`mb-4 text-sm leading-relaxed ${MUTED}`}>

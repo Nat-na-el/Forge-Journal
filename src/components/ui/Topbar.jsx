@@ -19,7 +19,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "./dialog";
-import { auth } from "../../firebase";
+import { auth } from "../../lib/backend";
 import useIsMobile from "../../hooks/useIsMobile";
 
 // ────────────────────────────────────────────────

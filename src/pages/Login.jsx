@@ -4,10 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import {
   sendEmailVerification,
   signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-} from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
+  signInWithGoogle,
+} from '../lib/auth';
+import { auth } from '../lib/backend';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,8 +18,8 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // Sync Firebase user → local account system
-  const syncFirebaseUserToLocalAccount = (user) => {
+  // Sync signed-in user → local account system
+  const syncUserToLocalAccount = (user) => {
     const uid = user.uid;
     let accounts = JSON.parse(localStorage.getItem("accounts") || "[]");
     let account = accounts.find(acc => acc.id === uid);
@@ -49,42 +48,34 @@ export default function Login() {
     setError('');
     setLoading(true);
 
+    const normalizedEmail = email.trim().toLowerCase();
     try {
-      const normalizedEmail = email.trim().toLowerCase();
       const userCredential = await signInWithEmailAndPassword(
         auth,
         normalizedEmail,
         password
       );
-      await userCredential.user.reload();
-
-      if (!userCredential.user.emailVerified) {
-        // Always sign back out, even if resending the confirmation
-        // email fails, so an unverified account never stays signed in.
-        let verificationError = null;
-        try {
-          await sendEmailVerification(userCredential.user);
-        } catch (sendErr) {
-          verificationError = sendErr;
-        } finally {
-          await signOut(auth);
-        }
-        setError(
-          verificationError
-            ? 'Please confirm your email first, but the confirmation email ' +
-              'could not be sent' +
-              (verificationError.code ? ` (${verificationError.code})` : '') +
-              '. Please wait a little and try again.'
-            : `Please confirm your email first. We sent a new confirmation link to ${normalizedEmail}. ` +
-              'If you do not see it, check Spam/Promotions.'
-        );
-        return;
-      }
-
-      syncFirebaseUserToLocalAccount(userCredential.user);
+      syncUserToLocalAccount(userCredential.user);
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      if (
+      if (err.code === 'auth/email-not-confirmed') {
+        // Supabase will not sign an unconfirmed account in at all;
+        // resend the confirmation link so they can finish confirming.
+        try {
+          await sendEmailVerification(normalizedEmail);
+          setError(
+            `Please confirm your email first. We sent a new confirmation link to ${normalizedEmail}. ` +
+              'If you do not see it, check Spam/Promotions.'
+          );
+        } catch (sendErr) {
+          setError(
+            'Please confirm your email first, but the confirmation email ' +
+              'could not be sent' +
+              (sendErr.code ? ` (${sendErr.code})` : '') +
+              '. Please wait a little and try again.'
+          );
+        }
+      } else if (
         err.code === 'auth/invalid-credential' ||
         err.code === 'auth/user-not-found' ||
         err.code === 'auth/wrong-password'
@@ -105,14 +96,12 @@ export default function Login() {
   const handleGoogleLogin = async () => {
     setError('');
     setLoading(true);
-
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      syncFirebaseUserToLocalAccount(result.user);
-      navigate("/dashboard", { replace: true });
+      // Full-page OAuth redirect; the session is picked up by the auth
+      // listener when Google returns to /dashboard.
+      await signInWithGoogle();
     } catch (err) {
       setError(err.message || "Google login failed. Try again.");
-    } finally {
       setLoading(false);
     }
   };

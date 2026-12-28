@@ -1,12 +1,15 @@
 // src/pages/Pricing.jsx
-// Pricing / paywall page. Shows subscription tiers and Stripe checkout via
-// the stripe-checkout / stripe-session Netlify functions. When payments are
-// not configured, the Subscribe button opens a coming-soon dialog instead
-// of failing silently.
+// Pricing / paywall page. Shows subscription tiers. Stripe checkout is
+// PARKED during the Supabase migration (2026-12-28): the old functions
+// verified Firebase ID tokens and wrote the subscription with
+// firebase-admin. Until they are rebuilt on Supabase (verify access
+// token, write profiles.subscription with the service-role key, plus a
+// Stripe webhook), Subscribe opens the coming-soon dialog. The current
+// subscription still reads from the profile row.
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { doc, getDoc } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { doc, getDoc } from "../lib/db";
+import { auth, db } from "../lib/backend";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import useAccent from "../hooks/useAccent";
@@ -126,9 +129,8 @@ export default function Pricing() {
     };
   }, []);
 
-  const stripeConfigured = Boolean(
-    process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY
-  );
+  // Parked during the Supabase migration — see header comment.
+  const stripeConfigured = false;
 
   const openCheckout = async (tier) => {
     const user = auth.currentUser;
@@ -174,6 +176,9 @@ export default function Pricing() {
   };
 
   const handleSession = async () => {
+    // Parked during the Supabase migration — see header comment.
+    return;
+    // eslint-disable-next-line no-unreachable
     const params = new URLSearchParams(window.location.search);
     const sessionId = params.get("session");
     if (!sessionId) return;
@@ -485,19 +490,18 @@ export default function Pricing() {
           </div>
         </Card>
 
-        {/* Stripe not configured notice */}
+        {/* Payments temporarily unavailable notice */}
         {!stripeConfigured && (
           <Card className={CARD + " mt-5 p-4 rounded-lg border border-[#f2556e]/40 bg-[#f2556e]/[0.06] dark:border-[#f2556e]/30 dark:bg-[#f2556e]/[0.04]"}>
             <div className="flex items-start gap-2">
               <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#d93a57] dark:text-[#ff6b86]" />
               <div>
                 <div className={"text-xs font-semibold uppercase tracking-wide " + MUTED}>
-                  Stripe not configured
+                  Payments temporarily unavailable
                 </div>
                 <p className={"mt-1 text-sm " + MUTED}>
-                  Add REACT_APP_STRIPE_PUBLISHABLE_KEY and REACT_APP_STRIPE_PRICE_PRO/ULTRA
-                  environment variables, plus a /.netlify/functions/stripe-checkout function,
-                  to enable real subscriptions. Until then, the Subscribe button shows this dialog.
+                  Subscriptions are temporarily unavailable during the migration.
+                  Your current plan and journal data are unaffected.
                 </p>
               </div>
             </div>

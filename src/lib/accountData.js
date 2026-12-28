@@ -1,9 +1,9 @@
-// src/lib/firestoreData.js
-// Firestore helpers for bulk data operations (reset / delete).
-// Batches are capped at 500 writes, so everything is chunked.
+// src/lib/accountData.js
+// Bulk data helpers (reset / delete) over the Supabase data layer.
+// Deletes are chunked so one request never carries too many rows.
 
-import { collection, getDocs, writeBatch } from "firebase/firestore";
-import { db } from "../firebase";
+import { collection, getDocs, writeBatch } from "./db";
+import { db } from "./backend";
 
 // Sub-collections that hold an account's user-visible data.
 export const ACCOUNT_DATA_COLLECTIONS = [

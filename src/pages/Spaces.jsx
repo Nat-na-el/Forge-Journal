@@ -15,8 +15,8 @@ import {
   arrayUnion,
   arrayRemove,
   increment,
-} from "firebase/firestore";
-import { auth, db } from "../firebase";
+} from "../lib/db";
+import { auth, db } from "../lib/backend";
 import { Card } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import useAccent from "../hooks/useAccent";

@@ -1,7 +1,7 @@
 // src/components/ui/CsvImportModal.jsx
 import React, { useRef, useState } from "react";
-import { collection, serverTimestamp, writeBatch, doc } from "firebase/firestore";
-import { db, auth } from "../../firebase";
+import { collection, serverTimestamp, writeBatch, doc } from "../../lib/db";
+import { db, auth } from "../../lib/backend";
 import { X, Upload, FileSpreadsheet, Check, AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "./button";
 

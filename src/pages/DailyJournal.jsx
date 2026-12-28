@@ -76,7 +76,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { db, auth, storage } from "../firebase";
+import { db, auth, storage } from "../lib/backend";
 import {
   collection,
   addDoc,
@@ -88,8 +88,8 @@ import {
   query,
   orderBy,
   serverTimestamp,
-} from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+} from "../lib/db";
+import { ref, uploadBytes, getDownloadURL } from "../lib/storage";
 
 ChartJS.register(
   RadialLinearScale,
@@ -1368,7 +1368,7 @@ export default function DailyJournal({ currentAccount }) {
       setSuccessMsg("Day note saved");
     } catch (err) {
       console.error("Day note save failed:", err);
-      setError("Could not save the day note: " + (err.message || "check Firestore rules for the journal collection"));
+      setError("Could not save the day note: " + (err.message || "please try again"));
     }
   };
 
