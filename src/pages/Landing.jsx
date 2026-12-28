@@ -45,7 +45,7 @@ function ParticleField() {
     const mouse = { x: -9999, y: -9999 };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
@@ -53,7 +53,10 @@ function ParticleField() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(90, Math.max(34, Math.round((w * h) / 22000)));
+      const mobile = w < 640;
+      const count = mobile
+        ? Math.min(34, Math.max(16, Math.round((w * h) / 32000)))
+        : Math.min(72, Math.max(30, Math.round((w * h) / 26000)));
       pts = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -83,9 +86,9 @@ function ParticleField() {
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 95%, 72%, 0.85)`;
-        ctx.shadowColor = `hsla(${p.hue}, 95%, 65%, 0.9)`;
-        ctx.shadowBlur = 8;
+        ctx.fillStyle = `hsla(${p.hue}, 70%, 58%, 0.55)`;
+        ctx.shadowColor = `hsla(${p.hue}, 70%, 50%, 0.5)`;
+        ctx.shadowBlur = 4;
         ctx.fill();
         ctx.shadowBlur = 0;
         for (let j = i + 1; j < pts.length; j += 1) {
@@ -95,7 +98,7 @@ function ParticleField() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `hsla(213, 95%, 68%, ${0.20 * (1 - d / 118)})`;
+            ctx.strokeStyle = `hsla(217, 70%, 55%, ${0.12 * (1 - d / 118)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -104,6 +107,11 @@ function ParticleField() {
       raf = requestAnimationFrame(frame);
     };
 
+    let running = !reduced;
+    const onVisibility = () => {
+      if (document.hidden) { running = false; cancelAnimationFrame(raf); }
+      else if (!reduced && !running) { running = true; raf = requestAnimationFrame(frame); }
+    };
     const onMove = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
     const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
     resize();
@@ -113,11 +121,13 @@ function ParticleField() {
     } else {
       raf = requestAnimationFrame(frame);
     }
+    document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerleave', onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerleave', onLeave);
@@ -127,15 +137,18 @@ function ParticleField() {
 }
 
 function Counter({ to, suffix = '' }) {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(to); // final value first — never blank
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     let raf;
+    if (!('IntersectionObserver' in window)) { setValue(to); return undefined; }
+    const fallback = setTimeout(() => setValue(to), 3000);
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
+      clearTimeout(fallback);
       const start = performance.now();
       const tick = (now) => {
         const p = Math.min(1, (now - start) / 1300);
@@ -143,9 +156,9 @@ function Counter({ to, suffix = '' }) {
         if (p < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
+    }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); clearTimeout(fallback); cancelAnimationFrame(raf); };
   }, [to]);
   return <b ref={ref}>{value}{suffix}</b>;
 }
@@ -289,30 +302,30 @@ export default function Landing() {
             <div className="jx-reveal jx-in jx-d2 jx-dash-scene">
               <div className="jx-dash" aria-label="Example Journalx dashboard">
                 <div className="jx-dash-shine" aria-hidden="true" />
-                <div className="jx-float jx-float-1">Best-day share<b className="jx-cyan-t">within limit</b></div>
-                <div className="jx-float jx-float-2">Playbook rules<b className="jx-up">followed</b></div>
-                <div className="jx-float jx-float-3"><Sparkles size={15} /> Review streak<b className="jx-violet-t">keep it going</b></div>
+                <div className="jx-float jx-float-1">Best-day share<b className="jx-cyan-t">18% · within limit</b></div>
+                <div className="jx-float jx-float-2">Playbook rules<b className="jx-up">9/10 followed</b></div>
+                <div className="jx-float jx-float-3"><Sparkles size={15} /> Review streak<b className="jx-violet-t">6 days</b></div>
                 <div className="jx-dash-head">
                   <span className="jx-dash-title"><span className="jx-live-dot" />Account overview</span>
                   <span className="jx-chip">Example</span>
                 </div>
                 <div className="jx-stats">
-                  <div className="jx-stat"><small>Win rate</small><b className="jx-up">—%</b></div>
-                  <div className="jx-stat"><small>Avg R</small><b className="jx-cyan-t">—R</b></div>
-                  <div className="jx-stat"><small>Equity</small><b>—</b></div>
+                  <div className="jx-stat"><small>Win rate</small><b className="jx-up">58%</b></div>
+                  <div className="jx-stat"><small>Avg R</small><b className="jx-cyan-t">+1.8R</b></div>
+                  <div className="jx-stat"><small>Profit factor</small><b>1.64</b></div>
                 </div>
                 <div className="jx-chart">
                   <svg viewBox="0 0 520 190" width="100%" height="170" role="img" aria-label="Illustrative equity curve">
                     <defs>
                       <linearGradient id="jxFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2563eb" stopOpacity="0.45" />
-                        <stop offset="55%" stopColor="#22d3ee" stopOpacity="0.16" />
-                        <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#1e40af" stopOpacity="0.45" />
+                        <stop offset="55%" stopColor="#0e7490" stopOpacity="0.16" />
+                        <stop offset="100%" stopColor="#0e7490" stopOpacity="0" />
                       </linearGradient>
                       <linearGradient id="jxStroke" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#3b82f6" />
-                        <stop offset="55%" stopColor="#22d3ee" />
-                        <stop offset="100%" stopColor="#a78bfa" />
+                        <stop offset="0%" stopColor="#2563eb" />
+                        <stop offset="55%" stopColor="#0e7490" />
+                        <stop offset="100%" stopColor="#7c6bb0" />
                       </linearGradient>
                       <filter id="jxGlow" x="-20%" y="-40%" width="140%" height="180%">
                         <feGaussianBlur stdDeviation="5" result="b" />
@@ -320,15 +333,15 @@ export default function Landing() {
                       </filter>
                     </defs>
                     {[38, 76, 114, 152].map((y) => (
-                      <line key={y} x1="0" y1={y} x2="520" y2={y} stroke="rgba(147,197,253,.12)" strokeDasharray="4 6" />
+                      <line key={y} x1="0" y1={y} x2="520" y2={y} stroke="rgba(120,150,210,.10)" strokeDasharray="4 6" />
                     ))}
                     <path className="jx-area" fill="url(#jxFill)" d="M0,158 C60,150 90,128 140,132 C190,136 215,104 270,98 C325,92 350,116 400,84 C440,58 480,44 520,30 L520,190 L0,190 Z" />
-                    <path className="jx-line-glow" fill="none" stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="9" strokeLinecap="round"
+                    <path className="jx-line-glow" fill="none" stroke="#0e7490" strokeOpacity="0.18" strokeWidth="9" strokeLinecap="round"
                       d="M0,158 C60,150 90,128 140,132 C190,136 215,104 270,98 C325,92 350,116 400,84 C440,58 480,44 520,30" />
                     <path className="jx-line" fill="none" stroke="url(#jxStroke)" strokeWidth="3.5" strokeLinecap="round" filter="url(#jxGlow)"
                       d="M0,158 C60,150 90,128 140,132 C190,136 215,104 270,98 C325,92 350,116 400,84 C440,58 480,44 520,30" />
-                    <circle className="jx-end-pulse" cx="512" cy="32" r="7" fill="none" stroke="#22d3ee" strokeWidth="2" />
-                    <circle cx="512" cy="32" r="5" fill="#a5f3fc" />
+                    <circle className="jx-end-pulse" cx="512" cy="32" r="7" fill="none" stroke="#0e7490" strokeWidth="2" />
+                    <circle cx="512" cy="32" r="5" fill="#93c5fd" />
                   </svg>
                   <div className="jx-candles" aria-hidden="true">
                     {CANDLES.map((c, i) => (
@@ -340,6 +353,7 @@ export default function Landing() {
                     ))}
                   </div>
                 </div>
+                <p className="jx-dash-note">Example data — your numbers come from your own trades.</p>
               </div>
             </div>
           </div>
