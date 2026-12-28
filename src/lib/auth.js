@@ -150,7 +150,7 @@ export async function createUserWithEmailAndPassword(_auth, email, password) {
     email,
     password,
     options: {
-      emailRedirectTo: `${window.location.origin}/login`,
+      emailRedirectTo: `${window.location.origin}/login?confirmed=1`,
     },
   });
   if (error) {
@@ -187,7 +187,7 @@ export async function sendEmailVerification(user) {
   const { error } = await supabase.auth.resend({
     type: "signup",
     email,
-    options: { emailRedirectTo: `${window.location.origin}/login` },
+    options: { emailRedirectTo: `${window.location.origin}/login?confirmed=1` },
   });
   if (error) throw authError(error.message, error.code || "auth/unknown");
 }
