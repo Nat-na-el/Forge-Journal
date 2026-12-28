@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   sendEmailVerification,
+  signOut,
   signInWithEmailAndPassword,
   signInWithGoogle,
 } from '../lib/auth';
@@ -23,7 +24,11 @@ export default function Login() {
     const params = new URLSearchParams(window.location.search);
     const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if (params.get('confirmed') === '1' || hash.get('type') === 'signup') {
-      setNotice('Email confirmed. Sign in to continue.');
+      // Confirmation link creates a session; sign out so the user
+      // lands cleanly on the login form and signs in themselves.
+      signOut().catch(() => {});
+      window.history.replaceState(null, '', '/login');
+      setNotice('Email confirmed. Sign in.');
     }
     const linkError = hash.get('error_description');
     if (linkError) setError('That link expired. Sign in to get a new one.');
@@ -76,7 +81,7 @@ export default function Login() {
         // resend the confirmation link so they can finish confirming.
         try {
           await sendEmailVerification(normalizedEmail);
-          setNotice('Confirm your email first. New link sent.');
+          setNotice('New confirmation link sent.');
         } catch (sendErr) {
           setError('Confirm your email first. Wait a moment, then try again.');
         }

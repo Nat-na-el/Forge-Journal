@@ -43,7 +43,7 @@ export default function Register() {
       setPassword('');
       setConfirmPassword('');
       if (userCredential.needsConfirmation) {
-        setNotice('Check your email to confirm your account.');
+        setNotice('Confirmation email sent.');
       } else {
         navigate('/dashboard', { replace: true });
       }
