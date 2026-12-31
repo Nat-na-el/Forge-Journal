@@ -76,13 +76,13 @@ const createdMs = (account) => asDate(account.createdAt)?.getTime() || 0;
 
 const brokerOf = (account) => {
   const fromMeta = account.mt5AccountInfo?.broker;
-  if (fromMeta) return findBroker(fromMeta) || { name: fromMeta, mark: fromMeta.slice(0, 2).toUpperCase(), bg: "#1f1f2b", fg: "#ffffff" };
-  if (account.broker) return findBroker(account.broker) || { name: account.broker, mark: account.broker.slice(0, 2).toUpperCase(), bg: "#1f1f2b", fg: "#ffffff" };
+  if (fromMeta) return findBroker(fromMeta) || { name: fromMeta, mark: fromMeta.slice(0, 2).toUpperCase(), bg: "#0d2650", fg: "#ffffff" };
+  if (account.broker) return findBroker(account.broker) || { name: account.broker, mark: account.broker.slice(0, 2).toUpperCase(), bg: "#0d2650", fg: "#ffffff" };
   if (account.mt5Connected || account.mt5Server) {
     const guess = String(account.mt5Server || "MetaTrader").split("-")[0];
     return findBroker(guess) || { name: guess, mark: "MT", bg: "#1F6FEB", fg: "#ffffff" };
   }
-  return { name: "Custom", mark: "C", bg: "#1f1f2b", fg: "#ffffff" };
+  return { name: "Custom", mark: "C", bg: "#0d2650", fg: "#ffffff" };
 };
 
 const StatusPill = ({ account }) => {
@@ -339,7 +339,7 @@ export default function AccountSelectionPage({ onDeleteAccount, onResetAccount, 
                       aria-label="Select all accounts"
                       checked={allSelected}
                       onChange={(e) => toggleAll(e.target.checked)}
-                      className="h-3.5 w-3.5 cursor-pointer rounded border-[#33334a] bg-transparent accent-[#6C47FF]"
+                      className="h-3.5 w-3.5 cursor-pointer rounded border-[#2a5291] bg-transparent accent-[#1776d6]"
                     />
                   </th>
                   <th scope="col" className={AT_TH}>Account name</th>
@@ -369,7 +369,7 @@ export default function AccountSelectionPage({ onDeleteAccount, onResetAccount, 
                   <tr>
                     <td colSpan={10} className="px-4 py-14">
                       <div className="flex flex-col items-center text-center">
-                        <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#6C47FF]/15" style={{ color: AT_ACCENT }}>
+                        <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#1776d6]/15" style={{ color: AT_ACCENT }}>
                           <Wallet size={20} />
                         </span>
                         <p className="text-[15px] font-semibold text-white">No trading accounts yet</p>
@@ -407,7 +407,7 @@ export default function AccountSelectionPage({ onDeleteAccount, onResetAccount, 
                                 e.target.checked ? [...prev, account.id] : prev.filter((id) => id !== account.id)
                               )
                             }
-                            className="h-3.5 w-3.5 cursor-pointer rounded border-[#33334a] bg-transparent accent-[#6C47FF]"
+                            className="h-3.5 w-3.5 cursor-pointer rounded border-[#2a5291] bg-transparent accent-[#1776d6]"
                           />
                         </td>
                         <td className="px-2.5 py-2.5">
@@ -423,11 +423,11 @@ export default function AccountSelectionPage({ onDeleteAccount, onResetAccount, 
                             >
                               {account.name?.charAt(0)?.toUpperCase() || "A"}
                             </span>
-                            <span className="truncate text-[13px] font-medium text-[#e8e9f7] group-hover:text-white">
+                            <span className="truncate text-[13px] font-medium text-[#f2f6ff] group-hover:text-white">
                               {account.name}
                             </span>
                             {isActive && (
-                              <span className="shrink-0 rounded bg-[#6C47FF]/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide" style={{ color: "#b9a6ff" }}>
+                              <span className="shrink-0 rounded bg-[#1776d6]/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide" style={{ color: "#8fc1f9" }}>
                                 Active
                               </span>
                             )}
@@ -474,13 +474,13 @@ export default function AccountSelectionPage({ onDeleteAccount, onResetAccount, 
                         </td>
                         <td
                           className={`${AT_TD} text-right tabular-nums`}
-                          style={{ color: Number(balance) < 0 ? AT_NEG : "#e8e9f7" }}
+                          style={{ color: Number(balance) < 0 ? AT_NEG : "#f2f6ff" }}
                         >
                           {money(balance)}
                         </td>
                         <td className={AT_TD}>{account.profitCalculation || "FIFO"}</td>
-                        <td className={`${AT_TD} text-[#8a8fb5]`}>{fmtStamp(account.mt5LastSync || account.updatedAt || account.createdAt)}</td>
-                        <td className={`${AT_TD} text-[#8a8fb5]`}>{nextUpdate(account)}</td>
+                        <td className={`${AT_TD} text-[#9db1cf]`}>{fmtStamp(account.mt5LastSync || account.updatedAt || account.createdAt)}</td>
+                        <td className={`${AT_TD} text-[#9db1cf]`}>{nextUpdate(account)}</td>
                         <td className="px-2.5 py-2.5">
                           <div className="flex items-center justify-end gap-0.5">
                             {account.mt5Connected ? (
@@ -559,7 +559,7 @@ export default function AccountSelectionPage({ onDeleteAccount, onResetAccount, 
             <div
               role="menu"
               onClick={(e) => e.stopPropagation()}
-              className="fixed z-50 w-52 overflow-hidden rounded-lg border border-[#262633] bg-[#15151f] py-1 shadow-xl shadow-black/50"
+              className="fixed z-50 w-52 overflow-hidden rounded-lg border border-[#1c3a68] bg-[#15151f] py-1 shadow-xl shadow-black/50"
               style={{ top: menuPos.top, left: Math.max(8, menuPos.left - 208) }}
             >
               <button
@@ -601,7 +601,7 @@ export default function AccountSelectionPage({ onDeleteAccount, onResetAccount, 
                 </button>
               )}
               {(onRenameAccount || onResetAccount || onDeleteAccount) && (
-                <div className="my-1 border-t border-[#262633]" />
+                <div className="my-1 border-t border-[#1c3a68]" />
               )}
               {onRenameAccount && (
                 <button role="menuitem" type="button" onClick={() => handleRename(account)} className={item}>

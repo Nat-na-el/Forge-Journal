@@ -435,7 +435,7 @@ Provide: (1) a one-line summary of the week, (2) 2-3 specific observations from 
     : [{ id: "hello", role: "assistant", content: GREETING, ts: new Date().toISOString() }];
 
   return (
-    <div className="min-h-screen w-full bg-[#f4f5fa] p-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full bg-[#f6f7f9] p-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:p-6 lg:p-8">
       <div className="mx-auto max-w-[1600px] space-y-4">
         {/* Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -471,7 +471,7 @@ Provide: (1) a one-line summary of the week, (2) 2-3 specific observations from 
           <select
             value={agent.id}
             onChange={(e) => setAgent(AGENTS.find((a) => a.id === e.target.value) || AGENTS[0])}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${DIVIDER} ${HEAD} ${FOCUS} bg-white dark:bg-[#101024]`}
+            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${DIVIDER} ${HEAD} ${FOCUS} bg-white dark:bg-[#0a1f44]`}
             aria-label="AI agent"
           >
             {AGENTS.map((a) => (
@@ -489,7 +489,7 @@ Provide: (1) a one-line summary of the week, (2) 2-3 specific observations from 
           {messages.length > 0 && (
             <button
               onClick={clearChat}
-              className={`ml-auto inline-flex items-center gap-1.5 text-xs font-medium ${MUTED} hover:text-[#14142b] dark:hover:text-white`}
+              className={`ml-auto inline-flex items-center gap-1.5 text-xs font-medium ${MUTED} hover:text-[#0a1f44] dark:hover:text-white`}
             >
               <Trash2 size={14} /> Clear chat
             </button>
@@ -551,7 +551,7 @@ Provide: (1) a one-line summary of the week, (2) 2-3 specific observations from 
                   </div>
                 </div>
                 {weeklyReview && (
-                  <div className={`mt-4 rounded-xl border p-4 ${DIVIDER} bg-white dark:bg-[#101024]`}>
+                  <div className={`mt-4 rounded-xl border p-4 ${DIVIDER} bg-white dark:bg-[#0a1f44]`}>
                     <div className={`mb-2 text-[10px] font-semibold uppercase tracking-wide ${MUTED}`}>
                       AI Review ({agent.name})
                     </div>
@@ -575,7 +575,7 @@ Provide: (1) a one-line summary of the week, (2) 2-3 specific observations from 
                   className={`max-w-[92%] rounded-2xl px-4 py-3 text-sm shadow-sm sm:max-w-[80%] sm:text-[15px] ${
                     m.role === "user"
                       ? "rounded-br-md text-white"
-                      : `rounded-bl-md border bg-[#f7f8fc] dark:bg-[#101024] ${DIVIDER} ${HEAD}`
+                      : `rounded-bl-md border bg-[#fbfcfd] dark:bg-[#0a1f44] ${DIVIDER} ${HEAD}`
                   }`}
                   style={m.role === "user" ? { backgroundColor: ac.hex } : undefined}
                 >
@@ -601,7 +601,7 @@ Provide: (1) a one-line summary of the week, (2) 2-3 specific observations from 
             {sending && (
               <div className="flex justify-start">
                 <div
-                  className={`flex items-center gap-2 rounded-2xl rounded-bl-md border px-4 py-3 text-sm ${DIVIDER} bg-[#f7f8fc] dark:bg-[#101024] ${MUTED}`}
+                  className={`flex items-center gap-2 rounded-2xl rounded-bl-md border px-4 py-3 text-sm ${DIVIDER} bg-[#fbfcfd] dark:bg-[#0a1f44] ${MUTED}`}
                 >
                   <Loader2 className="h-4 w-4 animate-spin" /> Thinking…
                 </div>

@@ -20,7 +20,7 @@ import {
   AT_PRIMARY,
 } from "../lib/addTradeTheme";
 
-const label = "mb-1.5 block text-[12px] font-medium text-[#c9cbe0]";
+const label = "mb-1.5 block text-[12px] font-medium text-[#c3d0e4]";
 const hint = "mt-1.5 text-[11px] leading-relaxed text-[#5d6078]";
 
 export default function CustomAccountPage() {
@@ -104,13 +104,13 @@ export default function CustomAccountPage() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse at 24% 46%, rgba(108,71,255,0.16), transparent 62%)" }}
+        style={{ background: "radial-gradient(ellipse at 24% 46%, rgba(23,118,214,0.16), transparent 62%)" }}
       />
       <button
         type="button"
         onClick={goBack}
         aria-label="Close and go back to broker selection"
-        className={`absolute right-4 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-[#8a8fb5] transition-colors hover:bg-[#1a1a26] hover:text-white ${AT_FOCUS}`}
+        className={`absolute right-4 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-[#9db1cf] transition-colors hover:bg-[#1a1a26] hover:text-white ${AT_FOCUS}`}
       >
         <X size={20} />
       </button>
@@ -137,7 +137,7 @@ export default function CustomAccountPage() {
 
         <div className={`${AT_CARD} mt-7`}>
           {brokerMeta && (
-            <div className="mb-5 flex items-center gap-3 rounded-lg border border-[#23232f] bg-[#111119] px-3 py-2.5">
+            <div className="mb-5 flex items-center gap-3 rounded-lg border border-[#1c3a68] bg-[#111119] px-3 py-2.5">
               <span
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold"
                 style={{ backgroundColor: brokerMeta.bg, color: brokerMeta.fg }}
@@ -237,13 +237,13 @@ export default function CustomAccountPage() {
               </div>
             </div>
 
-            <p className="rounded-lg border border-[#23232f] bg-[#111119] px-3 py-2.5 text-[11px] leading-relaxed text-[#8a8fb5]">
-              Trades are matched <span className="font-semibold text-[#c9cbe0]">FIFO</span>. You can link a broker
+            <p className="rounded-lg border border-[#1c3a68] bg-[#111119] px-3 py-2.5 text-[11px] leading-relaxed text-[#9db1cf]">
+              Trades are matched <span className="font-semibold text-[#c3d0e4]">FIFO</span>. You can link a broker
               later from My trading accounts — existing trades stay where they are.
             </p>
 
             <div className="flex gap-2.5 pt-1">
-              <button type="button" onClick={goBack} disabled={saving} className={`${AT_PRIMARY} flex-1 bg-transparent text-[#c9cbe0] ring-1 ring-inset ring-[#262633] hover:bg-[#171722] disabled:bg-transparent`}>
+              <button type="button" onClick={goBack} disabled={saving} className={`${AT_PRIMARY} flex-1 bg-transparent text-[#c3d0e4] ring-1 ring-inset ring-[#1c3a68] hover:bg-[#171722] disabled:bg-transparent`}>
                 Back
               </button>
               <button type="submit" disabled={saving} className={`${AT_PRIMARY} flex-1`}>
@@ -268,7 +268,7 @@ export default function CustomAccountPage() {
           <button
             type="button"
             onClick={() => navigate("/add-trade/mt5")}
-            className={`rounded font-semibold text-[#b9a6ff] hover:text-white ${AT_FOCUS}`}
+            className={`rounded font-semibold text-[#8fc1f9] hover:text-white ${AT_FOCUS}`}
           >
             Link MetaTrader with an investor password
           </button>

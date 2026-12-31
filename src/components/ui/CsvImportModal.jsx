@@ -338,23 +338,23 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
 
   return (
     <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#e6e8f2] bg-white text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white">
+      <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#e2e7f0] bg-white text-[#0a1f44] shadow-2xl dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#e6e8f2] px-5 py-4 dark:border-[#262645]">
+        <div className="flex items-center justify-between border-b border-[#e2e7f0] px-5 py-4 dark:border-[#1c3a68]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6C47FF]/15">
-              <FileSpreadsheet className="h-5 w-5 text-[#6C47FF]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1776d6]/15">
+              <FileSpreadsheet className="h-5 w-5 text-[#1776d6]" />
             </div>
             <div>
               <h3 className="text-lg font-bold">Import trades from CSV</h3>
-              <p className="text-xs text-[#6b7090] dark:text-[#8a8fb5]">
+              <p className="text-xs text-[#5b6b82] dark:text-[#9db1cf]">
                 {currentAccount?.name || "Account"}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-md p-1.5 text-[#6b7090] hover:bg-[#e6e8f2] dark:hover:bg-[#262645]"
+            className="rounded-md p-1.5 text-[#5b6b82] hover:bg-[#e2e7f0] dark:hover:bg-[#1c3a68]"
             aria-label="Close"
           >
             <X size={18} />
@@ -373,12 +373,12 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
           {step === "upload" && (
             <div
               onClick={() => fileRef.current?.click()}
-              className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#c8cbe0] bg-[#f7f8fc] py-14 transition hover:border-[#6C47FF] hover:bg-[#6C47FF]/5 dark:border-[#3a3a5c] dark:bg-[#101024]"
+              className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#c8cbe0] bg-[#fbfcfd] py-14 transition hover:border-[#1776d6] hover:bg-[#1776d6]/5 dark:border-[#3a3a5c] dark:bg-[#0a1f44]"
             >
-              <Upload className="h-10 w-10 text-[#6C47FF]" />
+              <Upload className="h-10 w-10 text-[#1776d6]" />
               <div className="text-center">
                 <p className="font-semibold">Click to upload CSV</p>
-                <p className="mt-1 text-xs text-[#6b7090] dark:text-[#8a8fb5]">
+                <p className="mt-1 text-xs text-[#5b6b82] dark:text-[#9db1cf]">
                   Supports common broker & journal exports
                 </p>
               </div>
@@ -397,7 +397,7 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
             <>
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium">{fileName}</span>
-                <span className="text-[#6b7090] dark:text-[#8a8fb5]">
+                <span className="text-[#5b6b82] dark:text-[#9db1cf]">
                   {rows.length} rows detected
                 </span>
               </div>
@@ -420,13 +420,13 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
                   ["confluences", "Tags / Setup"],
                 ].map(([field, label]) => (
                   <div key={field}>
-                    <label className="mb-1 block text-xs font-semibold text-[#6b7090] dark:text-[#8a8fb5]">
+                    <label className="mb-1 block text-xs font-semibold text-[#5b6b82] dark:text-[#9db1cf]">
                       {label}
                     </label>
                     <select
                       value={mapping[field] ?? ""}
                       onChange={(e) => changeMapping(field, e.target.value)}
-                      className="w-full rounded-lg border border-[#e6e8f2] bg-white px-2 py-2 text-sm outline-none focus:border-[#6C47FF] dark:border-[#262645] dark:bg-[#101024]"
+                      className="w-full rounded-lg border border-[#e2e7f0] bg-white px-2 py-2 text-sm outline-none focus:border-[#1776d6] dark:border-[#1c3a68] dark:bg-[#0a1f44]"
                     >
                       <option value="">— skip —</option>
                       {headers.map((h, i) => (
@@ -440,9 +440,9 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
               </div>
 
               {/* Preview table */}
-              <div className="overflow-x-auto rounded-xl border border-[#e6e8f2] dark:border-[#262645]">
+              <div className="overflow-x-auto rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68]">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#f7f8fc] dark:bg-[#101024]">
+                  <thead className="bg-[#fbfcfd] dark:bg-[#0a1f44]">
                     <tr>
                       <th className="px-3 py-2 font-semibold">Pair</th>
                       <th className="px-3 py-2 font-semibold">Dir</th>
@@ -454,7 +454,7 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
                   </thead>
                   <tbody>
                     {preview.map((t, i) => (
-                      <tr key={i} className="border-t border-[#e6e8f2] dark:border-[#262645]">
+                      <tr key={i} className="border-t border-[#e2e7f0] dark:border-[#1c3a68]">
                         <td className="px-3 py-2 font-medium">{t.pair || "—"}</td>
                         <td className="px-3 py-2">{t.direction}</td>
                         <td className="px-3 py-2">{t.entry || "—"}</td>
@@ -462,7 +462,7 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
                         <td className={`px-3 py-2 font-semibold ${t.pnl >= 0 ? "text-emerald-500" : "text-rose-500"}`}>
                           {t.pnl}
                         </td>
-                        <td className="px-3 py-2 text-[#6b7090]">{t.openDateTime || "—"}</td>
+                        <td className="px-3 py-2 text-[#5b6b82]">{t.openDateTime || "—"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -476,7 +476,7 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
                 <Button
                   onClick={doImport}
                   disabled={!requiredOk}
-                  style={{ backgroundColor: "#6C47FF" }}
+                  style={{ backgroundColor: "#1776d6" }}
                   className="text-white hover:brightness-110 disabled:opacity-50"
                 >
                   Import {rows.length} trades
@@ -488,15 +488,15 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
           {/* STEP: Importing */}
           {step === "importing" && (
             <div className="flex flex-col items-center gap-4 py-10">
-              <Loader2 className="h-10 w-10 animate-spin text-[#6C47FF]" />
+              <Loader2 className="h-10 w-10 animate-spin text-[#1776d6]" />
               <p className="font-medium">Importing trades…</p>
-              <div className="h-2 w-64 overflow-hidden rounded-full bg-[#e6e8f2] dark:bg-[#262645]">
+              <div className="h-2 w-64 overflow-hidden rounded-full bg-[#e2e7f0] dark:bg-[#1c3a68]">
                 <div
-                  className="h-full rounded-full bg-[#6C47FF] transition-all"
+                  className="h-full rounded-full bg-[#1776d6] transition-all"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="text-sm text-[#6b7090]">
+              <p className="text-sm text-[#5b6b82]">
                 {importedCount} / {rows.length}
               </p>
             </div>
@@ -509,12 +509,12 @@ export default function CsvImportModal({ currentAccount, onClose, onImported }) 
                 <Check className="h-7 w-7 text-emerald-500" />
               </div>
               <p className="text-lg font-bold">Import complete</p>
-              <p className="text-sm text-[#6b7090]">
+              <p className="text-sm text-[#5b6b82]">
                 Successfully imported <strong>{importedCount}</strong> trades.
               </p>
               <Button
                 onClick={onClose}
-                style={{ backgroundColor: "#6C47FF" }}
+                style={{ backgroundColor: "#1776d6" }}
                 className="mt-2 text-white hover:brightness-110"
               >
                 Close

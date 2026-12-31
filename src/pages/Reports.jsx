@@ -61,14 +61,14 @@ import { FOCUS, HEAD, MUTED, NEG, NEG_T, POS, POS_T } from "../lib/uiTokens";
 // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Look & feel Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 // The reports surface is a light, dense data view. Colours stay ours: violet
 // accent, green profit, red loss, hairline dividers.
-const ACCENT = "#6C47FF";
-const PANEL_BG = "bg-white dark:bg-[#13131f]";
+const ACCENT = "#1776d6";
+const PANEL_BG = "bg-white dark:bg-[#0a1f44]";
 const PANEL_BORDER = "border-[#eceef4] dark:border-[#252538]";
 const CARD_BASE = `rounded-lg border ${PANEL_BORDER} ${PANEL_BG}`;
-const TITLE = "text-[11px] font-bold uppercase tracking-[0.045em] text-[#3f4354] dark:text-[#c9cbe0]";
+const TITLE = "text-[11px] font-bold uppercase tracking-[0.045em] text-[#3f4354] dark:text-[#c3d0e4]";
 const SUBTITLE = "text-[10px] font-semibold uppercase tracking-[0.035em] text-[#9aa1b1] dark:text-[#7e84a3]";
 const ROW_LABEL = "text-[12.5px] leading-5 text-[#4b5162] dark:text-[#a4a8c0]";
-const ROW_VALUE = "text-[12.5px] font-semibold leading-5 tabular-nums text-[#14142b] dark:text-white";
+const ROW_VALUE = "text-[12.5px] font-semibold leading-5 tabular-nums text-[#0a1f44] dark:text-white";
 const ROW_LINE = "border-[#f4f5f9] dark:border-[#202033]";
 
 const METRICS = [
@@ -278,7 +278,7 @@ function MenuItem({ children, onClick, active = false, icon: Icon, tone = "" }) 
       onClick={onClick}
       className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12.5px] font-medium transition-colors ${FOCUS} ${
         active
-          ? "bg-[#f1efff] text-[#4b2fe0] dark:bg-[#6C47FF]/15 dark:text-[#b7a6ff]"
+          ? "bg-[#f1efff] text-[#4b2fe0] dark:bg-[#1776d6]/15 dark:text-[#8fc1f9]"
           : `text-[#4b5162] hover:bg-[#f5f6fb] dark:text-[#a4a8c0] dark:hover:bg-white/5 ${tone}`
       }`}
     >
@@ -511,14 +511,14 @@ function WinDonut({ winRate, wins, losses }) {
         <div className="flex items-start gap-2.5">
           <span className="mt-1 h-2.5 w-2.5 rounded-[2px]" style={{ backgroundColor: POS }} />
           <div>
-            <div className={`text-[13px] font-semibold tabular-nums text-[#14142b] dark:text-white`}>{wins}</div>
+            <div className={`text-[13px] font-semibold tabular-nums text-[#0a1f44] dark:text-white`}>{wins}</div>
             <div className={`text-[10px] ${SUBTITLE}`}>winners</div>
           </div>
         </div>
         <div className="flex items-start gap-2.5">
           <span className="mt-1 h-2.5 w-2.5 rounded-[2px]" style={{ backgroundColor: NEG }} />
           <div>
-            <div className={`text-[13px] font-semibold tabular-nums text-[#14142b] dark:text-white`}>{losses}</div>
+            <div className={`text-[13px] font-semibold tabular-nums text-[#0a1f44] dark:text-white`}>{losses}</div>
             <div className={`text-[10px] ${SUBTITLE}`}>losers</div>
           </div>
         </div>
@@ -1075,12 +1075,12 @@ function TagListInput({ value, onChange, placeholder = "Add tag" }) {
 
   return (
     <div
-      className={`flex min-h-8 w-full flex-wrap items-center gap-1 rounded-[5px] border ${PANEL_BORDER} bg-white px-1.5 py-1 dark:bg-[#0b0b16]`}
+      className={`flex min-h-8 w-full flex-wrap items-center gap-1 rounded-[5px] border ${PANEL_BORDER} bg-white px-1.5 py-1 dark:bg-[#050b1a]`}
     >
       {value.map((tag) => (
         <span
           key={tag}
-          className="inline-flex max-w-full items-center gap-1 rounded bg-[#f1efff] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#4b2fe0] dark:bg-[#6C47FF]/20 dark:text-[#b7a6ff]"
+          className="inline-flex max-w-full items-center gap-1 rounded bg-[#f1efff] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#4b2fe0] dark:bg-[#1776d6]/20 dark:text-[#8fc1f9]"
         >
           <span className="truncate">{tag}</span>
           <button
@@ -1108,7 +1108,7 @@ function TagListInput({ value, onChange, placeholder = "Add tag" }) {
         onBlur={() => commit(draft)}
         placeholder={value.length ? "" : placeholder}
         aria-label="Add tag"
-        className="min-w-[54px] flex-1 bg-transparent px-0.5 py-0.5 text-[11.5px] text-[#14142b] outline-none placeholder:text-[#9aa1b1] dark:text-white"
+        className="min-w-[54px] flex-1 bg-transparent px-0.5 py-0.5 text-[11.5px] text-[#0a1f44] outline-none placeholder:text-[#9aa1b1] dark:text-white"
       />
     </div>
   );
@@ -1744,7 +1744,7 @@ export default function Reports({ currentAccount }) {
             if (event.target.value) setPeriod("custom");
           }}
           aria-label="Custom start date"
-          className={`h-8 w-full rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] outline-none focus:ring-2 focus:ring-[#6C47FF] dark:bg-[#0b0b16] dark:text-white`}
+          className={`h-8 w-full rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] outline-none focus:ring-2 focus:ring-[#1776d6] dark:bg-[#050b1a] dark:text-white`}
         />
         <input
           type="date"
@@ -1754,7 +1754,7 @@ export default function Reports({ currentAccount }) {
             if (event.target.value) setPeriod("custom");
           }}
           aria-label="Custom end date"
-          className={`h-8 w-full rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] outline-none focus:ring-2 focus:ring-[#6C47FF] dark:bg-[#0b0b16] dark:text-white`}
+          className={`h-8 w-full rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] outline-none focus:ring-2 focus:ring-[#1776d6] dark:bg-[#050b1a] dark:text-white`}
         />
         {period === "custom" && (!customStart || !customEnd) ? (
           <p className={`px-1 text-[10px] ${MUTED}`}>Pick both dates to apply the range.</p>
@@ -1768,7 +1768,7 @@ export default function Reports({ currentAccount }) {
           value={beBand}
           onChange={(event) => setBeBand(Number(event.target.value))}
           aria-label="Breakeven band in R"
-          className={`h-8 w-full rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] outline-none focus:ring-2 focus:ring-[#6C47FF] dark:bg-[#0b0b16] dark:text-white`}
+          className={`h-8 w-full rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] outline-none focus:ring-2 focus:ring-[#1776d6] dark:bg-[#050b1a] dark:text-white`}
         >
           {[[0, "Off"], [0.05, "Ã‚Â±0.05R"], [0.1, "Ã‚Â±0.10R"], [0.2, "Ã‚Â±0.20R"], [0.3, "Ã‚Â±0.30R"], [0.5, "Ã‚Â±0.50R"]].map(
             ([value, label]) => (
@@ -1796,15 +1796,15 @@ export default function Reports({ currentAccount }) {
     </>
   );
 
-  const iconButton = `flex h-8 w-8 items-center justify-center rounded-md border ${PANEL_BORDER} bg-white text-[#6b7090] transition-colors hover:bg-[#f5f6fb] dark:bg-[#13131f] dark:text-[#8a8fb5] dark:hover:bg-white/5 ${FOCUS}`;
+  const iconButton = `flex h-8 w-8 items-center justify-center rounded-md border ${PANEL_BORDER} bg-white text-[#5b6b82] transition-colors hover:bg-[#f5f6fb] dark:bg-[#0a1f44] dark:text-[#9db1cf] dark:hover:bg-white/5 ${FOCUS}`;
 
   return (
-    <div className="min-h-full bg-[#f7f8fb] px-3 pb-12 pt-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:px-5">
+    <div className="min-h-full bg-[#f7f8fb] px-3 pb-12 pt-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:px-5">
       <div className="mx-auto max-w-[1500px]">
         {/* Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Header + tabs Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */}
-        <div className="-mx-3 border-b border-[#eceef4] bg-white px-3 pt-1 dark:border-[#252538] dark:bg-[#0b0b16] sm:-mx-5 sm:px-5">
+        <div className="-mx-3 border-b border-[#eceef4] bg-white px-3 pt-1 dark:border-[#252538] dark:bg-[#050b1a] sm:-mx-5 sm:px-5">
           <div className="flex flex-col justify-between gap-3 pb-2 lg:flex-row lg:items-center">
-            <h1 className="text-[21px] font-bold tracking-tight text-[#14142b] dark:text-white">Reports</h1>
+            <h1 className="text-[21px] font-bold tracking-tight text-[#0a1f44] dark:text-white">Reports</h1>
 
             <div className="flex flex-wrap items-center gap-2">
               <Menu
@@ -1813,7 +1813,7 @@ export default function Reports({ currentAccount }) {
                   <button
                     type="button"
                     onClick={toggle}
-                    className={`flex h-8 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[12px] font-medium text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#13131f] dark:text-[#c9cbe0] dark:hover:bg-white/5 ${FOCUS}`}
+                    className={`flex h-8 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[12px] font-medium text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#0a1f44] dark:text-[#c3d0e4] dark:hover:bg-white/5 ${FOCUS}`}
                     aria-label="Filters"
                   >
                     <Filter size={13} className="text-[#7c6cf0]" />
@@ -1831,7 +1831,7 @@ export default function Reports({ currentAccount }) {
                   <button
                     type="button"
                     onClick={toggle}
-                    className={`flex h-8 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[12px] font-medium tabular-nums text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#13131f] dark:text-[#c9cbe0] dark:hover:bg-white/5 ${FOCUS}`}
+                    className={`flex h-8 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[12px] font-medium tabular-nums text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#0a1f44] dark:text-[#c3d0e4] dark:hover:bg-white/5 ${FOCUS}`}
                     aria-label={`Date range ${range.label}`}
                   >
                     <CalendarDays size={13} className="text-[#7c6cf0]" />
@@ -1849,7 +1849,7 @@ export default function Reports({ currentAccount }) {
                   <button
                     type="button"
                     onClick={toggle}
-                    className={`flex h-8 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[12px] font-medium text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#13131f] dark:text-[#c9cbe0] dark:hover:bg-white/5 ${FOCUS}`}
+                    className={`flex h-8 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[12px] font-medium text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#0a1f44] dark:text-[#c3d0e4] dark:hover:bg-white/5 ${FOCUS}`}
                     aria-label="Account filter"
                   >
                     <Wallet size={13} className="text-[#7c6cf0]" />
@@ -1898,15 +1898,15 @@ export default function Reports({ currentAccount }) {
                       aria-pressed={tab === key}
                       className={`relative flex shrink-0 items-center gap-1.5 px-2.5 py-2.5 text-[12px] font-semibold transition-colors sm:px-3 sm:text-[12.5px] ${FOCUS} ${
                         tab === key
-                          ? "text-[#5a3cff] dark:text-[#b7a6ff]"
-                          : "text-[#6b7090] hover:text-[#14142b] dark:text-[#8a8fb5] dark:hover:text-white"
+                          ? "text-[#5a3cff] dark:text-[#8fc1f9]"
+                          : "text-[#5b6b82] hover:text-[#0a1f44] dark:text-[#9db1cf] dark:hover:text-white"
                       }`}
                     >
                       <Icon size={14} className="hidden sm:block" />
                       {label}
                       <ChevronDown size={12} className="opacity-70" />
                       {tab === key ? (
-                        <span className="absolute inset-x-2 -bottom-[1px] h-[2px] rounded-t bg-[#6C47FF]" />
+                        <span className="absolute inset-x-2 -bottom-[1px] h-[2px] rounded-t bg-[#1776d6]" />
                       ) : null}
                     </button>
                   )}
@@ -1942,14 +1942,14 @@ export default function Reports({ currentAccount }) {
                   aria-pressed={tab === key}
                   className={`relative flex shrink-0 items-center gap-1.5 px-2.5 py-2.5 text-[12px] font-semibold transition-colors sm:px-3 sm:text-[12.5px] ${FOCUS} ${
                     tab === key
-                      ? "text-[#5a3cff] dark:text-[#b7a6ff]"
-                      : "text-[#6b7090] hover:text-[#14142b] dark:text-[#8a8fb5] dark:hover:text-white"
+                      ? "text-[#5a3cff] dark:text-[#8fc1f9]"
+                      : "text-[#5b6b82] hover:text-[#0a1f44] dark:text-[#9db1cf] dark:hover:text-white"
                   }`}
                 >
                   <Icon size={14} className="hidden sm:block" />
                   {label}
                   {tab === key ? (
-                    <span className="absolute inset-x-2 -bottom-[1px] h-[2px] rounded-t bg-[#6C47FF]" />
+                    <span className="absolute inset-x-2 -bottom-[1px] h-[2px] rounded-t bg-[#1776d6]" />
                   ) : null}
                 </button>
               )
@@ -1969,7 +1969,7 @@ export default function Reports({ currentAccount }) {
             </div>
           ) : loading ? (
             <div className="flex h-72 items-center justify-center">
-              <Loader2 size={26} className="animate-spin text-[#6C47FF]" aria-label="Loading reports" />
+              <Loader2 size={26} className="animate-spin text-[#1776d6]" aria-label="Loading reports" />
             </div>
           ) : error ? (
             <div className={`${CARD_BASE} shadow-sm`}>
@@ -1987,7 +1987,7 @@ export default function Reports({ currentAccount }) {
                       <button
                         type="button"
                         onClick={toggle}
-                        className={`flex h-7 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] font-semibold text-[#3f4354] hover:bg-[#f5f6fb] dark:bg-[#13131f] dark:text-[#c9cbe0] dark:hover:bg-white/5 ${FOCUS}`}
+                        className={`flex h-7 items-center gap-1.5 rounded-md border ${PANEL_BORDER} bg-white px-2 text-[11.5px] font-semibold text-[#3f4354] hover:bg-[#f5f6fb] dark:bg-[#0a1f44] dark:text-[#c3d0e4] dark:hover:bg-white/5 ${FOCUS}`}
                       >
                         {metricLabel.toUpperCase()}
                         <ChevronDown size={11} className="opacity-60" />
@@ -2019,7 +2019,7 @@ export default function Reports({ currentAccount }) {
                   <section className={`${CARD_BASE} mb-4 shadow-sm`}>
                     <div className="flex items-start justify-between gap-3 px-5 pt-4">
                       <div>
-                        <h2 className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.045em] text-[#3f4354] dark:text-[#c9cbe0]">
+                        <h2 className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.045em] text-[#3f4354] dark:text-[#c3d0e4]">
                           Your stats
                           <InfoDot text="Every number is calculated from the trades in the selected range." />
                         </h2>
@@ -2265,7 +2265,7 @@ export default function Reports({ currentAccount }) {
                                     : "bg-transparent"
                                 }
                               >
-                                <td className="max-w-[280px] truncate px-3 py-[7px] text-[11.5px] font-medium text-[#14142b] dark:text-white">
+                                <td className="max-w-[280px] truncate px-3 py-[7px] text-[11.5px] font-medium text-[#0a1f44] dark:text-white">
                                   {row.label}
                                 </td>
                                 <td
@@ -2289,7 +2289,7 @@ export default function Reports({ currentAccount }) {
                                 <td className="px-3 py-[7px] text-right text-[11.5px] tabular-nums text-[#4b5162] dark:text-[#a4a8c0]">
                                   {money(-row.grossLoss, false)}
                                 </td>
-                                <td className="px-3 py-[7px] text-right text-[11.5px] tabular-nums text-[#14142b] dark:text-white">
+                                <td className="px-3 py-[7px] text-right text-[11.5px] tabular-nums text-[#0a1f44] dark:text-white">
                                   {row.count}
                                 </td>
                                 <td className="px-3 py-[7px] text-right text-[11.5px] tabular-nums text-[#4b5162] dark:text-[#a4a8c0]">
@@ -2318,14 +2318,14 @@ export default function Reports({ currentAccount }) {
                     <button
                       type="button"
                       onClick={resetComparison}
-                      className={`h-8 rounded-md border border-[#e2ddfb] bg-white px-3 text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#5a3cff] transition-colors hover:bg-[#f7f5ff] dark:border-[#38336b] dark:bg-[#13131f] dark:text-[#b7a6ff] dark:hover:bg-white/5 ${FOCUS}`}
+                      className={`h-8 rounded-md border border-[#e2ddfb] bg-white px-3 text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#5a3cff] transition-colors hover:bg-[#f7f5ff] dark:border-[#38336b] dark:bg-[#0a1f44] dark:text-[#8fc1f9] dark:hover:bg-white/5 ${FOCUS}`}
                     >
                       Reset
                     </button>
                     <button
                       type="button"
                       onClick={generateComparison}
-                      className={`h-8 rounded-md bg-[#6C47FF] px-3 text-[10.5px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#5a38ea] ${FOCUS}`}
+                      className={`h-8 rounded-md bg-[#1776d6] px-3 text-[10.5px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#5a38ea] ${FOCUS}`}
                     >
                       Generate report
                     </button>
@@ -2346,7 +2346,7 @@ export default function Reports({ currentAccount }) {
                                 }
                                 placeholder="e.g. EURUSD"
                                 aria-label={`Group ${index + 1} symbol`}
-                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2.5 text-[11.5px] text-[#14142b] outline-none transition-colors placeholder:text-[#a6abbd] focus:border-[#b9a9ff] focus:ring-2 focus:ring-[#6C47FF]/25 dark:bg-[#0b0b16] dark:text-white`}
+                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2.5 text-[11.5px] text-[#0a1f44] outline-none transition-colors placeholder:text-[#a6abbd] focus:border-[#b9a9ff] focus:ring-2 focus:ring-[#1776d6]/25 dark:bg-[#050b1a] dark:text-white`}
                               />
                             </FieldRow>
 
@@ -2363,7 +2363,7 @@ export default function Reports({ currentAccount }) {
                                 value={group.side}
                                 onChange={(event) => updateGroup(index, { side: event.target.value })}
                                 aria-label={`Group ${index + 1} side`}
-                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#14142b] outline-none focus:ring-2 focus:ring-[#6C47FF]/25 dark:bg-[#0b0b16] dark:text-white`}
+                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#0a1f44] outline-none focus:ring-2 focus:ring-[#1776d6]/25 dark:bg-[#050b1a] dark:text-white`}
                               >
                                 <option value="any">Any side</option>
                                 <option value="long">Long only</option>
@@ -2377,7 +2377,7 @@ export default function Reports({ currentAccount }) {
                                 value={group.start}
                                 onChange={(event) => updateGroup(index, { start: event.target.value })}
                                 aria-label={`Group ${index + 1} start date`}
-                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#14142b] outline-none focus:ring-2 focus:ring-[#6C47FF]/25 dark:bg-[#0b0b16] dark:text-white`}
+                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#0a1f44] outline-none focus:ring-2 focus:ring-[#1776d6]/25 dark:bg-[#050b1a] dark:text-white`}
                               />
                             </FieldRow>
 
@@ -2386,7 +2386,7 @@ export default function Reports({ currentAccount }) {
                                 value={group.pnl}
                                 onChange={(event) => updateGroup(index, { pnl: event.target.value })}
                                 aria-label={`Group ${index + 1} trade result`}
-                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#14142b] outline-none focus:ring-2 focus:ring-[#6C47FF]/25 dark:bg-[#0b0b16] dark:text-white`}
+                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#0a1f44] outline-none focus:ring-2 focus:ring-[#1776d6]/25 dark:bg-[#050b1a] dark:text-white`}
                               >
                                 <option value="any">Any result</option>
                                 <option value="wins">Winners only</option>
@@ -2400,13 +2400,13 @@ export default function Reports({ currentAccount }) {
                                 value={group.end}
                                 onChange={(event) => updateGroup(index, { end: event.target.value })}
                                 aria-label={`Group ${index + 1} end date`}
-                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#14142b] outline-none focus:ring-2 focus:ring-[#6C47FF]/25 dark:bg-[#0b0b16] dark:text-white`}
+                                className={`h-8 w-full rounded-[5px] border ${PANEL_BORDER} bg-white px-2 text-[11.5px] text-[#0a1f44] outline-none focus:ring-2 focus:ring-[#1776d6]/25 dark:bg-[#050b1a] dark:text-white`}
                               />
                             </FieldRow>
                           </div>
 
                           <p className={`mt-3 text-[10.5px] ${MUTED}`}>
-                            <span className="font-semibold text-[#14142b] dark:text-white">
+                            <span className="font-semibold text-[#0a1f44] dark:text-white">
                               {groupCounts[index]}
                             </span>{" "}
                             {groupCounts[index] === 1 ? "trade matches" : "trades match"} this group in{" "}
@@ -2494,7 +2494,7 @@ export default function Reports({ currentAccount }) {
                       <button
                         type="button"
                         onClick={() => setCalMonth(new Date())}
-                        className={`flex h-8 items-center rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[11.5px] font-medium text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#13131f] dark:text-[#c9cbe0] dark:hover:bg-white/5 ${FOCUS}`}
+                        className={`flex h-8 items-center rounded-md border ${PANEL_BORDER} bg-white px-2.5 text-[11.5px] font-medium text-[#4b5162] transition-colors hover:bg-[#f5f6fb] dark:bg-[#0a1f44] dark:text-[#c3d0e4] dark:hover:bg-white/5 ${FOCUS}`}
                       >
                         Today
                       </button>
@@ -2527,7 +2527,7 @@ export default function Reports({ currentAccount }) {
                           aria-label={`Open journal for ${format(day.date, "MMMM d, yyyy")}`}
                           className={`flex min-h-[58px] flex-col rounded-md border p-1 text-left transition-colors sm:min-h-[80px] sm:p-1.5 ${FOCUS} ${
                             day.inMonth
-                              ? "border-[#eff0f6] bg-white hover:border-[#d8d0ff] hover:bg-[#faf9ff] dark:border-[#232338] dark:bg-[#13131f] dark:hover:bg-white/5"
+                              ? "border-[#eff0f6] bg-white hover:border-[#d8d0ff] hover:bg-[#faf9ff] dark:border-[#232338] dark:bg-[#0a1f44] dark:hover:bg-white/5"
                               : "border-transparent bg-transparent opacity-40 hover:opacity-70"
                           }`}
                         >
@@ -2567,7 +2567,7 @@ export default function Reports({ currentAccount }) {
                       ["Winning days", calendar.totals.winDays, POS_T],
                       ["Losing days", calendar.totals.lossDays, NEG_T],
                     ].map(([label, value, tone]) => (
-                      <div key={label} className="bg-white px-4 py-3 dark:bg-[#13131f]">
+                      <div key={label} className="bg-white px-4 py-3 dark:bg-[#0a1f44]">
                         <div className={`text-[10px] font-semibold uppercase tracking-[0.03em] ${SUBTITLE}`}>
                           {label}
                         </div>
@@ -2587,7 +2587,7 @@ export default function Reports({ currentAccount }) {
       {toast ? (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-[1200] flex items-center gap-2 rounded-lg border border-[#d9f2e6] bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-[#0e9f77] shadow-lg dark:border-[#22c493]/30 dark:bg-[#13131f] dark:text-[#2dd4a0]"
+          className="fixed bottom-5 right-5 z-[1200] flex items-center gap-2 rounded-lg border border-[#d9f2e6] bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-[#0e9f77] shadow-lg dark:border-[#22c493]/30 dark:bg-[#0a1f44] dark:text-[#2dd4a0]"
         >
           <Check size={14} />
           {toast}

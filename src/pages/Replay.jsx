@@ -184,7 +184,7 @@ export default function Replay({ currentAccount }) {
             : "rgba(100,116,139,0.15)",
         },
         ticks: {
-          color: isDark ? "#8a8fb5" : "#6b7090",
+          color: isDark ? "#9db1cf" : "#5b6b82",
           callback: (v) => "$" + v,
         },
       },
@@ -222,7 +222,7 @@ export default function Replay({ currentAccount }) {
 
   if (!currentAccount) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f4f5fa] p-8 dark:bg-[#0b0b19]">
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f7f9] p-8 dark:bg-[#050b1a]">
         <Card className={CARD + " max-w-md p-8 text-center"}>
           <Monitor size={40} className="mx-auto mb-4 text-amber-500" />
           <h2 className={"mb-2 text-xl font-bold " + HEAD}>
@@ -240,7 +240,7 @@ export default function Replay({ currentAccount }) {
     current && current.close >= current.open ? POS_T : NEG_T;
 
   return (
-    <div className="min-h-screen w-full bg-[#f4f5fa] p-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full bg-[#f6f7f9] p-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:p-6 lg:p-8">
       <div className="mx-auto max-w-[1400px]">
         {/* Header */}
         <div className="mb-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
@@ -298,7 +298,7 @@ export default function Replay({ currentAccount }) {
             )}
           </div>
           {/* Playhead position bar */}
-          <div className="h-2 bg-[#e6e8f2] dark:bg-[#262645] relative overflow-hidden">
+          <div className="h-2 bg-[#e2e7f0] dark:bg-[#1c3a68] relative overflow-hidden">
             <div
               className="h-full"
               style={{
@@ -308,7 +308,7 @@ export default function Replay({ currentAccount }) {
               }}
             />
             <div
-              className="absolute h-2 w-2 -top-1 rounded-full border-2 border-white dark:border-[#0b0b19]"
+              className="absolute h-2 w-2 -top-1 rounded-full border-2 border-white dark:border-[#050b1a]"
               style={{
                 left: Math.min(100, progress) + "%",
                 transform: "translateX(-50%)",

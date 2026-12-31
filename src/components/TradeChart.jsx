@@ -19,7 +19,7 @@ const NEG = "#fb7185";
 const GRID = "rgba(148, 163, 184, 0.10)";
 const AXIS = "#71738b";
 const DIM = "#5d5f75";
-const TEXT = "#e8e9f7";
+const TEXT = "#f2f6ff";
 
 const UP_PANEL = "#0b0b13";
 
@@ -123,7 +123,7 @@ function Marker({ x, y, price, pair, up, colour, above, plotWidth, leftEdge }) {
 export default function TradeChart({
   trade,
   intervalKey = "5",
-  accent = "#6C47FF",
+  accent = "#1776d6",
   demo = false,
   onOpenLive,
 }) {
@@ -576,7 +576,7 @@ export default function TradeChart({
                 x2={geometry.xOfTime(hovered.ms + intervalMs / 2)}
                 y1={geometry.padT}
                 y2={geometry.padT + geometry.plotH}
-                stroke="#8f8fa6"
+                stroke="#9db1cf"
                 strokeWidth="1"
                 strokeDasharray="2 3"
                 strokeOpacity="0.6"
@@ -642,7 +642,7 @@ export default function TradeChart({
                 <button
                   type="button"
                   onClick={() => setAttempt((value) => value + 1)}
-                  className={`inline-flex items-center gap-1.5 rounded-md border border-[#2a2a3a] px-2.5 py-1.5 text-[11px] font-semibold text-[#c9c9dc] transition-colors hover:bg-white/5 hover:text-white ${FOCUS}`}
+                  className={`inline-flex items-center gap-1.5 rounded-md border border-[#22457a] px-2.5 py-1.5 text-[11px] font-semibold text-[#c9c9dc] transition-colors hover:bg-white/5 hover:text-white ${FOCUS}`}
                 >
                   <RotateCw size={11} /> Try again
                 </button>

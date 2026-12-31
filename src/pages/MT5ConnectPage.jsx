@@ -18,7 +18,7 @@ import {
   AT_PRIMARY,
 } from "../lib/addTradeTheme";
 
-const label = "mb-1.5 block text-[12px] font-medium text-[#c9cbe0]";
+const label = "mb-1.5 block text-[12px] font-medium text-[#c3d0e4]";
 const hint = "mt-1.5 text-[11px] leading-relaxed text-[#5d6078]";
 
 export default function MT5ConnectPage() {
@@ -76,13 +76,13 @@ export default function MT5ConnectPage() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse at 24% 46%, rgba(108,71,255,0.16), transparent 62%)" }}
+        style={{ background: "radial-gradient(ellipse at 24% 46%, rgba(23,118,214,0.16), transparent 62%)" }}
       />
       <button
         type="button"
         onClick={goBack}
         aria-label="Close and go back to broker selection"
-        className={`absolute right-4 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-[#8a8fb5] transition-colors hover:bg-[#1a1a26] hover:text-white ${AT_FOCUS}`}
+        className={`absolute right-4 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-[#9db1cf] transition-colors hover:bg-[#1a1a26] hover:text-white ${AT_FOCUS}`}
       >
         <X size={20} />
       </button>
@@ -111,7 +111,7 @@ export default function MT5ConnectPage() {
           <div className="mb-5 flex items-center gap-2.5">
             <span
               className="flex h-8 w-8 items-center justify-center rounded-lg"
-              style={{ backgroundColor: "rgba(108,71,255,0.15)", color: AT_ACCENT }}
+              style={{ backgroundColor: "rgba(23,118,214,0.15)", color: AT_ACCENT }}
             >
               <Plug size={15} />
             </span>
@@ -174,7 +174,7 @@ export default function MT5ConnectPage() {
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, server: "FTMO-Demo" }))}
                   disabled={connecting}
-                  className="rounded px-2 py-1.5 text-[11px] font-medium border border-[#262633] bg-transparent text-[#c9cbe0] hover:bg-[#171722] disabled:opacity-50"
+                  className="rounded px-2 py-1.5 text-[11px] font-medium border border-[#1c3a68] bg-transparent text-[#c3d0e4] hover:bg-[#171722] disabled:opacity-50"
                 >
                   FTMO-Demo
                 </button>
@@ -182,7 +182,7 @@ export default function MT5ConnectPage() {
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, server: "FTMO-Demo2" }))}
                   disabled={connecting}
-                  className="rounded px-2 py-1.5 text-[11px] font-medium border border-[#262633] bg-transparent text-[#c9cbe0] hover:bg-[#171722] disabled:opacity-50"
+                  className="rounded px-2 py-1.5 text-[11px] font-medium border border-[#1c3a68] bg-transparent text-[#c3d0e4] hover:bg-[#171722] disabled:opacity-50"
                 >
                   FTMO-Demo2
                 </button>
@@ -190,7 +190,7 @@ export default function MT5ConnectPage() {
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, server: "FTMO-Demo3" }))}
                   disabled={connecting}
-                  className="rounded px-2 py-1.5 text-[11px] font-medium border border-[#262633] bg-transparent text-[#c9cbe0] hover:bg-[#171722] disabled:opacity-50"
+                  className="rounded px-2 py-1.5 text-[11px] font-medium border border-[#1c3a68] bg-transparent text-[#c3d0e4] hover:bg-[#171722] disabled:opacity-50"
                 >
                   FTMO-Demo3
                 </button>
@@ -235,7 +235,7 @@ export default function MT5ConnectPage() {
                   type="button"
                   onClick={() => setShowPassword((value) => !value)}
                   aria-label={showPassword ? "Hide investor password" : "Show investor password"}
-                  className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[#6b7090] transition-colors hover:bg-[#1a1a26] hover:text-white"
+                  className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[#5b6b82] transition-colors hover:bg-[#1a1a26] hover:text-white"
                 >
                   {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                 </button>
@@ -250,7 +250,7 @@ export default function MT5ConnectPage() {
                 type="button"
                 onClick={goBack}
                 disabled={connecting}
-                className={`${AT_PRIMARY} flex-1 bg-transparent text-[#c9cbe0] ring-1 ring-inset ring-[#262633] hover:bg-[#171722] disabled:bg-transparent`}
+                className={`${AT_PRIMARY} flex-1 bg-transparent text-[#c3d0e4] ring-1 ring-inset ring-[#1c3a68] hover:bg-[#171722] disabled:bg-transparent`}
               >
                 Back
               </button>
@@ -268,10 +268,10 @@ export default function MT5ConnectPage() {
           </form>
 
           {connecting && (
-            <div className="mt-4 flex items-start gap-2 rounded-lg border border-[#23232f] bg-[#111119] px-3 py-2.5">
+            <div className="mt-4 flex items-start gap-2 rounded-lg border border-[#1c3a68] bg-[#111119] px-3 py-2.5">
               <Loader2 size={14} className="mt-0.5 shrink-0 animate-spin" style={{ color: AT_ACCENT }} />
               <div>
-                <p className="text-[12px] font-medium text-[#c9cbe0]">{progress || "Starting the connection…"}</p>
+                <p className="text-[12px] font-medium text-[#c3d0e4]">{progress || "Starting the connection…"}</p>
                 <p className={`mt-0.5 text-[11px] ${AT_FAINT}`}>
                   The first link can take a minute. Leave this page open until it finishes.
                 </p>
@@ -285,7 +285,7 @@ export default function MT5ConnectPage() {
           <button
             type="button"
             onClick={() => navigate("/add-trade/custom-account")}
-            className={`rounded font-semibold text-[#b9a6ff] hover:text-white ${AT_FOCUS}`}
+            className={`rounded font-semibold text-[#8fc1f9] hover:text-white ${AT_FOCUS}`}
           >
             Create one manually instead
           </button>

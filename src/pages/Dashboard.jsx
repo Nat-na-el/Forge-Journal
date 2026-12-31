@@ -48,15 +48,15 @@ import { useTheme } from "../Theme-provider";
 import demoDashboardTrades from "../lib/demoDashboardData";
 
 // ─── Palette (matches the reference dashboard) ───────────────────────────────
-const BG = "#0a0a10";
-const CARD_ALT = "#191922";
-const BORDER = "#23232f";
-const TEXT = "#e9e9f2";
-const MUTED = "#8b8ba3";
-const FAINT = "#66667c";
+const BG = "#050b1a";
+const CARD_ALT = "#0d2650";
+const BORDER = "#1c3a68";
+const TEXT = "#eef2f8";
+const MUTED = "#9db1cf";
+const FAINT = "#7186a8";
 const POS = "#22c493";
 const NEG = "#f2556e";
-const BE = "#6C47FF";
+const BE = "#1776d6";
 
 const PERIODS = [
   ["this-month", "This month"],
@@ -65,10 +65,10 @@ const PERIODS = [
   ["all", "All time"],
 ];
 
-const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C47FF]";
-const TOOLBAR_BTN = `flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-3 text-[12px] font-medium text-[#3b3f5e] dark:text-[#c7c7d6] transition-colors hover:border-[#d8dbea] dark:hover:border-[#33334a] hover:text-[#14142b] dark:hover:text-white ${FOCUS}`;
-const ICON_BTN = `flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] text-[#6b7090] dark:text-[#8f8fa6] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`;
-const PANEL = `rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b]`;
+const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1776d6]";
+const TOOLBAR_BTN = `flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-3 text-[12px] font-medium text-[#24365c] dark:text-[#c3d2e8] transition-colors hover:border-[#cbd6e6] dark:hover:border-[#2a5291] hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`;
+const ICON_BTN = `flex h-9 w-9 items-center justify-center rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] text-[#5b6b82] dark:text-[#9db1cf] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`;
+const PANEL = `rounded-2xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44]`;
 
 // ─── Numbers & dates ─────────────────────────────────────────────────────────
 const clamp = (value, min = 0, max = 100) => Math.min(max, Math.max(min, Number(value) || 0));
@@ -273,7 +273,7 @@ function Dropdown({ label, icon: Icon, items, align = "right", width = "w-52" })
       {open ? (
         <div
           role="menu"
-          className={`absolute ${align === "right" ? "right-0" : "left-0"} z-40 mt-1.5 ${width} overflow-hidden rounded-lg border border-[#e6e8f2] dark:border-[#26263a] bg-white dark:bg-[#12121b] py-1 shadow-2xl shadow-black/60`}
+          className={`absolute ${align === "right" ? "right-0" : "left-0"} z-40 mt-1.5 ${width} overflow-hidden rounded-lg border border-[#e2e7f0] dark:border-[#26263a] bg-white dark:bg-[#0a1f44] py-1 shadow-2xl shadow-black/60`}
         >
           {items.map((item) =>
             item.divider ? (
@@ -287,8 +287,8 @@ function Dropdown({ label, icon: Icon, items, align = "right", width = "w-52" })
                   setOpen(false);
                   item.onClick?.();
                 }}
-                className={`flex w-full items-start justify-between gap-3 px-3 py-2 text-left text-[12px] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1c1c28] ${
-                  item.active ? "text-[#14142b] dark:text-white" : "text-[#5a5f7a] dark:text-[#b9b9cc]"
+                className={`flex w-full items-start justify-between gap-3 px-3 py-2 text-left text-[12px] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${
+                  item.active ? "text-[#0a1f44] dark:text-white" : "text-[#47597a] dark:text-[#c3d2e8]"
                 }`}
               >
                 <span className="flex min-w-0 items-start gap-2">
@@ -319,7 +319,7 @@ function Dropdown({ label, icon: Icon, items, align = "right", width = "w-52" })
 
 function KpiCard({ title, hint, value, tone, children, className = "" }) {
   return (
-    <div className={`${PANEL} px-4 py-4 sm:px-5 ${className}`}>
+    <div className={`rounded-2xl border border-transparent bg-[#0a1f44] px-4 py-4 text-white shadow-sm sm:px-5 dark:border-[#1c3a68] dark:bg-[#0d2650] ${className}`}>
       <div className="flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: MUTED }}>
         <span title={hint}>{title}</span>
         {hint ? <Info size={12} className="opacity-50" aria-hidden="true" /> : null}
@@ -327,7 +327,7 @@ function KpiCard({ title, hint, value, tone, children, className = "" }) {
       <div className="mt-2 flex items-end justify-between gap-3">
         <div
           className={`text-[26px] font-bold leading-none tracking-tight sm:text-[28px] ${
-            tone ? "" : "text-[#14142b] dark:text-[#e9e9f2]"
+            tone ? "" : "text-white"
           }`}
           style={tone ? { color: tone } : undefined}
         >
@@ -610,7 +610,7 @@ function ScoreBar({ score }) {
         Your Zella Score
       </div>
       <div className="mt-2 flex items-center gap-3">
-        <span className="text-[24px] font-bold leading-none text-[#14142b] dark:text-[#e9e9f2]">
+        <span className="text-[24px] font-bold leading-none text-[#0a1f44] dark:text-[#eef2f8]">
           {Number(score).toFixed(2)}
         </span>
         <div className="min-w-0 flex-1">
@@ -873,10 +873,10 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[960px] overflow-hidden rounded-xl border border-[#e6e8f2] bg-white shadow-2xl shadow-black/20 dark:border-[#2c2c3d] dark:bg-[#141420] dark:shadow-black/70"
+        className="w-full max-w-[960px] overflow-hidden rounded-xl border border-[#e2e7f0] bg-white shadow-2xl shadow-black/20 dark:border-[#2c2c3d] dark:bg-[#141420] dark:shadow-black/70"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-[#e6e8f2] px-5 py-3.5 dark:border-[#23232f]">
+        <div className="flex items-center justify-between gap-3 border-b border-[#e2e7f0] px-5 py-3.5 dark:border-[#1c3a68]">
           <div className="flex flex-wrap items-baseline gap-2 text-[15px] font-semibold">
             <span>{format(day, "EEE, MMM dd, yyyy")}</span>
             <span style={{ color: "#5b5b72" }}>•</span>
@@ -888,8 +888,8 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
               type="button"
               onClick={handleSave}
               disabled={!note.trim()}
-              className={`flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12px] font-semibold text-[#14142b] dark:text-white transition ${FOCUS}`}
-              style={{ backgroundColor: !note.trim() ? "#2c254a" : "#6C47FF", opacity: !note.trim() ? 0.5 : 1 }}
+              className={`flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12px] font-semibold text-[#0a1f44] dark:text-white transition ${FOCUS}`}
+              style={{ backgroundColor: !note.trim() ? "#2c254a" : "#1776d6", opacity: !note.trim() ? 0.5 : 1 }}
             >
               <Save size={13} /> Save
             </button>
@@ -899,8 +899,8 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
               aria-label={voiceListening ? "Stop voice" : "Voice note"}
               className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${FOCUS}`}
               style={{
-                backgroundColor: voiceListening ? "#f2556e" : "#1e1e28",
-                color: voiceListening ? "#ffffff" : "#b9b9cc",
+                backgroundColor: voiceListening ? "#f2556e" : "#0d2650",
+                color: voiceListening ? "#ffffff" : "#c3d2e8",
               }}
             >
               <Mic size={14} />
@@ -909,7 +909,7 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
               type="button"
               onClick={onClose}
               aria-label="Close day details"
-              className="flex h-8 w-8 items-center justify-center rounded-md text-[#6b7090] dark:text-[#9a9aae] transition-colors hover:bg-white/5 hover:text-[#14142b] dark:hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-md text-[#5b6b82] dark:text-[#8494ad] transition-colors hover:bg-white/5 hover:text-[#0a1f44] dark:hover:text-white"
             >
               <X size={18} />
             </button>
@@ -917,36 +917,36 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
         </div>
 
         {/* Rich note editor */}
-        <div className="px-5 py-3 border-b" style={{ borderColor: "#23232f" }}>
+        <div className="px-5 py-3 border-b" style={{ borderColor: "#1c3a68" }}>
           <div className="flex items-center gap-2 mb-2 overflow-x-auto px-1">
-            <button type="button" className="flex h-6 w-6 items-center justify-center rounded text-[10px] text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" aria-label="Undo" title="Undo">
+            <button type="button" className="flex h-6 w-6 items-center justify-center rounded text-[10px] text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" aria-label="Undo" title="Undo">
               <ArrowUpRight size={12} />
             </button>
-            <button type="button" className="flex h-6 w-6 items-center justify-center rounded text-[10px] text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" aria-label="Redo" title="Redo">
+            <button type="button" className="flex h-6 w-6 items-center justify-center rounded text-[10px] text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" aria-label="Redo" title="Redo">
               <ArrowUpRight size={12} />
             </button>
-            <div className="flex items-center gap-1 text-[10px] text-[#5a5f7a] dark:text-[#b9b9cc] border-r border-[#e6e8f2] dark:border-[#23232f] pr-1">
+            <div className="flex items-center gap-1 text-[10px] text-[#47597a] dark:text-[#c3d2e8] border-r border-[#e2e7f0] dark:border-[#1c3a68] pr-1">
               <span className="flex items-center gap-1">Normal</span>
               <ChevronDown size={10} />
             </div>
-            <div className="flex items-center gap-1 text-[10px] text-[#5a5f7a] dark:text-[#b9b9cc] border-r border-[#e6e8f2] dark:border-[#23232f] pr-1">
+            <div className="flex items-center gap-1 text-[10px] text-[#47597a] dark:text-[#c3d2e8] border-r border-[#e2e7f0] dark:border-[#1c3a68] pr-1">
               <span className="flex items-center gap-1">Arial</span>
               <ChevronDown size={10} />
             </div>
-            <div className="flex items-center gap-1 text-[10px] text-[#5a5f7a] dark:text-[#b9b9cc] border-r border-[#e6e8f2] dark:border-[#23232f] pr-1">
+            <div className="flex items-center gap-1 text-[10px] text-[#47597a] dark:text-[#c3d2e8] border-r border-[#e2e7f0] dark:border-[#1c3a68] pr-1">
               <span>15</span>
-              <button type="button" className="ml-0.5 text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" title="Increase">+</button>
-              <button type="button" className="ml-0.5 text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" title="Decrease">−</button>
+              <button type="button" className="ml-0.5 text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" title="Increase">+</button>
+              <button type="button" className="ml-0.5 text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" title="Decrease">−</button>
             </div>
-            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" aria-label="Bold" title="Bold">B</button>
-            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" aria-label="Italic" title="Italic">I</button>
-            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" aria-label="Underline" title="Underline">U</button>
-            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" aria-label="Strikethrough" title="Strikethrough">S</button>
-            <div className="flex items-center gap-1 text-[10px] text-[#5a5f7a] dark:text-[#b9b9cc] border-r border-[#e6e8f2] dark:border-[#23232f] pr-1">
+            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" aria-label="Bold" title="Bold">B</button>
+            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" aria-label="Italic" title="Italic">I</button>
+            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" aria-label="Underline" title="Underline">U</button>
+            <button type="button" className="flex items-center gap-1 text-[10px] font-medium text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" aria-label="Strikethrough" title="Strikethrough">S</button>
+            <div className="flex items-center gap-1 text-[10px] text-[#47597a] dark:text-[#c3d2e8] border-r border-[#e2e7f0] dark:border-[#1c3a68] pr-1">
               <span>Left Align</span>
               <ChevronDown size={10} />
             </div>
-            <div className="flex items-center gap-1 text-[10px] text-[#5a5f7a] dark:text-[#b9b9cc] border-r border-[#e6e8f2] dark:border-[#23232f] pr-1">
+            <div className="flex items-center gap-1 text-[10px] text-[#47597a] dark:text-[#c3d2e8] border-r border-[#e2e7f0] dark:border-[#1c3a68] pr-1">
               <span>Insert</span>
               <ChevronDown size={10} />
             </div>
@@ -955,20 +955,20 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Enter some text..."
-            className="w-full min-h-[110px] resize-y rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-[#f4f5fa] dark:bg-[#0a0a10] p-3 text-sm outline-none focus:ring-2 focus:ring-[#6C47FF] text-[#14142b] dark:text-[#e9e9f2]"
+            className="w-full min-h-[110px] resize-y rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-[#f6f7f9] dark:bg-[#050b1a] p-3 text-sm outline-none focus:ring-2 focus:ring-[#1776d6] text-[#0a1f44] dark:text-[#eef2f8]"
           />
           <div className="flex items-center gap-2 mt-2">
-            <button type="button" onClick={handleVoice} aria-label={voiceListening ? "Stop voice" : "Start voice recording"} title={voiceListening ? "Stop voice" : "Voice note"} className="flex h-7 w-7 items-center justify-center rounded-full transition-colors" style={{ backgroundColor: voiceListening ? "#f2556e" : "#1e1e28" }}>
+            <button type="button" onClick={handleVoice} aria-label={voiceListening ? "Stop voice" : "Start voice recording"} title={voiceListening ? "Stop voice" : "Voice note"} className="flex h-7 w-7 items-center justify-center rounded-full transition-colors" style={{ backgroundColor: voiceListening ? "#f2556e" : "#0d2650" }}>
               <Mic size={13} />
             </button>
-            <button type="button" className="flex h-7 w-7 items-center justify-center rounded-full text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" title="Upload" aria-label="Upload file"><Upload size={13} /></button>
-            <button type="button" className="flex h-7 w-7 items-center justify-center rounded-full text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" title="Download" aria-label="Download note"><Download size={13} /></button>
-            <button type="button" className="flex h-7 w-7 items-center justify-center rounded-full text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#14142b] dark:hover:text-white" title="Share" aria-label="Share note"><Copy size={13} /></button>
-            <button type="button" className="ml-auto flex h-7 w-7 items-center justify-center rounded-full text-[#5a5f7a] dark:text-[#b9b9cc] hover:text-[#f2556e]" title="Delete note" aria-label="Delete note"><X size={13} /></button>
+            <button type="button" className="flex h-7 w-7 items-center justify-center rounded-full text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" title="Upload" aria-label="Upload file"><Upload size={13} /></button>
+            <button type="button" className="flex h-7 w-7 items-center justify-center rounded-full text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" title="Download" aria-label="Download note"><Download size={13} /></button>
+            <button type="button" className="flex h-7 w-7 items-center justify-center rounded-full text-[#47597a] dark:text-[#c3d2e8] hover:text-[#0a1f44] dark:hover:text-white" title="Share" aria-label="Share note"><Copy size={13} /></button>
+            <button type="button" className="ml-auto flex h-7 w-7 items-center justify-center rounded-full text-[#47597a] dark:text-[#c3d2e8] hover:text-[#f2556e]" title="Delete note" aria-label="Delete note"><X size={13} /></button>
           </div>
         </div>
 
-        <div className="border-t" style={{ borderColor: "#23232f" }}>
+        <div className="border-t" style={{ borderColor: "#1c3a68" }}>
           <div className="grid grid-cols-1 gap-5 px-5 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
             <DayCurve points={curve} tone={tone} />
 
@@ -996,10 +996,10 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
             </div>
           </div>
 
-          <div className="overflow-x-auto border-t border-[#e6e8f2] dark:border-[#23232f]">
+          <div className="overflow-x-auto border-t border-[#e2e7f0] dark:border-[#1c3a68]">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="bg-[#f4f5fa] text-[10px] uppercase tracking-wide text-[#5a5f7a] dark:bg-[#191926] dark:text-[#9a9aae]">
+                <tr className="bg-[#f6f7f9] text-[10px] uppercase tracking-wide text-[#47597a] dark:bg-[#191926] dark:text-[#8494ad]">
                   {["Open time", "Ticker", "Side", "Instrument", "Net P&L", "Net ROI", "Realized R", "Playbook"].map(
                     (label) => (
                       <th key={label} className="px-3 py-2 font-semibold">
@@ -1019,30 +1019,30 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
                   return (
                     <tr
                       key={trade.id || index}
-                      className={`border-t border-[#eef0f7] text-[11.5px] dark:border-[#1d1d2a] ${
+                      className={`border-t border-[#eef1f6] text-[11.5px] dark:border-[#1d1d2a] ${
                         index % 2 ? "bg-[#fafbff] dark:bg-[#16161f]" : ""
                       }`}
                     >
-                      <td className="px-3 py-2 text-[#3b3f5e] dark:text-[#b9b9c9]">
+                      <td className="px-3 py-2 text-[#24365c] dark:text-[#c3d2e8]">
                         {tradeDateOf(trade) ? format(tradeDateOf(trade), "HH:mm:ss") : "—"}
                       </td>
                       <td className="px-3 py-2 font-semibold">{trade.pair || "—"}</td>
-                      <td className="px-3 py-2 text-[#3b3f5e] dark:text-[#b9b9c9]">
+                      <td className="px-3 py-2 text-[#24365c] dark:text-[#c3d2e8]">
                         {(trade.direction || "—").toUpperCase()}
                       </td>
-                      <td className="px-3 py-2 text-[#3b3f5e] dark:text-[#b9b9c9]">
+                      <td className="px-3 py-2 text-[#24365c] dark:text-[#c3d2e8]">
                         {trade.pair || "—"}
                       </td>
                       <td className="px-3 py-2 font-semibold tabular-nums" style={{ color: pnl >= 0 ? POS : NEG }}>
                         {usd(pnl)}
                       </td>
-                      <td className="px-3 py-2 tabular-nums text-[#5a5f7a] dark:text-[#9a9aae]">
+                      <td className="px-3 py-2 tabular-nums text-[#47597a] dark:text-[#8494ad]">
                         {roi === null ? "—" : `(${roi.toFixed(2)}%)`}
                       </td>
-                      <td className="px-3 py-2 tabular-nums text-[#5a5f7a] dark:text-[#9a9aae]">
+                      <td className="px-3 py-2 tabular-nums text-[#47597a] dark:text-[#8494ad]">
                         {Number.isFinite(rr) ? `${rr.toFixed(2)}R` : "—"}
                       </td>
-                      <td className="px-3 py-2 text-[#5a5f7a] dark:text-[#9a9aae]">
+                      <td className="px-3 py-2 text-[#47597a] dark:text-[#8494ad]">
                         {trade.playbook?.name || trade.strategy || "—"}
                       </td>
                     </tr>
@@ -1052,11 +1052,11 @@ function DayDetailModal({ day, trades, onClose, onOpenTrades, onAddNote }) {
             </table>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-[#e6e8f2] px-5 py-3 dark:border-[#23232f]">
+          <div className="flex items-center justify-end gap-2 border-t border-[#e2e7f0] px-5 py-3 dark:border-[#1c3a68]">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg px-4 py-2 text-[12px] font-semibold text-[#3b3f5e] transition-colors hover:bg-[#f4f5fa] dark:text-[#c7c7d6] dark:hover:bg-white/5"
+              className="rounded-lg px-4 py-2 text-[12px] font-semibold text-[#24365c] transition-colors hover:bg-[#f6f7f9] dark:text-[#c3d2e8] dark:hover:bg-white/5"
             >
               Cancel
             </button>
@@ -1308,7 +1308,7 @@ export default function Dashboard({ currentAccount }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center" style={{ backgroundColor: isDark ? BG : "#f4f5fa" }}>
+      <div className="flex min-h-[70vh] items-center justify-center" style={{ backgroundColor: isDark ? BG : "#f6f7f9" }}>
         <div
           className="h-10 w-10 animate-spin rounded-full border-2"
           style={{ borderColor: BORDER, borderTopColor: accent }}
@@ -1322,7 +1322,7 @@ export default function Dashboard({ currentAccount }) {
   const rows = bottomTab === "recent" ? recent : openPositions.slice(0, 6);
 
   return (
-    <div className="-m-1 min-h-screen sm:-m-3" style={{ backgroundColor: isDark ? BG : "#f4f5fa", color: isDark ? TEXT : "#14142b" }}>
+    <div className="-m-1 min-h-screen sm:-m-3" style={{ backgroundColor: isDark ? BG : "#f6f7f9", color: isDark ? TEXT : "#0a1f44" }}>
       <div className="mx-auto max-w-[1600px] p-3 sm:p-5">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1404,7 +1404,7 @@ export default function Dashboard({ currentAccount }) {
         <div className="mb-4 mt-2 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: MUTED }}>
           <span>
             Last import:{" "}
-            <span style={{ color: "#b9b9cc" }}>
+            <span style={{ color: "#c3d2e8" }}>
               {lastImport ? format(lastImport, "MMM d, yyyy hh:mm a") : "no trades yet"}
             </span>
           </span>
@@ -1413,7 +1413,7 @@ export default function Dashboard({ currentAccount }) {
             onClick={handleResync}
             disabled={refreshing}
             className={`font-semibold transition-opacity hover:underline disabled:opacity-50 ${FOCUS}`}
-            style={{ color: "#b7a6ff" }}
+            style={{ color: "#8fc1f9" }}
           >
             {refreshing ? "Resyncing…" : "Resync"}
           </button>
@@ -1421,12 +1421,12 @@ export default function Dashboard({ currentAccount }) {
             · Synced from your broker once a day
           </span>
           {demoMode ? (
-            <span className="flex items-center gap-1.5 rounded-md border border-[#d8ccff] dark:border-[#3a2d6b] bg-[#f1ecff] dark:bg-[#1b1436] px-2 py-0.5 text-[10px] font-semibold text-[#cbbcff]">
+            <span className="flex items-center gap-1.5 rounded-md border border-[#bcd9fb] dark:border-[#3a2d6b] bg-[#e8f2fe] dark:bg-[#1b1436] px-2 py-0.5 text-[10px] font-semibold text-[#cbbcff]">
               Demo data
               <button
                 type="button"
                 onClick={() => setDemoMode(false)}
-                className="hover:text-[#14142b] dark:hover:text-white"
+                className="hover:text-[#0a1f44] dark:hover:text-white"
                 aria-label="Exit demo data"
               >
                 ×
@@ -1438,7 +1438,7 @@ export default function Dashboard({ currentAccount }) {
             <button
               type="button"
               onClick={() => navigate("/journal")}
-              className={`flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[12px] font-semibold text-[#14142b] dark:text-white transition hover:brightness-110 ${FOCUS}`}
+              className={`flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[12px] font-semibold text-[#0a1f44] dark:text-white transition hover:brightness-110 ${FOCUS}`}
               style={{ backgroundColor: accent }}
             >
               <Sunrise size={14} />
@@ -1459,7 +1459,7 @@ export default function Dashboard({ currentAccount }) {
         {error ? (
           <div className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-[#f2556e]/40 bg-[#f2556e]/10 px-3 py-2 text-[12px]">
             <span style={{ color: "#ff9bad" }}>{error}</span>
-            <button type="button" className="font-semibold text-[#14142b] dark:text-white hover:underline" onClick={handleResync}>
+            <button type="button" className="font-semibold text-[#0a1f44] dark:text-white hover:underline" onClick={handleResync}>
               Retry
             </button>
           </div>
@@ -1478,7 +1478,7 @@ export default function Dashboard({ currentAccount }) {
               onClick={() => copyValue("net", formatValue(stats.net))}
               aria-label="Copy net P&L"
               className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:brightness-125"
-              style={{ borderColor: isDark ? "#2f2560" : "#d8ccff", backgroundColor: isDark ? "#1a1433" : "#f1ecff", color: isDark ? "#a78bfa" : "#7c5cff" }}
+              style={{ borderColor: isDark ? "#1e4a8a" : "#bcd9fb", backgroundColor: isDark ? "#0d2a57" : "#e8f2fe", color: isDark ? "#7db8f7" : "#1e90ff" }}
             >
               {copied === "net" ? <Check size={13} /> : <Copy size={13} />}
             </button>
@@ -1488,14 +1488,14 @@ export default function Dashboard({ currentAccount }) {
             title="Trade expectancy"
             hint="Average result per trade in the selected period."
             value={formatValue(stats.avgPnl)}
-            tone={stats.avgPnl >= 0 ? (isDark ? TEXT : "#14142b") : NEG}
+            tone={stats.avgPnl >= 0 ? "#ffffff" : NEG}
           >
             <button
               type="button"
               onClick={() => copyValue("expectancy", formatValue(stats.avgPnl, true))}
               aria-label="Copy trade expectancy"
               className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:brightness-125"
-              style={{ borderColor: isDark ? "#2f2560" : "#d8ccff", backgroundColor: isDark ? "#1a1433" : "#f1ecff", color: isDark ? "#a78bfa" : "#7c5cff" }}
+              style={{ borderColor: isDark ? "#1e4a8a" : "#bcd9fb", backgroundColor: isDark ? "#0d2a57" : "#e8f2fe", color: isDark ? "#7db8f7" : "#1e90ff" }}
             >
               {copied === "expectancy" ? <Check size={13} /> : <Copy size={13} />}
             </button>
@@ -1523,7 +1523,7 @@ export default function Dashboard({ currentAccount }) {
             value={(Number(stats.payoff) || 0).toFixed(2)}
           >
             <div className="w-[54%] min-w-[112px]">
-              <div className="flex h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: isDark ? "#1e1e28" : "#e6e8f2" }}>
+              <div className="flex h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: isDark ? "#0d2650" : "#e2e7f0" }}>
                 <span style={{ width: `${winShare}%`, backgroundColor: POS }} />
                 <span style={{ flex: 1, backgroundColor: NEG }} />
               </div>
@@ -1582,7 +1582,7 @@ export default function Dashboard({ currentAccount }) {
                     onClick={() => setBottomTab(key)}
                     aria-pressed={bottomTab === key}
                     className="relative pb-1 text-[12px] font-semibold transition-colors"
-                    style={{ color: bottomTab === key ? "#a78bfa" : MUTED }}
+                    style={{ color: bottomTab === key ? "#7db8f7" : MUTED }}
                   >
                     {label}
                     {bottomTab === key ? (
@@ -1597,17 +1597,17 @@ export default function Dashboard({ currentAccount }) {
                   type="button"
                   onClick={() => navigate("/trades")}
                   aria-label="Open all trades"
-                  className="ml-auto transition-colors hover:text-[#14142b] dark:hover:text-white"
+                  className="ml-auto transition-colors hover:text-[#0a1f44] dark:hover:text-white"
                   style={{ color: MUTED }}
                 >
                   <ArrowUpRight size={15} />
                 </button>
               </div>
 
-              <div className="mt-3 overflow-hidden rounded-lg border" style={{ borderColor: isDark ? "#1f1f2b" : "#e6e8f2" }}>
+              <div className="mt-3 overflow-hidden rounded-lg border" style={{ borderColor: isDark ? "#0d2650" : "#e2e7f0" }}>
                 <div
                   className="grid grid-cols-[1fr_0.75fr_0.9fr] text-[10px] uppercase tracking-wide"
-                  style={{ backgroundColor: isDark ? CARD_ALT : "#f4f5fa", color: MUTED }}
+                  style={{ backgroundColor: isDark ? CARD_ALT : "#f6f7f9", color: MUTED }}
                 >
                   <span className="px-3 py-2">{bottomTab === "open" ? "Open date" : "Close date"}</span>
                   <span className="px-3 py-2">Symbol</span>
@@ -1631,11 +1631,11 @@ export default function Dashboard({ currentAccount }) {
                         onClick={() => navigate("/trades")}
                         className="grid w-full grid-cols-[1fr_0.75fr_0.9fr] border-t text-left text-[11.5px] transition-colors hover:bg-white/[0.03]"
                         style={{
-                          borderColor: "#1d1d29",
+                          borderColor: "#16315c",
                           backgroundColor: index % 2 ? "rgba(255,255,255,0.018)" : "transparent",
                         }}
                       >
-                        <span className="px-3 py-2.5 tabular-nums" style={{ color: "#b9b9c9" }}>
+                        <span className="px-3 py-2.5 tabular-nums" style={{ color: "#c3d2e8" }}>
                           {date ? format(date, "MM/dd/yyyy") : "—"}
                         </span>
                         <span className="truncate px-3 py-2.5 font-semibold">{trade.pair || "—"}</span>
@@ -1668,7 +1668,7 @@ export default function Dashboard({ currentAccount }) {
               <button
                 type="button"
                 onClick={() => setViewDate((current) => addMonths(current, -1))}
-                className="flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1c1c28]"
+                className="flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650]"
                 style={{ color: MUTED }}
                 aria-label="Previous month"
               >
@@ -1680,7 +1680,7 @@ export default function Dashboard({ currentAccount }) {
               <button
                 type="button"
                 onClick={() => setViewDate((current) => addMonths(current, 1))}
-                className="flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1c1c28]"
+                className="flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650]"
                 style={{ color: MUTED }}
                 aria-label="Next month"
               >
@@ -1690,8 +1690,8 @@ export default function Dashboard({ currentAccount }) {
               <button
                 type="button"
                 onClick={() => setViewDate(new Date())}
-                className={`ml-1 rounded-md border px-2.5 py-1 text-[11px] font-medium text-[#3b3f5e] dark:text-[#c7c7d6] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
-                style={{ borderColor: isDark ? "#2a2a3a" : "#e6e8f2" }}
+                className={`ml-1 rounded-md border px-2.5 py-1 text-[11px] font-medium text-[#24365c] dark:text-[#c3d2e8] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
+                style={{ borderColor: isDark ? "#22457a" : "#e2e7f0" }}
               >
                 This month
               </button>
@@ -1708,7 +1708,7 @@ export default function Dashboard({ currentAccount }) {
                   type="button"
                   onClick={() => navigate("/settings")}
                   aria-label="Calendar settings"
-                  className="transition-colors hover:text-[#14142b] dark:hover:text-white"
+                  className="transition-colors hover:text-[#0a1f44] dark:hover:text-white"
                   style={{ color: MUTED }}
                 >
                   <Settings size={14} />
@@ -1717,7 +1717,7 @@ export default function Dashboard({ currentAccount }) {
                   type="button"
                   onClick={() => setViewDate(new Date())}
                   aria-label="Jump to current month"
-                  className="transition-colors hover:text-[#14142b] dark:hover:text-white"
+                  className="transition-colors hover:text-[#0a1f44] dark:hover:text-white"
                   style={{ color: MUTED }}
                 >
                   <CalendarDays size={14} />
@@ -1732,7 +1732,7 @@ export default function Dashboard({ currentAccount }) {
                     <div
                       key={label}
                       className="rounded-md py-1.5 text-center text-[10.5px] font-medium"
-                      style={{ backgroundColor: isDark ? CARD_ALT : "#eef0f7", color: isDark ? "#9a9ab0" : "#5a5f7a" }}
+                      style={{ backgroundColor: isDark ? CARD_ALT : "#eef1f6", color: isDark ? "#8494ad" : "#47597a" }}
                     >
                       {label}
                     </div>
@@ -1748,7 +1748,7 @@ export default function Dashboard({ currentAccount }) {
                             <div
                               key={`blank-${weekIndex}-${dayIndex}`}
                               className="h-full min-h-[72px] rounded-md"
-                              style={{ backgroundColor: isDark ? "#0f0f17" : "#f4f5fa" }}
+                              style={{ backgroundColor: isDark ? "#081630" : "#f6f7f9" }}
                             />
                           );
                         }
@@ -1757,7 +1757,7 @@ export default function Dashboard({ currentAccount }) {
                         const cell = daysMap.get(key);
                         const winRate = cell && cell.count ? (cell.wins / cell.count) * 100 : 0;
                         const empty = !cell;
-                        const baseText = isDark ? TEXT : "#14142b";
+                        const baseText = isDark ? TEXT : "#0a1f44";
                         const tone = cell ? (cell.net > 0 ? POS : cell.net < 0 ? NEG : baseText) : baseText;
 
                         return (
@@ -1783,12 +1783,12 @@ export default function Dashboard({ currentAccount }) {
                                 : cell.net < 0
                                 ? "rgba(242,85,110,0.18)"
                                 : "rgba(70,110,220,0.22)",
-                              border: `1px solid ${empty ? (isDark ? "#1d1d29" : "#e6e8f2") : "rgba(255,255,255,0.05)"}`,
+                              border: `1px solid ${empty ? (isDark ? "#16315c" : "#e2e7f0") : "rgba(255,255,255,0.05)"}`,
                             }}
                           >
                             <span
                               className="absolute inset-x-0 top-1 text-center text-[10.5px] tabular-nums"
-                              style={{ color: empty ? FAINT : isDark ? "#d5d5e2" : "#3b3f5e" }}
+                              style={{ color: empty ? FAINT : isDark ? "#dbe6f5" : "#24365c" }}
                             >
                               {format(day, "d")}
                             </span>
@@ -1797,10 +1797,10 @@ export default function Dashboard({ currentAccount }) {
                                 <div className="mt-0.5 text-[11.5px] font-semibold tabular-nums" style={{ color: tone }}>
                                   {formatCell(cell.net)}
                                 </div>
-                                <div className="text-[9px] leading-tight" style={{ color: isDark ? "#cfcfdd" : "#5a5f7a" }}>
+                                <div className="text-[9px] leading-tight" style={{ color: isDark ? "#d3deee" : "#47597a" }}>
                                   {cell.count} trade{cell.count === 1 ? "" : "s"}
                                 </div>
-                                <div className="text-[9px] leading-tight" style={{ color: isDark ? "#cfcfdd" : "#5a5f7a" }}>
+                                <div className="text-[9px] leading-tight" style={{ color: isDark ? "#d3deee" : "#47597a" }}>
                                   {pct(winRate, 1)}
                                 </div>
                               </>
@@ -1830,7 +1830,7 @@ export default function Dashboard({ currentAccount }) {
                     <div
                       key={index}
                       className="flex flex-1 flex-col justify-start rounded-md border px-2.5 py-2"
-                      style={{ borderColor: isDark ? "#232331" : "#e6e8f2", backgroundColor: isDark ? CARD_ALT : "#ffffff" }}
+                      style={{ borderColor: isDark ? "#1c3a68" : "#e2e7f0", backgroundColor: isDark ? CARD_ALT : "#ffffff" }}
                     >
                       <div className="text-[9.5px]" style={{ color: MUTED }}>
                         Week {index + 1}

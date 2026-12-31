@@ -1133,18 +1133,18 @@ Do not include any other text.`;
     scales: {
       x: {
         grid: { display: false },
-        ticks: { color: theme === 'dark' ? '#8a8fb5' : '#6b7090', maxTicksLimit: 8 },
+        ticks: { color: theme === 'dark' ? '#9db1cf' : '#5b6b82', maxTicksLimit: 8 },
       },
       y: {
         grid: { color: theme === 'dark' ? 'rgba(148,163,184,0.12)' : 'rgba(100,116,139,0.15)' },
-        ticks: { color: theme === 'dark' ? '#8a8fb5' : '#6b7090', callback: (v) => `$${v}` },
+        ticks: { color: theme === 'dark' ? '#9db1cf' : '#5b6b82', callback: (v) => `$${v}` },
       },
     },
   };
 
   if (!currentAccount) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f4f5fa] p-8 dark:bg-[#0b0b19]">
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f7f9] p-8 dark:bg-[#050b1a]">
         <Card className={`${CARD} max-w-md p-8 text-center`}>
           <AlertCircle size={40} className="mx-auto mb-4 text-amber-500" />
           <h2 className={`mb-2 text-xl font-bold ${HEAD}`}>No account selected</h2>
@@ -1158,10 +1158,10 @@ Do not include any other text.`;
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f4f5fa] dark:bg-[#0b0b19]">
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f7f9] dark:bg-[#050b1a]">
         <div className="text-center">
           <div
-            className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]"
+            className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]"
             style={{ borderTopColor: ac.hex }}
             role="progressbar"
             aria-label="Loading backtest data"
@@ -1173,7 +1173,7 @@ Do not include any other text.`;
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f5fa] p-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-[#f6f7f9] p-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:p-6 lg:p-8">
       <div className="mx-auto max-w-[1600px]">
         {/* Header */}
         <div className="mb-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
@@ -1263,7 +1263,7 @@ Do not include any other text.`;
                   <SelectTrigger id="symbol" className={`${FIELD} justify-between`}>
                     <SelectValue placeholder="Select symbol" />
                   </SelectTrigger>
-                  <SelectContent className="border border-[#e6e8f2] bg-white dark:border-[#262645] dark:bg-[#15152b]">
+                  <SelectContent className="border border-[#e2e7f0] bg-white dark:border-[#1c3a68] dark:bg-[#0a1f44]">
                     <SelectItem value="UK100">UK100</SelectItem>
                     <SelectItem value="NAS100">NAS100</SelectItem>
                     <SelectItem value="JAP225">JAP225</SelectItem>
@@ -1279,7 +1279,7 @@ Do not include any other text.`;
                     <SelectTrigger id="strategy" className={`${FIELD} justify-between`}>
                       <SelectValue placeholder="Select strategy" />
                     </SelectTrigger>
-                    <SelectContent className="border border-[#e6e8f2] bg-white dark:border-[#262645] dark:bg-[#15152b]">
+                    <SelectContent className="border border-[#e2e7f0] bg-white dark:border-[#1c3a68] dark:bg-[#0a1f44]">
                       {strategies[symbol].map(s => (
                         <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
                       ))}
@@ -1301,7 +1301,7 @@ Do not include any other text.`;
                   type="file"
                   accept=".csv"
                   onChange={handleFileUpload}
-                  className={`block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-[#6C47FF]/10 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#6C47FF] hover:file:bg-[#6C47FF]/20 ${MUTED}`}
+                  className={`block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-[#1776d6]/10 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#1776d6] hover:file:bg-[#1776d6]/20 ${MUTED}`}
                 />
                 {fileName && <p className={`mt-1 text-xs font-medium ${POS_T}`}>Loaded: {fileName}</p>}
               </div>
@@ -1355,7 +1355,7 @@ Do not include any other text.`;
                         <SelectTrigger id={field.name} className={`${FIELD} justify-between`}>
                           <SelectValue placeholder="Select" />
                         </SelectTrigger>
-                        <SelectContent className="border border-[#e6e8f2] bg-white dark:border-[#262645] dark:bg-[#15152b]">
+                        <SelectContent className="border border-[#e2e7f0] bg-white dark:border-[#1c3a68] dark:bg-[#0a1f44]">
                           {field.options.map(opt => (
                             <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
                           ))}
@@ -1431,7 +1431,7 @@ Do not include any other text.`;
                   )}
                 </div>
                 {aiStrategyResult && !aiStrategyResult.error && (
-                  <div className={`mt-2 rounded-lg border p-3 ${DIVIDER} bg-white dark:bg-[#101024] text-xs`}>
+                  <div className={`mt-2 rounded-lg border p-3 ${DIVIDER} bg-white dark:bg-[#0a1f44] text-xs`}>
                     <div className={`mb-1 text-[10px] font-semibold uppercase tracking-wide ${MUTED}`}>
                       Suggested parameters
                     </div>
@@ -1490,7 +1490,7 @@ Do not include any other text.`;
                       {optimizationResults.map((res, idx) => (
                         <tr
                           key={idx}
-                          className={`border-b transition-colors last:border-0 hover:bg-[#f7f8fc] dark:hover:bg-[#101024] ${DIVIDER}`}
+                          className={`border-b transition-colors last:border-0 hover:bg-[#fbfcfd] dark:hover:bg-[#0a1f44] ${DIVIDER}`}
                         >
                           <td className="px-4 py-2.5 tabular-nums">{res.params.breakoutBuffer}</td>
                           <td className="px-4 py-2.5 tabular-nums">{res.params.riskReward}</td>
@@ -1536,7 +1536,7 @@ Do not include any other text.`;
                       {savedRuns.map((run) => (
                         <tr
                           key={run.id}
-                          className={`border-b transition-colors last:border-0 hover:bg-[#f7f8fc] dark:hover:bg-[#101024] ${DIVIDER}`}
+                          className={`border-b transition-colors last:border-0 hover:bg-[#fbfcfd] dark:hover:bg-[#0a1f44] ${DIVIDER}`}
                         >
                           <td className="px-4 py-2.5 font-semibold">{run.name}</td>
                           <td className="px-4 py-2.5 tabular-nums">{run.symbol}</td>
@@ -1599,16 +1599,16 @@ Do not include any other text.`;
                 <Card className={`${CARD} p-0`}>
                   <Tabs defaultValue="chart">
                     <div className={`border-b px-4 pt-3 ${DIVIDER}`}>
-                      <TabsList className={`h-9 bg-[#f7f8fc] p-1 dark:bg-[#101024] ${DIVIDER}`}>
+                      <TabsList className={`h-9 bg-[#fbfcfd] p-1 dark:bg-[#0a1f44] ${DIVIDER}`}>
                         <TabsTrigger
                           value="chart"
-                          className="gap-2 rounded-md px-3 text-xs font-semibold data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-[#15152b]"
+                          className="gap-2 rounded-md px-3 text-xs font-semibold data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-[#0a1f44]"
                         >
                           <LineChart className="h-4 w-4" /> Equity curve
                         </TabsTrigger>
                         <TabsTrigger
                           value="trades"
-                          className="gap-2 rounded-md px-3 text-xs font-semibold data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-[#15152b]"
+                          className="gap-2 rounded-md px-3 text-xs font-semibold data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-[#0a1f44]"
                         >
                           <Table className="h-4 w-4" /> Trade list
                         </TabsTrigger>
@@ -1622,7 +1622,7 @@ Do not include any other text.`;
                         <div className="max-h-96 overflow-x-auto">
                           <table className="w-full text-sm">
                             <thead className="sticky top-0">
-                              <tr className={`border-b bg-white text-left text-[11px] font-semibold uppercase tracking-wide dark:bg-[#15152b] ${DIVIDER} ${MUTED}`}>
+                              <tr className={`border-b bg-white text-left text-[11px] font-semibold uppercase tracking-wide dark:bg-[#0a1f44] ${DIVIDER} ${MUTED}`}>
                                 <th className="px-2 py-2.5">Type</th>
                                 <th className="px-2 py-2.5">Entry</th>
                                 <th className="px-2 py-2.5">Stop</th>
@@ -1636,7 +1636,7 @@ Do not include any other text.`;
                               {results.trades.map((t, i) => (
                                 <tr
                                   key={i}
-                                  className={`border-b transition-colors last:border-0 hover:bg-[#f7f8fc] dark:hover:bg-[#101024] ${DIVIDER}`}
+                                  className={`border-b transition-colors last:border-0 hover:bg-[#fbfcfd] dark:hover:bg-[#0a1f44] ${DIVIDER}`}
                                 >
                                   <td className="px-2 py-2.5 font-medium">{t.type}</td>
                                   <td className="px-2 py-2.5 tabular-nums">{t.entryDate?.slice(5, 16)}<br/>{t.entryPrice.toFixed(2)}</td>

@@ -431,9 +431,9 @@ export default function Challenges({ currentAccount }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f4f5fa] dark:bg-[#0b0b19]">
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f7f9] dark:bg-[#050b1a]">
         <div
-          className="h-10 w-10 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]"
+          className="h-10 w-10 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]"
           style={{ borderTopColor: ac.hex }}
           role="progressbar"
         />
@@ -443,7 +443,7 @@ export default function Challenges({ currentAccount }) {
 
   return (
     <div
-      className={`min-h-screen w-full bg-[#f4f5fa] p-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:p-6 lg:p-8`}
+      className={`min-h-screen w-full bg-[#f6f7f9] p-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:p-6 lg:p-8`}
     >
       <div className="mx-auto max-w-[1600px]">
         {/* Header */}
@@ -507,14 +507,14 @@ export default function Challenges({ currentAccount }) {
 
             {/* Summary strip */}
             <Card className={`${CARD} overflow-hidden mb-5`}>
-              <div className="grid grid-cols-2 gap-px bg-[#e6e8f2] dark:bg-[#262645] md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-px bg-[#e2e7f0] dark:bg-[#1c3a68] md:grid-cols-4">
                 {[
                   ["Active", active.length],
                   ["Completed", completed.length],
                   ["Violations", violated.length],
                   ["Payouts claimed", payouts.length],
                 ].map(([label, value]) => (
-                  <div key={label} className="bg-white px-4 py-4 dark:bg-[#15152b]">
+                  <div key={label} className="bg-white px-4 py-4 dark:bg-[#0a1f44]">
                     <div className={`text-[11px] font-medium ${MUTED}`}>{label}</div>
                     <div className={`mt-1 text-xl font-bold tabular-nums ${HEAD}`}>{value}</div>
                   </div>
@@ -572,7 +572,7 @@ export default function Challenges({ currentAccount }) {
                               <span className={MUTED}>Progress</span>
                               <span className={HEAD}>{pct}%</span>
                             </div>
-                            <div className="h-2 overflow-hidden rounded-full bg-[#e6e8f2] dark:bg-[#262645]">
+                            <div className="h-2 overflow-hidden rounded-full bg-[#e2e7f0] dark:bg-[#1c3a68]">
                               <div
                                 className="h-full rounded-full transition-all duration-700"
                                 style={{
@@ -723,7 +723,7 @@ export default function Challenges({ currentAccount }) {
         {/* Create / edit modal */}
         {modal && (
           <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md rounded-2xl border border-[#e6e8f2] bg-white text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white">
+            <div className="w-full max-w-md rounded-2xl border border-[#e2e7f0] bg-white text-[#0a1f44] shadow-2xl dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white">
               <div className="flex items-center justify-between border-b px-4 py-3 {DIVIDER}">
                 <h2 className={`text-[15px] font-semibold ${HEAD}`}>
                   {modal.mode === "create" ? "New challenge" : "Edit challenge"}
@@ -731,7 +731,7 @@ export default function Challenges({ currentAccount }) {
                 <button
                   onClick={() => setModal(null)}
                   aria-label="Close"
-                  className={`rounded-md p-1.5 ${MUTED} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                  className={`rounded-md p-1.5 ${MUTED} hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
                 >
                   <X size={18} />
                 </button>
@@ -755,7 +755,7 @@ export default function Challenges({ currentAccount }) {
                               reward: preset.reward,
                             }))
                           }
-                          className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${DIVIDER} ${MUTED} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a]`}
+                          className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${DIVIDER} ${MUTED} hover:bg-[#eef1f6] dark:hover:bg-[#0d2650]`}
                         >
                           {preset.title}
                         </button>

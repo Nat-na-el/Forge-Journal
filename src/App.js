@@ -55,7 +55,7 @@ const AddTrade = lazy(() => import("./components/ui/AddTrade"));
 function PageFallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]" style={{ borderTopColor: "#6C47FF" }} />
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]" style={{ borderTopColor: "#1776d6" }} />
     </div>
   );
 }
@@ -63,7 +63,7 @@ function PageFallback() {
 // ────────────────────────────────────────────────
 // Shared look (Tradezella-style – same palette as Dashboard / Journal / Sidebar)
 // ────────────────────────────────────────────────
-const ACCENT = "#6C47FF";
+const ACCENT = "#1776d6";
 
 // Read once at module load: lets the dashboard demo screen render without a
 // Firebase session for local design review (also used by the Demo Data menu).
@@ -72,14 +72,14 @@ const PREVIEW_MODE =
   process.env.NODE_ENV !== "production" &&
   new URLSearchParams(window.location.search).get("preview") === "1";
 const MODAL_PANEL =
-  "w-full rounded-2xl border border-[#e6e8f2] bg-white text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white";
+  "w-full rounded-2xl border border-[#e2e7f0] bg-white text-[#0a1f44] shadow-2xl dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white";
 const FIELD =
-  "w-full rounded-lg border border-[#e6e8f2] bg-white px-3 py-2.5 text-sm text-[#14142b] outline-none transition focus:border-[#6C47FF] focus:ring-2 focus:ring-[#6C47FF]/30 disabled:opacity-60 dark:border-[#262645] dark:bg-[#101024] dark:text-white";
-const LABEL = "mb-1.5 block text-xs font-semibold text-[#6b7090] dark:text-[#8a8fb5]";
+  "w-full rounded-lg border border-[#e2e7f0] bg-white px-3 py-2.5 text-sm text-[#0a1f44] outline-none transition focus:border-[#1776d6] focus:ring-2 focus:ring-[#1776d6]/30 disabled:opacity-60 dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white";
+const LABEL = "mb-1.5 block text-xs font-semibold text-[#5b6b82] dark:text-[#9db1cf]";
 const BTN_PRIMARY =
-  "rounded-lg bg-[#6C47FF] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50";
+  "rounded-lg bg-[#1776d6] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50";
 const BTN_GHOST =
-  "rounded-lg border border-[#e6e8f2] px-4 py-2.5 text-sm font-semibold text-[#3b3f5e] transition-colors hover:bg-[#f1f2f8] disabled:opacity-50 dark:border-[#262645] dark:text-[#c9ccea] dark:hover:bg-[#1e1e3a]";
+  "rounded-lg border border-[#e2e7f0] px-4 py-2.5 text-sm font-semibold text-[#24365c] transition-colors hover:bg-[#eef1f6] disabled:opacity-50 dark:border-[#1c3a68] dark:text-[#c3d2e8] dark:hover:bg-[#0d2650]";
 
 // ────────────────────────────────────────────────
 // EditBalancePNL – now includes leverage
@@ -455,12 +455,12 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center gap-3 bg-[#f4f5fa] dark:bg-[#0b0b19]">
+      <div className="flex min-h-screen items-center justify-center gap-3 bg-[#f6f7f9] dark:bg-[#050b1a]">
         <div
-          className="h-8 w-8 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]"
+          className="h-8 w-8 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]"
           style={{ borderTopColor: ACCENT }}
         />
-        <p className="text-sm font-medium text-[#6b7090] dark:text-[#8a8fb5]">
+        <p className="text-sm font-medium text-[#5b6b82] dark:text-[#9db1cf]">
           Loading your accounts…
         </p>
       </div>
@@ -473,7 +473,7 @@ function AppContent() {
   const sidebarWidth = isMobile ? "0rem" : open ? "12rem" : "4rem";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f4f5fa] text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7]">
+    <div className="flex min-h-screen flex-col bg-[#f6f7f9] text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff]">
       {isLoggedIn ? (
         <>
           <Topbar
@@ -555,14 +555,14 @@ function AppContent() {
           <div
             role="alertdialog"
             aria-modal="true"
-            className="w-full max-w-sm rounded-2xl border border-[#e6e8f2] bg-white p-5 text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white"
+            className="w-full max-w-sm rounded-2xl border border-[#e2e7f0] bg-white p-5 text-[#0a1f44] shadow-2xl dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white"
           >
             <p className="text-sm leading-relaxed">{confirmDialog.message}</p>
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => answerConfirm(false)}
-                className="rounded-lg border border-[#e6e8f2] px-4 py-2 text-sm font-semibold hover:bg-[#f1f2f8] dark:border-[#262645] dark:hover:bg-[#1e1e3a]"
+                className="rounded-lg border border-[#e2e7f0] px-4 py-2 text-sm font-semibold hover:bg-[#eef1f6] dark:border-[#1c3a68] dark:hover:bg-[#0d2650]"
               >
                 Cancel
               </button>

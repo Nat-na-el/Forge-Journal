@@ -22,7 +22,7 @@ const stars = [1, 2, 3, 4, 5];
 export function StarRating({
   value = 0,
   onChange,
-  accent = "#6C47FF",
+  accent = "#1776d6",
   size = 20,
   readOnly = false,
   label = "Trade rating",
@@ -80,7 +80,7 @@ export function StarRating({
 export function MistakePicker({
   value = [],
   onChange,
-  accent = "#6C47FF",
+  accent = "#1776d6",
   options = MISTAKE_OPTIONS,
 }) {
   const [custom, setCustom] = useState("");
@@ -115,7 +115,7 @@ export function MistakePicker({
               aria-pressed={active}
               onClick={() => toggle(mistake)}
               className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${FOCUS} ${
-                active ? "text-white" : `${DIVIDER} ${MUTED} hover:text-[#14142b] dark:hover:text-white`
+                active ? "text-white" : `${DIVIDER} ${MUTED} hover:text-[#0a1f44] dark:hover:text-white`
               }`}
               style={
                 active
@@ -159,7 +159,7 @@ export function MistakePicker({
             }
           }}
           placeholder="Add your own mistake…"
-          className={`h-8 flex-1 rounded-lg border px-2.5 text-xs outline-none ${DIVIDER} bg-white focus:ring-2 focus:ring-[#6C47FF] dark:bg-[#101024]`}
+          className={`h-8 flex-1 rounded-lg border px-2.5 text-xs outline-none ${DIVIDER} bg-white focus:ring-2 focus:ring-[#1776d6] dark:bg-[#0a1f44]`}
         />
         <button
           type="button"
@@ -174,7 +174,7 @@ export function MistakePicker({
 }
 
 /** Read-only display used on the trade detail card. */
-export function GradingSummary({ rating = 0, mistakes = [], accent = "#6C47FF" }) {
+export function GradingSummary({ rating = 0, mistakes = [], accent = "#1776d6" }) {
   const hasRating = Number(rating) > 0;
   const hasMistakes = Array.isArray(mistakes) && mistakes.length > 0;
   if (!hasRating && !hasMistakes) return null;
