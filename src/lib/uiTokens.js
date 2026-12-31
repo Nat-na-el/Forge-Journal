@@ -36,3 +36,10 @@ export const ACCENTS = {
 };
 
 export const card = (extra = "") => `${CARD} ${extra}`;
+
+// Emerald used to be the saved default accent, which now clashes with the
+// navy/blue theme. Migrate that old default to blue once; a later explicit
+// Emerald pick in AccentPicker (migration flag present) still sticks.
+export const ACCENT_MIGRATION_KEY = "forgexAccentBlueDefaultV1";
+export const resolveAccentKey = (saved, migrated) =>
+  saved === "emerald" && !migrated ? "zella" : ACCENTS[saved] ? saved : "zella";

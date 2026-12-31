@@ -319,15 +319,15 @@ function Dropdown({ label, icon: Icon, items, align = "right", width = "w-52" })
 
 function KpiCard({ title, hint, value, tone, children, className = "" }) {
   return (
-    <div className={`rounded-2xl border border-transparent bg-[#0a1f44] px-4 py-4 text-white shadow-sm sm:px-5 dark:border-[#1c3a68] dark:bg-[#0d2650] ${className}`}>
-      <div className="flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: MUTED }}>
-        <span title={hint}>{title}</span>
-        {hint ? <Info size={12} className="opacity-50" aria-hidden="true" /> : null}
+    <div className={`min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#e2e7f0] bg-white px-3.5 py-3.5 text-[#0a1f44] shadow-sm sm:px-5 sm:py-4 dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white ${className}`}>
+      <div className="flex min-w-0 items-center gap-1.5 text-[11.5px] font-medium text-[#5b6b82] dark:text-[#9db1cf]">
+        <span className="truncate" title={hint}>{title}</span>
+        {hint ? <Info size={12} className="shrink-0 opacity-50" aria-hidden="true" /> : null}
       </div>
-      <div className="mt-2 flex items-end justify-between gap-3">
+      <div className="mt-2 flex min-w-0 items-end justify-between gap-2 sm:gap-3">
         <div
-          className={`text-[26px] font-bold leading-none tracking-tight sm:text-[28px] ${
-            tone ? "" : "text-white"
+          className={`min-w-0 text-[21px] font-bold leading-none tracking-tight min-[420px]:text-[23px] sm:text-[28px] ${
+            tone ? "" : "text-[#0a1f44] dark:text-white"
           }`}
           style={tone ? { color: tone } : undefined}
         >
@@ -371,8 +371,8 @@ function SemiGauge({ win, be, loss }) {
   });
 
   return (
-    <div className="flex shrink-0 flex-col items-center">
-      <svg width="116" height="62" viewBox="0 0 116 62" aria-hidden="true">
+    <div className="flex w-[72px] min-w-0 max-w-[46%] shrink flex-col items-center min-[420px]:w-[88px] sm:w-[116px]">
+      <svg viewBox="0 0 116 62" aria-hidden="true" className="h-auto w-full max-w-full">
         <path d={arc(0, 1)} fill="none" stroke="var(--chart-grid)" strokeWidth={width} strokeLinecap="round" />
         {arcs.map((part) => (
           <path
@@ -384,7 +384,7 @@ function SemiGauge({ win, be, loss }) {
           />
         ))}
       </svg>
-      <div className="mt-0.5 flex w-[102px] items-center justify-between text-[11px] font-semibold tabular-nums">
+      <div className="mt-0.5 flex w-full items-center justify-between px-1 text-[11px] font-semibold tabular-nums">
         <span style={{ color: POS }}>{win}</span>
         <span style={{ color: BE }}>{be}</span>
         <span style={{ color: NEG }}>{loss}</span>
@@ -398,7 +398,7 @@ function PfRing({ value }) {
   const r = 25;
   const circumference = 2 * Math.PI * r;
   return (
-    <svg width="60" height="60" viewBox="0 0 62 62" aria-hidden="true" className="shrink-0">
+    <svg viewBox="0 0 62 62" aria-hidden="true" className="h-11 w-11 max-w-[38%] shrink sm:h-[60px] sm:w-[60px]">
       <circle cx="31" cy="31" r={r} fill="none" stroke="var(--chart-grid)" strokeWidth="7" />
       <circle
         cx="31"
@@ -1438,7 +1438,7 @@ export default function Dashboard({ currentAccount }) {
             <button
               type="button"
               onClick={() => navigate("/journal")}
-              className={`flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[12px] font-semibold text-[#0a1f44] dark:text-white transition hover:brightness-110 ${FOCUS}`}
+              className={`flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[12px] font-semibold text-white transition hover:brightness-110 ${FOCUS}`}
               style={{ backgroundColor: accent }}
             >
               <Sunrise size={14} />
@@ -1466,18 +1466,18 @@ export default function Dashboard({ currentAccount }) {
         ) : null}
 
         {/* KPI strip */}
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-5">
           <KpiCard
             title="Net P&L"
             hint="Realised profit and loss for the selected period."
             value={formatValue(stats.net)}
-            tone={stats.net >= 0 ? POS : NEG}
+            tone={stats.net >= 0 ? (isDark ? POS : "#0e9f77") : isDark ? NEG : "#d93a57"}
           >
             <button
               type="button"
               onClick={() => copyValue("net", formatValue(stats.net))}
               aria-label="Copy net P&L"
-              className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:brightness-125"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors hover:brightness-125"
               style={{ borderColor: isDark ? "#1e4a8a" : "#bcd9fb", backgroundColor: isDark ? "#0d2a57" : "#e8f2fe", color: isDark ? "#7db8f7" : "#1e90ff" }}
             >
               {copied === "net" ? <Check size={13} /> : <Copy size={13} />}
@@ -1488,13 +1488,13 @@ export default function Dashboard({ currentAccount }) {
             title="Trade expectancy"
             hint="Average result per trade in the selected period."
             value={formatValue(stats.avgPnl)}
-            tone={stats.avgPnl >= 0 ? "#ffffff" : NEG}
+            tone={stats.avgPnl >= 0 ? undefined : isDark ? NEG : "#d93a57"}
           >
             <button
               type="button"
               onClick={() => copyValue("expectancy", formatValue(stats.avgPnl, true))}
               aria-label="Copy trade expectancy"
-              className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors hover:brightness-125"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors hover:brightness-125"
               style={{ borderColor: isDark ? "#1e4a8a" : "#bcd9fb", backgroundColor: isDark ? "#0d2a57" : "#e8f2fe", color: isDark ? "#7db8f7" : "#1e90ff" }}
             >
               {copied === "expectancy" ? <Check size={13} /> : <Copy size={13} />}
@@ -1522,14 +1522,14 @@ export default function Dashboard({ currentAccount }) {
             hint="Average winner divided by average loser. Above 1 is healthy."
             value={(Number(stats.payoff) || 0).toFixed(2)}
           >
-            <div className="w-[54%] min-w-[112px]">
-              <div className="flex h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: isDark ? "#0d2650" : "#e2e7f0" }}>
+            <div className="min-w-0 max-w-[52%] flex-1">
+              <div className="flex h-1.5 w-full max-w-full overflow-hidden rounded-full" style={{ backgroundColor: isDark ? "#0d2650" : "#e2e7f0" }}>
                 <span style={{ width: `${winShare}%`, backgroundColor: POS }} />
                 <span style={{ flex: 1, backgroundColor: NEG }} />
               </div>
               <div className="mt-1.5 flex justify-between text-[10px] font-semibold tabular-nums">
-                <span style={{ color: POS }}>{formatCell(stats.avgWin)}</span>
-                <span style={{ color: NEG }}>{`-${formatCell(stats.avgLoss)}`}</span>
+                <span style={{ color: isDark ? POS : "#0e9f77" }}>{formatCell(stats.avgWin)}</span>
+                <span style={{ color: isDark ? NEG : "#d93a57" }}>{`-${formatCell(stats.avgLoss)}`}</span>
               </div>
             </div>
           </KpiCard>
