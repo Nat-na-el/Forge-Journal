@@ -43,7 +43,7 @@ export default function ConnectMT5Modal({ isOpen, onClose }) {
           <h3 className={`flex items-center gap-2 text-lg font-bold ${HEAD}`}>
             <span
               className="flex h-8 w-8 items-center justify-center rounded-lg"
-              style={{ backgroundColor: '#6C47FF14', color: '#6C47FF' }}
+              style={{ backgroundColor: '#1776d614', color: '#1776d6' }}
             >
               <Plug size={16} />
             </span>
@@ -51,7 +51,7 @@ export default function ConnectMT5Modal({ isOpen, onClose }) {
           </h3>
           <button
             onClick={() => !connecting && onClose(false)}
-            className={`rounded-lg p-1 transition-colors hover:bg-[#f7f8fc] dark:hover:bg-[#101024] ${MUTED}`}
+            className={`rounded-lg p-1 transition-colors hover:bg-[#fbfcfd] dark:hover:bg-[#0a1f44] ${MUTED}`}
             aria-label="Close"
           >
             <X size={20} />
@@ -133,7 +133,7 @@ export default function ConnectMT5Modal({ isOpen, onClose }) {
             <button
               type="submit"
               disabled={connecting}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#6C47FF] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#1776d6] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
             >
               {connecting ? (
                 <>
@@ -148,7 +148,7 @@ export default function ConnectMT5Modal({ isOpen, onClose }) {
               type="button"
               onClick={() => onClose(false)}
               disabled={connecting}
-              className={`flex-1 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 ${DIVIDER} ${HEAD} hover:bg-[#f7f8fc] dark:hover:bg-[#101024]`}
+              className={`flex-1 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 ${DIVIDER} ${HEAD} hover:bg-[#fbfcfd] dark:hover:bg-[#0a1f44]`}
             >
               Cancel
             </button>

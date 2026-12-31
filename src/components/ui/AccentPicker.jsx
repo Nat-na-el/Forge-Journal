@@ -18,7 +18,7 @@ export default function AccentPicker({ accent, setAccent, className = "" }) {
           role="radio"
           className={`h-5 w-5 rounded-full transition-transform ${FOCUS} ${
             accent === key
-              ? "scale-110 ring-2 ring-offset-2 ring-[#8a8fb5] ring-offset-[#f4f5fa] dark:ring-white/70 dark:ring-offset-[#0b0b19]"
+              ? "scale-110 ring-2 ring-offset-2 ring-[#9db1cf] ring-offset-[#f6f7f9] dark:ring-white/70 dark:ring-offset-[#050b1a]"
               : "opacity-75 hover:scale-110 hover:opacity-100"
           }`}
           style={{ backgroundImage: `linear-gradient(135deg, ${a.hex}, ${a.hex2})` }}

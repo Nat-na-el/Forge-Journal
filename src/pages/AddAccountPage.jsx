@@ -23,7 +23,7 @@ const BrokerTile = ({ broker, size = "md" }) => {
     <span
       aria-hidden="true"
       className={`flex shrink-0 items-center justify-center font-bold ${dims}`}
-      style={{ backgroundColor: broker?.bg || "#1f1f2b", color: broker?.fg || "#ffffff" }}
+      style={{ backgroundColor: broker?.bg || "#0d2650", color: broker?.fg || "#ffffff" }}
     >
       {broker?.mark || "?"}
     </span>
@@ -82,7 +82,7 @@ export default function AddAccountPage() {
     <button
       type="button"
       onClick={() => goGeneric()}
-      className={`flex w-full items-center justify-between gap-3 rounded-lg bg-[#6C47FF] px-3 py-2.5 text-left transition hover:brightness-110 ${AT_FOCUS}`}
+      className={`flex w-full items-center justify-between gap-3 rounded-lg bg-[#1776d6] px-3 py-2.5 text-left transition hover:brightness-110 ${AT_FOCUS}`}
     >
       <span className="flex items-center gap-2 text-[12px] font-semibold text-white">
         <Info size={13} className="shrink-0" />
@@ -101,13 +101,13 @@ export default function AddAccountPage() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse at 24% 46%, rgba(108,71,255,0.16), transparent 62%)" }}
+        style={{ background: "radial-gradient(ellipse at 24% 46%, rgba(23,118,214,0.16), transparent 62%)" }}
       />
       <button
         type="button"
         onClick={goClose}
         aria-label="Close and go back to my accounts"
-        className={`absolute right-4 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-[#8a8fb5] transition-colors hover:bg-[#1a1a26] hover:text-white ${AT_FOCUS}`}
+        className={`absolute right-4 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-[#9db1cf] transition-colors hover:bg-[#1a1a26] hover:text-white ${AT_FOCUS}`}
       >
         <X size={20} />
       </button>
@@ -148,7 +148,7 @@ export default function AddAccountPage() {
           <Search
             size={16}
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6b7090]"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#5b6b82]"
           />
         </div>
 
@@ -169,7 +169,7 @@ export default function AddAccountPage() {
                       broker.integration === "mt5" ? navigate("/add-trade/mt5") : goGeneric(broker.name)
                     }
                     className={`flex items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-colors ${AT_FOCUS} ${
-                      isSelected ? "bg-[#171725]" : "hover:bg-[#12121b]"
+                      isSelected ? "bg-[#171725]" : "hover:bg-[#0a1f44]"
                     }`}
                   >
                     <BrokerTile broker={broker} />
@@ -191,7 +191,7 @@ export default function AddAccountPage() {
         {/* Search results */}
         {searching && (
           <section className="mt-1.5">
-            <div className="overflow-hidden rounded-lg border border-[#23232f] bg-[#0d0d16]">
+            <div className="overflow-hidden rounded-lg border border-[#1c3a68] bg-[#0d0d16]">
               <div className="max-h-[300px] overflow-y-auto py-1">
                 {results.length === 0 ? (
                   <p className={`px-3 py-3 text-[12px] ${AT_FAINT}`}>

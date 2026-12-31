@@ -386,7 +386,7 @@ export default function AddTrade({ currentAccount }) {
         <Card className="p-8 max-w-md text-center bg-white/80 dark:bg-gray-800/60">
           {accountLoading ? (
             <div className="flex flex-col items-center gap-3">
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]" style={{ borderTopColor: ac.hex }} />
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]" style={{ borderTopColor: ac.hex }} />
               <p className="text-sm font-medium opacity-70">Loading account…</p>
             </div>
           ) : (

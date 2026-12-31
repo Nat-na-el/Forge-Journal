@@ -84,21 +84,21 @@ const MUTED = "var(--app-muted)";
 const FAINT = "var(--app-faint)";
 const POS = "#22c493";
 const NEG = "#f2556e";
-const BE = "#6C47FF";
+const BE = "#1776d6";
 const CHART_GRID = "rgba(148,163,184,0.10)";
-const CHART_TICK = "#8a8fb5";
+const CHART_TICK = "#9db1cf";
 
 const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C47FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a10]";
-const TOOLBAR_BTN = `flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-2.5 text-[12px] font-medium text-[#c7c7d6] transition-colors hover:border-[#d8dbea] dark:hover:border-[#33334a] hover:text-[#14142b] dark:hover:text-white ${FOCUS}`;
-const ICON_BTN = `flex h-8 w-8 items-center justify-center rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] text-[#8b8ba3] transition-colors hover:border-[#d8dbea] dark:hover:border-[#33334a] hover:text-[#14142b] dark:hover:text-white ${FOCUS}`;
-const PRIMARY = `inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#6C47FF] px-3.5 text-[12.5px] font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS}`;
-const GHOST = `inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#e6e8f2] dark:border-[#262633] bg-white dark:bg-[#12121b] px-3 text-[12px] font-medium text-[#3b3f5e] dark:text-[#c9cbe0] transition-colors hover:border-[#d8dbea] dark:hover:border-[#33334a] hover:bg-[#eceef6] dark:hover:bg-[#171722] ${FOCUS}`;
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1776d6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050b1a]";
+const TOOLBAR_BTN = `flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-2.5 text-[12px] font-medium text-[#c3d2e8] transition-colors hover:border-[#cbd6e6] dark:hover:border-[#2a5291] hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`;
+const ICON_BTN = `flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] text-[#9db1cf] transition-colors hover:border-[#cbd6e6] dark:hover:border-[#2a5291] hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`;
+const PRIMARY = `inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#1776d6] px-3.5 text-[12.5px] font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS}`;
+const GHOST = `inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-3 text-[12px] font-medium text-[#24365c] dark:text-[#c3d0e4] transition-colors hover:border-[#cbd6e6] dark:hover:border-[#2a5291] hover:bg-[#eef1f6] dark:hover:bg-[#171722] ${FOCUS}`;
 const FIELD =
-  "h-10 w-full rounded-lg border border-[#e6e8f2] dark:border-[#262633] bg-white dark:bg-[#101018] px-3 text-sm text-[#14142b] dark:text-[#e8e9f7] outline-none transition-colors placeholder:text-[#8a8fb5] dark:placeholder:text-[#5d6078] focus:border-[#6C47FF] focus:ring-2 focus:ring-[#6C47FF]/25";
-const LABEL = "mb-1.5 block text-[11px] font-medium text-[#8b8ba3]";
-const TH = "whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-medium uppercase tracking-wide text-[#6b7090] dark:text-[#8f8fa6]";
-const TD = "whitespace-nowrap px-3 py-2.5 align-middle text-[12px] text-[#3b3f5e] dark:text-[#c9cbe0]";
+  "h-10 w-full rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#101018] px-3 text-sm text-[#0a1f44] dark:text-[#f2f6ff] outline-none transition-colors placeholder:text-[#9db1cf] dark:placeholder:text-[#5d6078] focus:border-[#1776d6] focus:ring-2 focus:ring-[#1776d6]/25";
+const LABEL = "mb-1.5 block text-[11px] font-medium text-[#9db1cf]";
+const TH = "whitespace-nowrap px-3 py-2.5 text-left text-[10px] font-medium uppercase tracking-wide text-[#5b6b82] dark:text-[#9db1cf]";
+const TD = "whitespace-nowrap px-3 py-2.5 align-middle text-[12px] text-[#24365c] dark:text-[#c3d0e4]";
 
 const PERIODS = [
   ["all", "All time"],
@@ -160,8 +160,8 @@ const usdCell = (value) => {
 };
 
 const hexA = (hex, a) => {
-  const h = (hex || "#6C47FF").replace("#", "");
-  if (h.length !== 6) return `rgba(108,71,255,${a})`;
+  const h = (hex || "#1776d6").replace("#", "");
+  if (h.length !== 6) return `rgba(23,118,214,${a})`;
   const n = parseInt(h, 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
@@ -290,7 +290,7 @@ function Dropdown({ label, icon: Icon, items, align = "right", width = "w-64", i
       {open ? (
         <div
           role="menu"
-          className={`absolute ${align === "right" ? "right-0" : "left-0"} z-50 mt-1.5 ${width} overflow-hidden rounded-lg border border-[#e6e8f2] dark:border-[#26263a] bg-white dark:bg-[#12121b] py-1 shadow-2xl shadow-black/60`}
+          className={`absolute ${align === "right" ? "right-0" : "left-0"} z-50 mt-1.5 ${width} overflow-hidden rounded-lg border border-[#e2e7f0] dark:border-[#26263a] bg-white dark:bg-[#0a1f44] py-1 shadow-2xl shadow-black/60`}
         >
           {items.map((item) =>
             item.divider ? (
@@ -304,8 +304,8 @@ function Dropdown({ label, icon: Icon, items, align = "right", width = "w-64", i
                   setOpen(false);
                   item.onClick?.();
                 }}
-                className={`flex w-full items-start justify-between gap-3 px-3 py-2 text-left text-[12px] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1c1c28] ${
-                  item.active ? "text-[#14142b] dark:text-white" : "text-[#5a5f7a] dark:text-[#b9b9cc]"
+                className={`flex w-full items-start justify-between gap-3 px-3 py-2 text-left text-[12px] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${
+                  item.active ? "text-[#0a1f44] dark:text-white" : "text-[#47597a] dark:text-[#c3d2e8]"
                 }`}
               >
                 <span className="flex min-w-0 items-start gap-2">
@@ -336,7 +336,7 @@ function FilterGroup({ id, label, options, selected, expanded, onExpand, onToggl
   const allSelected = options.length > 0 && selected.length === options.length;
   const someSelected = selected.length > 0 && !allSelected;
   return (
-    <div className="border-b border-[#e6e8f2] dark:border-[#1f1f2b] last:border-0">
+    <div className="border-b border-[#e2e7f0] dark:border-[#0d2650] last:border-0">
       <div className="flex items-center gap-2 px-1 py-2">
         <input
           type="checkbox"
@@ -346,18 +346,18 @@ function FilterGroup({ id, label, options, selected, expanded, onExpand, onToggl
           }}
           onChange={() => onToggleAll(options.map((option) => option.value))}
           aria-label={`Select all ${label}`}
-          className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-[#e6e8f2] dark:border-[#33334a] bg-transparent accent-[#6C47FF]"
+          className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-[#e2e7f0] dark:border-[#2a5291] bg-transparent accent-[#1776d6]"
         />
         <button
           type="button"
           onClick={() => onExpand(expanded ? "" : id)}
           aria-expanded={expanded}
-          className={`flex flex-1 items-center justify-between gap-2 rounded text-left text-[12px] font-medium text-[#3b3f5e] dark:text-[#d4d6e6] hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+          className={`flex flex-1 items-center justify-between gap-2 rounded text-left text-[12px] font-medium text-[#24365c] dark:text-[#d4d6e6] hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
         >
           <span>
             {label}
             {selected.length ? (
-              <span className="ml-1.5 rounded bg-[#6C47FF]/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#b9a6ff]">
+              <span className="ml-1.5 rounded bg-[#1776d6]/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#8fc1f9]">
                 {selected.length}
               </span>
             ) : null}
@@ -376,13 +376,13 @@ function FilterGroup({ id, label, options, selected, expanded, onExpand, onToggl
             options.map((option) => (
               <label
                 key={option.value}
-                className="flex cursor-pointer items-center gap-1.5 rounded px-1 py-1 text-[11.5px] text-[#5a5f7a] dark:text-[#b9b9cc] hover:bg-[#eceef6] dark:hover:bg-[#1a1a24] hover:text-[#14142b] dark:hover:text-white"
+                className="flex cursor-pointer items-center gap-1.5 rounded px-1 py-1 text-[11.5px] text-[#47597a] dark:text-[#c3d2e8] hover:bg-[#eef1f6] dark:hover:bg-[#1a1a24] hover:text-[#0a1f44] dark:hover:text-white"
               >
                 <input
                   type="checkbox"
                   checked={selected.includes(option.value)}
                   onChange={() => onToggle(option.value)}
-                  className="h-3 w-3 shrink-0 cursor-pointer rounded border-[#e6e8f2] dark:border-[#33334a] bg-transparent accent-[#6C47FF]"
+                  className="h-3 w-3 shrink-0 cursor-pointer rounded border-[#e2e7f0] dark:border-[#2a5291] bg-transparent accent-[#1776d6]"
                 />
                 <span className="truncate">{option.label}</span>
               </label>
@@ -461,17 +461,17 @@ function FilterPanel({
       ref={panelRef}
       role="dialog"
       aria-label="Filter trades"
-      className="absolute right-0 top-full z-50 mt-2 w-[min(560px,calc(100vw-24px))] overflow-hidden rounded-xl border border-[#e6e8f2] dark:border-[#26263a] bg-white dark:bg-[#12121b] shadow-2xl shadow-black/70"
+      className="absolute right-0 top-full z-50 mt-2 w-[min(560px,calc(100vw-24px))] overflow-hidden rounded-xl border border-[#e2e7f0] dark:border-[#26263a] bg-white dark:bg-[#0a1f44] shadow-2xl shadow-black/70"
     >
       <div className="grid grid-cols-1 sm:grid-cols-[168px_minmax(0,1fr)]">
-        <div className="flex flex-row gap-1 overflow-x-auto border-b border-[#e6e8f2] dark:border-[#1f1f2b] p-2 sm:flex-col sm:border-b-0 sm:border-r">
+        <div className="flex flex-row gap-1 overflow-x-auto border-b border-[#e2e7f0] dark:border-[#0d2650] p-2 sm:flex-col sm:border-b-0 sm:border-r">
           {tabs.map(([key, label, Icon]) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
               className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11.5px] font-medium transition-colors ${FOCUS} ${
-                tab === key ? "bg-[#eceef6] dark:bg-[#1d1d2c] text-[#14142b] dark:text-white" : "text-[#5a5f7a] dark:text-[#9a9ab2] hover:bg-[#eceef6] dark:hover:bg-[#181822] hover:text-[#14142b] dark:hover:text-white"
+                tab === key ? "bg-[#eef1f6] dark:bg-[#1d1d2c] text-[#0a1f44] dark:text-white" : "text-[#47597a] dark:text-[#9a9ab2] hover:bg-[#eef1f6] dark:hover:bg-[#181822] hover:text-[#0a1f44] dark:hover:text-white"
               }`}
             >
               <Icon size={13} className="shrink-0" />
@@ -555,8 +555,8 @@ function FilterPanel({
                         onClick={() => toggle("tags", tag)}
                         className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${FOCUS} ${
                           active
-                            ? "border-[#6C47FF] bg-[#6C47FF]/25 text-white"
-                            : "border-[#e6e8f2] dark:border-[#2a2a3a] text-[#5a5f7a] dark:text-[#b9b9cc] hover:border-[#e6e8f2] dark:hover:border-[#3a3a4e] hover:text-[#14142b] dark:hover:text-white"
+                            ? "border-[#1776d6] bg-[#1776d6]/25 text-white"
+                            : "border-[#e2e7f0] dark:border-[#22457a] text-[#47597a] dark:text-[#c3d2e8] hover:border-[#e2e7f0] dark:hover:border-[#3a3a4e] hover:text-[#0a1f44] dark:hover:text-white"
                         }`}
                       >
                         {tag}
@@ -607,7 +607,7 @@ function FilterPanel({
                     key={label}
                     type="button"
                     onClick={action}
-                    className={`rounded-lg border border-[#e6e8f2] dark:border-[#2a2a3a] px-2.5 py-1 text-[11px] font-medium text-[#5a5f7a] dark:text-[#b9b9cc] transition-colors hover:border-[#e6e8f2] dark:hover:border-[#3a3a4e] hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+                    className={`rounded-lg border border-[#e2e7f0] dark:border-[#22457a] px-2.5 py-1 text-[11px] font-medium text-[#47597a] dark:text-[#c3d2e8] transition-colors hover:border-[#e2e7f0] dark:hover:border-[#3a3a4e] hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
                   >
                     {label}
                   </button>
@@ -630,13 +630,13 @@ function FilterPanel({
                   {[...new Set([...books, ...playbooks])].map((name) => (
                     <label
                       key={name}
-                      className="flex cursor-pointer items-center gap-2 rounded px-1 py-1.5 text-[11.5px] text-[#5a5f7a] dark:text-[#b9b9cc] hover:bg-[#eceef6] dark:hover:bg-[#1a1a24] hover:text-[#14142b] dark:hover:text-white"
+                      className="flex cursor-pointer items-center gap-2 rounded px-1 py-1.5 text-[11.5px] text-[#47597a] dark:text-[#c3d2e8] hover:bg-[#eef1f6] dark:hover:bg-[#1a1a24] hover:text-[#0a1f44] dark:hover:text-white"
                     >
                       <input
                         type="checkbox"
                         checked={draft.playbooks.includes(name)}
                         onChange={() => toggle("playbooks", name)}
-                        className="h-3 w-3 shrink-0 cursor-pointer rounded border-[#e6e8f2] dark:border-[#33334a] bg-transparent accent-[#6C47FF]"
+                        className="h-3 w-3 shrink-0 cursor-pointer rounded border-[#e2e7f0] dark:border-[#2a5291] bg-transparent accent-[#1776d6]"
                       />
                       <span className="truncate">{name}</span>
                     </label>
@@ -648,11 +648,11 @@ function FilterPanel({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-[#e6e8f2] dark:border-[#1f1f2b] px-3 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-t border-[#e2e7f0] dark:border-[#0d2650] px-3 py-2.5">
         <button
           type="button"
           onClick={onReset}
-          className={`flex items-center gap-1.5 rounded px-1 text-[11.5px] font-medium text-[#5a5f7a] dark:text-[#9a9ab2] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+          className={`flex items-center gap-1.5 rounded px-1 text-[11.5px] font-medium text-[#47597a] dark:text-[#9a9ab2] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
         >
           <RotateCcw size={12} /> Reset all
         </button>
@@ -671,10 +671,10 @@ function FilterPanel({
 
 // ─── Small building blocks ───────────────────────────────────────────────────
 const Panel = ({ title, action, children, className = "" }) => (
-  <section className={`overflow-hidden rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] ${className}`}>
+  <section className={`overflow-hidden rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] ${className}`}>
     {title ? (
-      <div className="flex items-center justify-between gap-2 border-b border-[#e6e8f2] dark:border-[#1f1f2b] px-4 py-3">
-        <h3 className="text-[13px] font-semibold text-[#14142b] dark:text-[#e9e9f2]">{title}</h3>
+      <div className="flex items-center justify-between gap-2 border-b border-[#e2e7f0] dark:border-[#0d2650] px-4 py-3">
+        <h3 className="text-[13px] font-semibold text-[#0a1f44] dark:text-[#eef2f8]">{title}</h3>
         {action}
       </div>
     ) : null}
@@ -683,7 +683,7 @@ const Panel = ({ title, action, children, className = "" }) => (
 );
 
 const StatRow = ({ label, value, tone }) => (
-  <div className="flex items-center justify-between gap-3 border-b border-[#e6e8f2] dark:border-[#1f1f2b] py-2 text-[11.5px] last:border-0">
+  <div className="flex items-center justify-between gap-3 border-b border-[#e2e7f0] dark:border-[#0d2650] py-2 text-[11.5px] last:border-0">
     <span style={{ color: "var(--app-muted)" }}>{label}</span>
     <span className="text-right font-semibold tabular-nums" style={{ color: tone || "var(--app-text)" }}>
       {value}
@@ -757,7 +757,7 @@ const PnLCalendar = ({ month, onMonth, daily, onPick, selected, fmtCompact }) =>
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
   const keyOf = (d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   const monthTotal = cells.reduce((sum, d) => sum + (d ? daily[keyOf(d)]?.pnl || 0 : 0), 0);
-  const nav = `rounded-lg border border-[#e6e8f2] dark:border-[#23232f] p-1.5 text-[#8b8ba3] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1c1c28] hover:text-[#14142b] dark:hover:text-white ${FOCUS}`;
+  const nav = `rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] p-1.5 text-[#9db1cf] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`;
 
   return (
     <Panel
@@ -788,19 +788,19 @@ const PnLCalendar = ({ month, onMonth, daily, onPick, selected, fmtCompact }) =>
                 if (!d) return <div key={di} />;
                 const rec = daily[keyOf(d)];
                 const tone = !rec
-                  ? "border-[#e6e8f2] dark:border-[#1f1f2b] bg-white dark:bg-[#0d0d16]"
+                  ? "border-[#e2e7f0] dark:border-[#0d2650] bg-white dark:bg-[#0d0d16]"
                   : rec.pnl > 0
                   ? "border-[#22c493]/30 bg-[#22c493]/10"
                   : rec.pnl < 0
                   ? "border-[#f2556e]/30 bg-[#f2556e]/10"
-                  : "border-[#6C47FF]/30 bg-[#6C47FF]/10";
+                  : "border-[#1776d6]/30 bg-[#1776d6]/10";
                 return (
                   <button
                     key={di}
                     type="button"
                     onClick={() => rec && onPick(keyOf(d))}
                     className={`min-h-[62px] rounded-lg border p-1.5 text-left transition ${tone} ${
-                      selected === keyOf(d) ? "ring-2 ring-[#6C47FF]" : ""
+                      selected === keyOf(d) ? "ring-2 ring-[#1776d6]" : ""
                     } ${rec ? "cursor-pointer hover:brightness-125" : "cursor-default"} ${FOCUS}`}
                   >
                     <div className="text-[10px]" style={{ color: rec ? MUTED : FAINT }}>
@@ -822,7 +822,7 @@ const PnLCalendar = ({ month, onMonth, daily, onPick, selected, fmtCompact }) =>
                   </button>
                 );
               })}
-              <div className="rounded-lg border border-[#e6e8f2] dark:border-[#1f1f2b] bg-white dark:bg-[#0f0f18] p-1.5">
+              <div className="rounded-lg border border-[#e2e7f0] dark:border-[#0d2650] bg-white dark:bg-[#0f0f18] p-1.5">
                 <div className="text-[9px] font-semibold uppercase tracking-wide" style={{ color: "var(--app-faint)" }}>
                   Wk {wi + 1}
                 </div>
@@ -885,7 +885,7 @@ const TV_INTERVALS = [
 // The advanced-chart embed is the only supported way to show a real,
 // live TradingView chart inside the app. The widget owns its own iframe, so
 // this component only mounts it into a host div and tears it down on change.
-function TradingViewChart({ symbol, interval, accent = "#6C47FF" }) {
+function TradingViewChart({ symbol, interval, accent = "#1776d6" }) {
   const hostRef = useRef(null);
   const [status, setStatus] = useState("loading");
   const { theme } = useTheme();
@@ -957,9 +957,9 @@ function TradingViewChart({ symbol, interval, accent = "#6C47FF" }) {
     <div className="relative h-full w-full">
       <div ref={hostRef} className="tradingview-widget-container h-full w-full" />
       {status === "loading" ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#f4f5fa] dark:bg-[#0b0b13]">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#f6f7f9] dark:bg-[#0b0b13]">
           <span
-            className="h-7 w-7 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#2a2a3a]"
+            className="h-7 w-7 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#22457a]"
             style={{ borderTopColor: accent }}
           />
           <p className="text-[11.5px]" style={{ color: "var(--app-muted)" }}>
@@ -968,14 +968,14 @@ function TradingViewChart({ symbol, interval, accent = "#6C47FF" }) {
         </div>
       ) : null}
       {status === "failed" ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#f4f5fa] dark:bg-[#0b0b13] px-4 text-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#f6f7f9] dark:bg-[#0b0b13] px-4 text-center">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6C47FF]/15"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1776d6]/15"
             style={{ color: accent }}
           >
             <BarChart3 size={18} />
           </span>
-          <p className="text-[13px] font-medium text-[#3b3f5e] dark:text-[#c9cbe0]">The live chart could not load</p>
+          <p className="text-[13px] font-medium text-[#24365c] dark:text-[#c3d0e4]">The live chart could not load</p>
           <p className="max-w-[300px] text-[11px] leading-relaxed" style={{ color: "var(--app-faint)" }}>
             Check the connection, or open this market on TradingView in a new tab.
           </p>
@@ -994,7 +994,7 @@ function TradingViewChart({ symbol, interval, accent = "#6C47FF" }) {
 }
 
 // ─── Tracking view ───────────────────────────────────────────────────────────
-function TagSection({ title, items = [], color = "#b9b9cc", onManage }) {
+function TagSection({ title, items = [], color = "#c3d2e8", onManage }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-2">
@@ -1005,7 +1005,7 @@ function TagSection({ title, items = [], color = "#b9b9cc", onManage }) {
           <button
             type="button"
             onClick={onManage}
-            className={`rounded text-[10px] font-medium text-[#6C47FF] dark:text-[#b9a6ff] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+            className={`rounded text-[10px] font-medium text-[#1776d6] dark:text-[#8fc1f9] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
           >
             Manage
           </button>
@@ -1159,29 +1159,29 @@ function TrackingOverlay({
   ];
 
   return (
-    <div className="fixed inset-0 z-[1050] flex flex-col bg-[#f4f5fa] text-[#14142b] dark:bg-[#07070c] dark:text-[#e9e9f2]">
-      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-[#e6e8f2] dark:border-[#1f1f2b] bg-[#f4f5fa] dark:bg-[#0a0a10] px-2.5 sm:px-4">
+    <div className="fixed inset-0 z-[1050] flex flex-col bg-[#f6f7f9] text-[#0a1f44] dark:bg-[#07070c] dark:text-[#eef2f8]">
+      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-[#e2e7f0] dark:border-[#0d2650] bg-[#f6f7f9] dark:bg-[#050b1a] px-2.5 sm:px-4">
         <button type="button" onClick={onClose} className={ICON_BTN} aria-label="Back to the trade log">
           <ArrowLeft size={16} />
         </button>
 
-        <div className="hidden shrink-0 items-center rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#12121b] sm:flex">
+        <div className="hidden shrink-0 items-center rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] sm:flex">
           <button
             type="button"
             onClick={onPrev}
             disabled={!canPrev}
             aria-label="Previous trade"
-            className={`flex h-8 w-8 items-center justify-center rounded-l-lg text-[#8b8ba3] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1c1c28] hover:text-[#14142b] dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${FOCUS}`}
+            className={`flex h-8 w-8 items-center justify-center rounded-l-lg text-[#9db1cf] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] hover:text-[#0a1f44] dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${FOCUS}`}
           >
             <ChevronLeft size={15} />
           </button>
-          <span className="h-4 w-px bg-[#e6e8f2] dark:bg-[#23232f]" />
+          <span className="h-4 w-px bg-[#e2e7f0] dark:bg-[#1c3a68]" />
           <button
             type="button"
             onClick={onNext}
             disabled={!canNext}
             aria-label="Next trade"
-            className={`flex h-8 w-8 items-center justify-center rounded-r-lg text-[#8b8ba3] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1c1c28] hover:text-[#14142b] dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${FOCUS}`}
+            className={`flex h-8 w-8 items-center justify-center rounded-r-lg text-[#9db1cf] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] hover:text-[#0a1f44] dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-30 ${FOCUS}`}
           >
             <ChevronRight size={15} />
           </button>
@@ -1247,9 +1247,9 @@ function TrackingOverlay({
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[304px_minmax(0,1fr)] lg:overflow-hidden">
-        <aside className="shrink-0 border-b border-[#e6e8f2] dark:border-[#1f1f2b] p-3 lg:min-h-0 lg:overflow-y-auto lg:border-b-0 lg:border-r">
-          <div className="overflow-hidden rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b]">
-            <div className="flex flex-wrap gap-1 border-b border-[#e6e8f2] dark:border-[#1f1f2b] p-1.5" role="tablist" aria-label="Trade details">
+        <aside className="shrink-0 border-b border-[#e2e7f0] dark:border-[#0d2650] p-3 lg:min-h-0 lg:overflow-y-auto lg:border-b-0 lg:border-r">
+          <div className="overflow-hidden rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44]">
+            <div className="flex flex-wrap gap-1 border-b border-[#e2e7f0] dark:border-[#0d2650] p-1.5" role="tablist" aria-label="Trade details">
               {tabs.map(([key, label]) => (
                 <button
                   key={key}
@@ -1258,7 +1258,7 @@ function TrackingOverlay({
                   aria-selected={tab === key}
                   onClick={() => setTab(key)}
                   className={`rounded-lg px-2 py-1.5 text-[10.5px] font-medium transition-colors ${FOCUS} ${
-                    tab === key ? "bg-[#eceef6] dark:bg-[#1d1d2c] text-[#14142b] dark:text-white" : "text-[#8b8ba3] hover:bg-[#eceef6] dark:hover:bg-[#181822] hover:text-[#14142b] dark:hover:text-white"
+                    tab === key ? "bg-[#eef1f6] dark:bg-[#1d1d2c] text-[#0a1f44] dark:text-white" : "text-[#9db1cf] hover:bg-[#eef1f6] dark:hover:bg-[#181822] hover:text-[#0a1f44] dark:hover:text-white"
                   }`}
                 >
                   {label}
@@ -1268,7 +1268,7 @@ function TrackingOverlay({
 
             {tab === "stats" ? (
               <div className="p-3">
-                <div className="rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#0d0d16] px-3 py-2.5">
+                <div className="rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0d0d16] px-3 py-2.5">
                   <p className="text-[10px] uppercase tracking-wide" style={{ color: "var(--app-muted)" }}>
                     Net P&amp;L
                   </p>
@@ -1277,7 +1277,7 @@ function TrackingOverlay({
                   </p>
                 </div>
 
-                <dl className="mt-1.5 divide-y divide-[#e6e8f2] dark:divide-[#1f1f2b]">
+                <dl className="mt-1.5 divide-y divide-[#e2e7f0] dark:divide-[#0d2650]">
                   {rows.map(([label, value, valueTone]) => (
                     <div key={label} className="flex items-center justify-between gap-3 py-[6px] text-[11px]">
                       <dt style={{ color: "var(--app-muted)" }}>{label}</dt>
@@ -1295,7 +1295,7 @@ function TrackingOverlay({
                       {rating ? `${rating} / 5` : "Not scored"}
                     </span>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#e6e8f2] dark:bg-[#20202c]">
+                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#e2e7f0] dark:bg-[#20202c]">
                     <div
                       className="h-full rounded-full transition-all"
                       style={{ width: `${progress}%`, backgroundColor: accent }}
@@ -1303,7 +1303,7 @@ function TrackingOverlay({
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#0d0d16] px-2.5 py-2">
+                <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0d0d16] px-2.5 py-2">
                   <span className="text-[10.5px]" style={{ color: "var(--app-muted)" }}>
                     Trade rating
                   </span>
@@ -1324,7 +1324,7 @@ function TrackingOverlay({
                   <p className="text-[10px] uppercase tracking-wide" style={{ color: "var(--app-muted)" }}>
                     Playbook
                   </p>
-                  <p className="mt-0.5 text-[12.5px] font-semibold text-[#14142b] dark:text-white">{name || "Not linked"}</p>
+                  <p className="mt-0.5 text-[12.5px] font-semibold text-[#0a1f44] dark:text-white">{name || "Not linked"}</p>
                   {trade.strategy && trade.playbook && trade.strategy !== trade.playbook ? (
                     <p className="text-[10.5px]" style={{ color: "var(--app-muted)" }}>
                       Strategy: {trade.strategy}
@@ -1353,7 +1353,7 @@ function TrackingOverlay({
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-t border-[#e6e8f2] dark:border-[#1f1f2b]">
+                    <tr className="border-t border-[#e2e7f0] dark:border-[#0d2650]">
                       <td className="py-1.5 tabular-nums">{open ? format(open, "HH:mm:ss") : "—"}</td>
                       <td className="py-1.5 text-right tabular-nums">{trade.entry || "—"}</td>
                       <td className="py-1.5 text-right tabular-nums">{trade.lotSize || "—"}</td>
@@ -1362,7 +1362,7 @@ function TrackingOverlay({
                       </td>
                     </tr>
                     {!pending ? (
-                      <tr className="border-t border-[#e6e8f2] dark:border-[#1f1f2b]">
+                      <tr className="border-t border-[#e2e7f0] dark:border-[#0d2650]">
                         <td className="py-1.5 tabular-nums">{close ? format(close, "HH:mm:ss") : "—"}</td>
                         <td className="py-1.5 text-right tabular-nums">{trade.exit || "—"}</td>
                         <td className="py-1.5 text-right tabular-nums">{trade.lotSize || "—"}</td>
@@ -1373,7 +1373,7 @@ function TrackingOverlay({
                     ) : null}
                   </tbody>
                 </table>
-                <p className="mt-3 border-t border-[#e6e8f2] dark:border-[#1f1f2b] pt-2 text-[10px] leading-relaxed" style={{ color: "var(--app-faint)" }}>
+                <p className="mt-3 border-t border-[#e2e7f0] dark:border-[#0d2650] pt-2 text-[10px] leading-relaxed" style={{ color: "var(--app-faint)" }}>
                   Fills come from the trade record. Imports with partial fills are grouped into a single average entry and exit.
                 </p>
               </div>
@@ -1386,7 +1386,7 @@ function TrackingOverlay({
                     href={trade.screenshotUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block overflow-hidden rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-[#f4f5fa] dark:bg-[#0b0b13]"
+                    className="block overflow-hidden rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-[#f6f7f9] dark:bg-[#0b0b13]"
                   >
                     <img
                       src={trade.screenshotUrl}
@@ -1395,9 +1395,9 @@ function TrackingOverlay({
                     />
                   </a>
                 ) : (
-                  <div className="flex flex-col items-center gap-1.5 rounded-lg border border-dashed border-[#e6e8f2] dark:border-[#2a2a3a] px-3 py-8 text-center">
+                  <div className="flex flex-col items-center gap-1.5 rounded-lg border border-dashed border-[#e2e7f0] dark:border-[#22457a] px-3 py-8 text-center">
                     <Paperclip size={18} style={{ color: "var(--app-faint)" }} />
-                    <p className="text-[11.5px] text-[#5a5f7a] dark:text-[#9a9ab2]">No attachments yet</p>
+                    <p className="text-[11.5px] text-[#47597a] dark:text-[#9a9ab2]">No attachments yet</p>
                     <p className="text-[10px] leading-relaxed" style={{ color: "var(--app-faint)" }}>
                       Add a chart snapshot URL to keep the setup with the trade.
                     </p>
@@ -1410,7 +1410,7 @@ function TrackingOverlay({
             ) : null}
           </div>
 
-          <div className="mt-3 space-y-3 rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] p-3">
+          <div className="mt-3 space-y-3 rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] p-3">
             <TagSection title="Setups" items={name ? [name] : []} color={POS} onManage={onEdit} />
             <TagSection title="Mistakes" items={trade.mistakes} color={NEG} />
             <TagSection title="Custom tags" items={trade.confluences} color={accent} />
@@ -1419,13 +1419,13 @@ function TrackingOverlay({
 
         <main className="flex min-h-0 flex-1 flex-col">
           <section className="flex min-h-[380px] flex-1 flex-col">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e8f2] dark:border-[#1f1f2b] bg-white dark:bg-[#101018] px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e7f0] dark:border-[#0d2650] bg-white dark:bg-[#101018] px-3 py-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11.5px] font-semibold text-[#14142b] dark:text-white">{trade.pair || "Chart"}</span>
+                <span className="text-[11.5px] font-semibold text-[#0a1f44] dark:text-white">{trade.pair || "Chart"}</span>
                 <span className="text-[10px]" style={{ color: "var(--app-faint)" }}>
                   {symbol}
                 </span>
-                <div className="flex items-center rounded-md border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#0d0d16] p-0.5">
+                <div className="flex items-center rounded-md border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0d0d16] p-0.5">
                   {TV_INTERVALS.map(([value, label]) => (
                     <button
                       key={value}
@@ -1433,7 +1433,7 @@ function TrackingOverlay({
                       onClick={() => setInterval(value)}
                       aria-pressed={interval === value}
                       className={`rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors ${FOCUS} ${
-                        interval === value ? "bg-[#6C47FF] text-white" : "text-[#8b8ba3] hover:text-[#14142b] dark:hover:text-white"
+                        interval === value ? "bg-[#1776d6] text-white" : "text-[#9db1cf] hover:text-[#0a1f44] dark:hover:text-white"
                       }`}
                     >
                       {label}
@@ -1450,19 +1450,19 @@ function TrackingOverlay({
                   href={journalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded text-[10.5px] font-semibold text-[#6C47FF] dark:text-[#b9a6ff] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+                  className={`rounded text-[10.5px] font-semibold text-[#1776d6] dark:text-[#8fc1f9] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
                 >
                   TradingView ↗
                 </a>
               </div>
             </div>
-            <div className="relative h-[380px] w-full bg-[#f4f5fa] dark:bg-[#0b0b13] lg:h-auto lg:min-h-0 lg:flex-1">
+            <div className="relative h-[380px] w-full bg-[#f6f7f9] dark:bg-[#0b0b13] lg:h-auto lg:min-h-0 lg:flex-1">
               <TradingViewChart symbol={symbol} interval={interval} accent={accent} />
             </div>
           </section>
 
-          <section className="shrink-0 border-t border-[#e6e8f2] dark:border-[#1f1f2b] bg-white dark:bg-[#0d0d16]">
-            <div className="flex flex-wrap items-center gap-1 border-b border-[#e6e8f2] dark:border-[#1f1f2b] px-2.5 py-1.5">
+          <section className="shrink-0 border-t border-[#e2e7f0] dark:border-[#0d2650] bg-white dark:bg-[#0d0d16]">
+            <div className="flex flex-wrap items-center gap-1 border-b border-[#e2e7f0] dark:border-[#0d2650] px-2.5 py-1.5">
               {[
                 ["note", "Trade note", FileText],
                 ["journal", "Day view", CalendarDays],
@@ -1472,7 +1472,7 @@ function TrackingOverlay({
                   type="button"
                   onClick={() => setNoteTab(key)}
                   className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors ${FOCUS} ${
-                    noteTab === key ? "bg-[#eceef6] dark:bg-[#1d1d2c] text-[#14142b] dark:text-white" : "text-[#8b8ba3] hover:bg-[#eceef6] dark:hover:bg-[#181822] hover:text-[#14142b] dark:hover:text-white"
+                    noteTab === key ? "bg-[#eef1f6] dark:bg-[#1d1d2c] text-[#0a1f44] dark:text-white" : "text-[#9db1cf] hover:bg-[#eef1f6] dark:hover:bg-[#181822] hover:text-[#0a1f44] dark:hover:text-white"
                   }`}
                 >
                   <Icon size={12} /> {label}
@@ -1488,7 +1488,7 @@ function TrackingOverlay({
                     <button
                       type="button"
                       onClick={insertTemplate}
-                      className={`flex items-center gap-1 rounded-md border border-[#e6e8f2] dark:border-[#2a2a3a] px-2 py-1 text-[10.5px] font-medium text-[#5a5f7a] dark:text-[#b9b9cc] transition-colors hover:border-[#e6e8f2] dark:hover:border-[#3a3a4e] hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+                      className={`flex items-center gap-1 rounded-md border border-[#e2e7f0] dark:border-[#22457a] px-2 py-1 text-[10.5px] font-medium text-[#47597a] dark:text-[#c3d2e8] transition-colors hover:border-[#e2e7f0] dark:hover:border-[#3a3a4e] hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
                     >
                       <Sparkles size={11} /> Template
                     </button>
@@ -1496,7 +1496,7 @@ function TrackingOverlay({
                       type="button"
                       onClick={saveNote}
                       disabled={!dirty}
-                      className={`${PRIMARY} !h-7 !px-2.5 disabled:cursor-not-allowed disabled:!border disabled:!border-[#e6e8f2] dark:border-[#2a2a3a] disabled:!bg-[#eceef6] dark:bg-[#171722] disabled:!text-[#6b7090] dark:text-[#8f8fa6] disabled:opacity-100`}
+                      className={`${PRIMARY} !h-7 !px-2.5 disabled:cursor-not-allowed disabled:!border disabled:!border-[#e2e7f0] dark:border-[#22457a] disabled:!bg-[#eef1f6] dark:bg-[#171722] disabled:!text-[#5b6b82] dark:text-[#9db1cf] disabled:opacity-100`}
                     >
                       {noteSaved ? <Check size={12} /> : null}
                       {noteSaved ? "Saved" : "Save note"}
@@ -1506,7 +1506,7 @@ function TrackingOverlay({
                   <button
                     type="button"
                     onClick={() => onOpenJournal(day)}
-                    className={`flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold text-[#6C47FF] dark:text-[#b9a6ff] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+                    className={`flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold text-[#1776d6] dark:text-[#8fc1f9] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
                   >
                     <CalendarDays size={11} /> Open the journal for this day
                   </button>
@@ -1520,18 +1520,18 @@ function TrackingOverlay({
                 onChange={(event) => setNoteDraft(event.target.value)}
                 placeholder="What did you see, how did you execute, and what would you repeat?"
                 aria-label="Trade note"
-                className="h-[132px] w-full resize-none bg-transparent px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#3b3f5e] dark:text-[#c9cbe0] outline-none placeholder:text-[#8a8fb5] dark:placeholder:text-[#5d6078]"
+                className="h-[132px] w-full resize-none bg-transparent px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#24365c] dark:text-[#c3d0e4] outline-none placeholder:text-[#9db1cf] dark:placeholder:text-[#5d6078]"
               />
             ) : (
               <div className="flex h-[132px] flex-col items-center justify-center gap-1.5 text-center">
                 <CalendarDays size={18} style={{ color: "var(--app-faint)" }} />
-                <p className="text-[12px] text-[#5a5f7a] dark:text-[#9a9ab2]">
+                <p className="text-[12px] text-[#47597a] dark:text-[#9a9ab2]">
                   Day view entries live alongside the trading day.
                 </p>
                 <button
                   type="button"
                   onClick={() => onOpenJournal(day)}
-                  className={`rounded text-[11px] font-semibold text-[#6C47FF] dark:text-[#b9a6ff] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+                  className={`rounded text-[11px] font-semibold text-[#1776d6] dark:text-[#8fc1f9] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
                 >
                   Open the journal for this day
                 </button>
@@ -2205,9 +2205,9 @@ export default function Trades({ currentAccount }) {
   if (!currentAccount && !PREVIEW) {
     return (
       <div
-        className="flex min-h-screen items-center justify-center bg-[#f4f5fa] p-6 text-[#14142b] dark:bg-[#0a0a10] dark:text-[#e9e9f2]"
+        className="flex min-h-screen items-center justify-center bg-[#f6f7f9] p-6 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#eef2f8]"
       >
-        <div className="max-w-md rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] p-8 text-center">
+        <div className="max-w-md rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] p-8 text-center">
           <AlertCircle size={34} className="mx-auto mb-3" style={{ color: "#f59e0b" }} />
           <h2 className="mb-1.5 text-lg font-semibold">No account selected</h2>
           <p className="mb-4 text-[12.5px] leading-relaxed" style={{ color: "var(--app-muted)" }}>
@@ -2227,7 +2227,7 @@ export default function Trades({ currentAccount }) {
   const allPageSelected = pageTrades.length > 0 && pageTrades.every((trade) => selectedIds.includes(trade.id));
 
   return (
-    <div className="-m-1 min-h-screen bg-[#f4f5fa] text-[#14142b] dark:bg-[#0a0a10] dark:text-[#e9e9f2] sm:-m-3">
+    <div className="-m-1 min-h-screen bg-[#f6f7f9] text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#eef2f8] sm:-m-3">
       <div className="mx-auto max-w-[1600px] p-3 sm:p-5">
         {/* Header + toolbar */}
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -2277,7 +2277,7 @@ export default function Trades({ currentAccount }) {
                 <Filter size={14} />
                 <span>Filters</span>
                 {activeFilterCount ? (
-                  <span className="rounded bg-[#6C47FF] px-1.5 text-[9px] font-bold leading-4 text-white">
+                  <span className="rounded bg-[#1776d6] px-1.5 text-[9px] font-bold leading-4 text-white">
                     {activeFilterCount}
                   </span>
                 ) : (
@@ -2352,7 +2352,7 @@ export default function Trades({ currentAccount }) {
         <div className="mb-4 mt-2 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: "var(--app-muted)" }}>
           <span>
             Last import:{" "}
-            <span style={{ color: "#b9b9cc" }}>
+            <span style={{ color: "#c3d2e8" }}>
               {lastImport ? format(lastImport, "MMM d, yyyy hh:mm a") : "no trades yet"}
             </span>
           </span>
@@ -2360,7 +2360,7 @@ export default function Trades({ currentAccount }) {
             type="button"
             onClick={refreshTrades}
             disabled={loading}
-            className={`font-semibold text-[#b7a6ff] transition-opacity hover:underline disabled:opacity-50 ${FOCUS}`}
+            className={`font-semibold text-[#8fc1f9] transition-opacity hover:underline disabled:opacity-50 ${FOCUS}`}
           >
             {loading ? "Resyncing…" : "Resync"}
           </button>
@@ -2371,7 +2371,7 @@ export default function Trades({ currentAccount }) {
             <button
               type="button"
               onClick={() => setSearchParams({})}
-              className={`flex items-center gap-1 rounded-md border border-[#d8ccff] dark:border-[#3a2d6b] bg-[#f1ecff] dark:bg-[#1b1436] px-2 py-0.5 text-[10px] font-semibold text-[#cbbcff] ${FOCUS}`}
+              className={`flex items-center gap-1 rounded-md border border-[#bcd9fb] dark:border-[#3a2d6b] bg-[#e8f2fe] dark:bg-[#1b1436] px-2 py-0.5 text-[10px] font-semibold text-[#cbbcff] ${FOCUS}`}
             >
               Showing {selectedDate} <X size={10} />
             </button>
@@ -2383,7 +2383,7 @@ export default function Trades({ currentAccount }) {
                 setFilters(EMPTY_FILTERS);
                 setDraftFilters(EMPTY_FILTERS);
               }}
-              className={`flex items-center gap-1 rounded-md border border-[#d8ccff] dark:border-[#3a2d6b] bg-[#f1ecff] dark:bg-[#1b1436] px-2 py-0.5 text-[10px] font-semibold text-[#cbbcff] ${FOCUS}`}
+              className={`flex items-center gap-1 rounded-md border border-[#bcd9fb] dark:border-[#3a2d6b] bg-[#e8f2fe] dark:bg-[#1b1436] px-2 py-0.5 text-[10px] font-semibold text-[#cbbcff] ${FOCUS}`}
             >
               {activeFilterCount} filter{activeFilterCount === 1 ? "" : "s"} <X size={10} />
             </button>
@@ -2395,7 +2395,7 @@ export default function Trades({ currentAccount }) {
             <span className="flex items-center gap-2" style={{ color: "#ff9bad" }}>
               <AlertCircle size={14} /> {error}
             </span>
-            <button type="button" onClick={refreshTrades} className={`font-semibold text-[#14142b] dark:text-white hover:underline ${FOCUS}`}>
+            <button type="button" onClick={refreshTrades} className={`font-semibold text-[#0a1f44] dark:text-white hover:underline ${FOCUS}`}>
               Retry
             </button>
           </div>
@@ -2403,7 +2403,7 @@ export default function Trades({ currentAccount }) {
 
         {/* KPI strip */}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-          <div className="rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-4 py-3.5">
+          <div className="rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-4 py-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11.5px] font-medium" style={{ color: "var(--app-muted)" }}>
                 Net P&amp;L
@@ -2412,7 +2412,7 @@ export default function Trades({ currentAccount }) {
                 type="button"
                 onClick={copyNet}
                 aria-label="Copy net P&L"
-                className={`flex h-6 w-6 items-center justify-center rounded-md border border-[#d8ccff] dark:border-[#2f2560] bg-[#f1ecff] dark:bg-[#1a1433] text-[#a78bfa] transition-colors hover:brightness-125 ${FOCUS}`}
+                className={`flex h-6 w-6 items-center justify-center rounded-md border border-[#bcd9fb] dark:border-[#1e4a8a] bg-[#e8f2fe] dark:bg-[#0d2a57] text-[#7db8f7] transition-colors hover:brightness-125 ${FOCUS}`}
               >
                 {copied ? <Check size={11} /> : <Copy size={11} />}
               </button>
@@ -2428,7 +2428,7 @@ export default function Trades({ currentAccount }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-4 py-3.5">
+          <div className="rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-4 py-3.5">
             <div className="text-[11.5px] font-medium" style={{ color: "var(--app-muted)" }}>
               Win rate
             </div>
@@ -2440,7 +2440,7 @@ export default function Trades({ currentAccount }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-4 py-3.5">
+          <div className="rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-4 py-3.5">
             <div className="text-[11.5px] font-medium" style={{ color: "var(--app-muted)" }}>
               Profit factor
             </div>
@@ -2450,7 +2450,7 @@ export default function Trades({ currentAccount }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-4 py-3.5">
+          <div className="rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-4 py-3.5">
             <div className="text-[11.5px] font-medium" style={{ color: "var(--app-muted)" }}>
               Avg win / loss
             </div>
@@ -2460,7 +2460,7 @@ export default function Trades({ currentAccount }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-4 py-3.5">
+          <div className="rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-4 py-3.5">
             <div className="text-[11.5px] font-medium" style={{ color: "var(--app-muted)" }}>
               Expectancy
             </div>
@@ -2475,7 +2475,7 @@ export default function Trades({ currentAccount }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b] px-4 py-3.5">
+          <div className="rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-4 py-3.5">
             <div className="text-[11.5px] font-medium" style={{ color: "var(--app-muted)" }}>
               Max drawdown
             </div>
@@ -2492,7 +2492,7 @@ export default function Trades({ currentAccount }) {
         </div>
 
         {/* View tabs */}
-        <div className="mt-4 flex items-center gap-1 border-b border-[#e6e8f2] dark:border-[#1f1f2b]">
+        <div className="mt-4 flex items-center gap-1 border-b border-[#e2e7f0] dark:border-[#0d2650]">
           {[
             ["log", "Trade log", filteredTrades.length],
             ["analytics", "Analytics", null],
@@ -2504,13 +2504,13 @@ export default function Trades({ currentAccount }) {
               onClick={() => setView(key)}
               className={`-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[12px] font-medium transition-colors ${FOCUS} ${
                 view === key
-                  ? "border-[#6C47FF] text-[#6C47FF] dark:text-white"
-                  : "border-transparent text-[#8b8ba3] hover:text-[#3b3f5e] dark:text-[#d4d6e6]"
+                  ? "border-[#1776d6] text-[#1776d6] dark:text-white"
+                  : "border-transparent text-[#9db1cf] hover:text-[#24365c] dark:text-[#d4d6e6]"
               }`}
             >
               {label}
               {count != null ? (
-                <span className="rounded bg-[#eceef6] dark:bg-[#1d1d2c] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#5a5f7a] dark:text-[#9a9ab2]">
+                <span className="rounded bg-[#eef1f6] dark:bg-[#1d1d2c] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#47597a] dark:text-[#9a9ab2]">
                   {count}
                 </span>
               ) : null}
@@ -2519,9 +2519,9 @@ export default function Trades({ currentAccount }) {
         </div>
 
         {view === "log" ? (
-          <section className="mt-3 overflow-hidden rounded-xl border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#13131b]">
+          <section className="mt-3 overflow-hidden rounded-xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44]">
             {/* Table toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e8f2] dark:border-[#1f1f2b] px-3 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e7f0] dark:border-[#0d2650] px-3 py-2.5">
               <div className="flex items-center gap-2">
                 <h2 className="text-[13px] font-semibold">Trade log</h2>
                 <span className="text-[11px]" style={{ color: "var(--app-muted)" }}>
@@ -2530,7 +2530,7 @@ export default function Trades({ currentAccount }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="relative flex items-center gap-1.5 rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#0f0f18] px-2.5 py-1.5">
+                <div className="relative flex items-center gap-1.5 rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0f0f18] px-2.5 py-1.5">
                   <Search size={13} style={{ color: "var(--app-muted)" }} />
                   <input
                     type="text"
@@ -2538,7 +2538,7 @@ export default function Trades({ currentAccount }) {
                     onChange={(event) => setSearchQuery(event.target.value)}
                     placeholder="Search symbol, notes, tags…"
                     aria-label="Search trades"
-                    className="w-40 bg-transparent text-[11.5px] text-[#14142b] dark:text-[#e9e9f2] outline-none placeholder:text-[#8a8fb5] dark:placeholder:text-[#5d6078] sm:w-52"
+                    className="w-40 bg-transparent text-[11.5px] text-[#0a1f44] dark:text-[#eef2f8] outline-none placeholder:text-[#9db1cf] dark:placeholder:text-[#5d6078] sm:w-52"
                   />
                   {searchQuery ? (
                     <button type="button" onClick={() => setSearchQuery("")} aria-label="Clear search" className={FOCUS}>
@@ -2551,10 +2551,10 @@ export default function Trades({ currentAccount }) {
                   value={sortBy}
                   onChange={(event) => setSortBy(event.target.value)}
                   aria-label="Sort trades"
-                  className="h-8 rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#0f0f18] px-2 text-[11.5px] text-[#c7c7d6] outline-none focus:border-[#6C47FF]"
+                  className="h-8 rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0f0f18] px-2 text-[11.5px] text-[#c3d2e8] outline-none focus:border-[#1776d6]"
                 >
                   {SORT_OPTIONS.map(([value, label]) => (
-                    <option key={value} value={value} className="bg-white dark:bg-[#12121b]">
+                    <option key={value} value={value} className="bg-white dark:bg-[#0a1f44]">
                       {label}
                     </option>
                   ))}
@@ -2577,7 +2577,7 @@ export default function Trades({ currentAccount }) {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1040px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#e6e8f2] dark:border-[#1f1f2b] bg-[#f7f8fc] dark:bg-[#111119]">
+                  <tr className="border-b border-[#e2e7f0] dark:border-[#0d2650] bg-[#fbfcfd] dark:bg-[#111119]">
                     <th scope="col" className="w-9 px-3 py-2.5">
                       <input
                         type="checkbox"
@@ -2590,7 +2590,7 @@ export default function Trades({ currentAccount }) {
                             return current.filter((id) => !ids.includes(id));
                           })
                         }
-                        className="h-3.5 w-3.5 cursor-pointer rounded border-[#e6e8f2] dark:border-[#33334a] bg-transparent accent-[#6C47FF]"
+                        className="h-3.5 w-3.5 cursor-pointer rounded border-[#e2e7f0] dark:border-[#2a5291] bg-transparent accent-[#1776d6]"
                       />
                     </th>
                     <th scope="col" className={TH}>Date</th>
@@ -2609,11 +2609,11 @@ export default function Trades({ currentAccount }) {
                 <tbody>
                   {loading ? (
                     Array.from({ length: 8 }).map((_, index) => (
-                      <tr key={`skeleton-${index}`} className="border-b border-[#eceef6] dark:border-[#191922]">
+                      <tr key={`skeleton-${index}`} className="border-b border-[#eef1f6] dark:border-[#0d2650]">
                         {Array.from({ length: 12 }).map((__, cell) => (
                           <td key={cell} className="px-3 py-3">
                             <div
-                              className="h-2.5 animate-pulse rounded bg-[#eceef6] dark:bg-[#1c1c28]"
+                              className="h-2.5 animate-pulse rounded bg-[#eef1f6] dark:bg-[#0d2650]"
                               style={{ width: cell === 1 ? "70%" : "50%" }}
                             />
                           </td>
@@ -2626,11 +2626,11 @@ export default function Trades({ currentAccount }) {
                         <div className="flex flex-col items-center text-center">
                           <span
                             className="mb-3 flex h-11 w-11 items-center justify-center rounded-full"
-                            style={{ backgroundColor: "rgba(108,71,255,0.14)", color: accent }}
+                            style={{ backgroundColor: "rgba(23,118,214,0.14)", color: accent }}
                           >
                             <Search size={19} />
                           </span>
-                          <p className="text-[14px] font-semibold text-[#14142b] dark:text-white">
+                          <p className="text-[14px] font-semibold text-[#0a1f44] dark:text-white">
                             {trades.length ? "No trades match these filters" : "No trades logged yet"}
                           </p>
                           <p className="mt-1 max-w-[380px] text-[12px] leading-relaxed" style={{ color: "var(--app-muted)" }}>
@@ -2677,8 +2677,8 @@ export default function Trades({ currentAccount }) {
                         <tr
                           key={trade.id}
                           onClick={() => setSelectedTrade(trade)}
-                          className={`cursor-pointer border-b border-[#eceef6] dark:border-[#191922] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#16161f] ${
-                            checked ? "bg-[#f7f8fc] dark:bg-[#141426]" : ""
+                          className={`cursor-pointer border-b border-[#eef1f6] dark:border-[#0d2650] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#16161f] ${
+                            checked ? "bg-[#fbfcfd] dark:bg-[#141426]" : ""
                           }`}
                         >
                           <td className="px-3 py-2.5" onClick={(event) => event.stopPropagation()}>
@@ -2693,11 +2693,11 @@ export default function Trades({ currentAccount }) {
                                     : current.filter((id) => id !== trade.id)
                                 )
                               }
-                              className="h-3.5 w-3.5 cursor-pointer rounded border-[#e6e8f2] dark:border-[#33334a] bg-transparent accent-[#6C47FF]"
+                              className="h-3.5 w-3.5 cursor-pointer rounded border-[#e2e7f0] dark:border-[#2a5291] bg-transparent accent-[#1776d6]"
                             />
                           </td>
                           <td className={TD}>
-                            <div className="text-[11.5px] text-[#3b3f5e] dark:text-[#d4d6e6]">
+                            <div className="text-[11.5px] text-[#24365c] dark:text-[#d4d6e6]">
                               {date ? format(date, "MMM d, yyyy") : "—"}
                             </div>
                             <div className="text-[10px]" style={{ color: "var(--app-faint)" }}>
@@ -2721,7 +2721,7 @@ export default function Trades({ currentAccount }) {
                               >
                                 {(trade.pair || "?").slice(0, 2)}
                               </span>
-                              <span className="text-[12px] font-semibold text-[#14142b] dark:text-[#e9e9f2]">{trade.pair || "—"}</span>
+                              <span className="text-[12px] font-semibold text-[#0a1f44] dark:text-[#eef2f8]">{trade.pair || "—"}</span>
                             </div>
                           </td>
                           <td className={TD}>
@@ -2793,7 +2793,7 @@ export default function Trades({ currentAccount }) {
             </div>
 
             {/* Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e6e8f2] dark:border-[#1f1f2b] px-3 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e7f0] dark:border-[#0d2650] px-3 py-2.5">
               <div className="flex items-center gap-3 text-[11px]" style={{ color: "var(--app-muted)" }}>
                 <span>
                   {filteredTrades.length
@@ -2815,10 +2815,10 @@ export default function Trades({ currentAccount }) {
                   value={pageSize}
                   onChange={(event) => setPageSize(Number(event.target.value))}
                   aria-label="Rows per page"
-                  className="h-7 rounded-md border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#0f0f18] px-1.5 text-[11px] text-[#c7c7d6] outline-none focus:border-[#6C47FF]"
+                  className="h-7 rounded-md border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0f0f18] px-1.5 text-[11px] text-[#c3d2e8] outline-none focus:border-[#1776d6]"
                 >
                   {[10, 25, 50, 100].map((size) => (
-                    <option key={size} value={size} className="bg-white dark:bg-[#12121b]">
+                    <option key={size} value={size} className="bg-white dark:bg-[#0a1f44]">
                       {size} / page
                     </option>
                   ))}
@@ -2929,7 +2929,7 @@ export default function Trades({ currentAccount }) {
                     ["Long", analytics.long],
                     ["Short", analytics.short],
                   ].map(([name, data]) => (
-                    <div key={name} className="rounded-lg border border-[#e6e8f2] dark:border-[#23232f] bg-white dark:bg-[#0f0f18] p-3">
+                    <div key={name} className="rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0f0f18] p-3">
                       <div className="text-[10.5px] font-medium" style={{ color: "var(--app-muted)" }}>
                         {name}
                       </div>
@@ -3105,8 +3105,8 @@ export default function Trades({ currentAccount }) {
         {/* Edit modal */}
         {editModalOpen && editingTrade ? (
           <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-4">
-            <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#e6e8f2] dark:border-[#262633] bg-white dark:bg-[#12121b] text-[#14142b] dark:text-[#e9e9f2] shadow-2xl shadow-black/70">
-              <div className="flex items-center justify-between border-b border-[#e6e8f2] dark:border-[#1f1f2b] px-4 py-3">
+            <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] text-[#0a1f44] dark:text-[#eef2f8] shadow-2xl shadow-black/70">
+              <div className="flex items-center justify-between border-b border-[#e2e7f0] dark:border-[#0d2650] px-4 py-3">
                 <div>
                   <h2 className="text-[14px] font-semibold">Edit trade</h2>
                   <p className="text-[10.5px]" style={{ color: "var(--app-muted)" }}>
@@ -3137,8 +3137,8 @@ export default function Trades({ currentAccount }) {
                       onChange={(event) => setEditForm({ ...editForm, direction: event.target.value })}
                       className={FIELD}
                     >
-                      <option value="Long" className="bg-white dark:bg-[#12121b]">Long</option>
-                      <option value="Short" className="bg-white dark:bg-[#12121b]">Short</option>
+                      <option value="Long" className="bg-white dark:bg-[#0a1f44]">Long</option>
+                      <option value="Short" className="bg-white dark:bg-[#0a1f44]">Short</option>
                     </select>
                   </div>
                 </div>
@@ -3251,8 +3251,8 @@ export default function Trades({ currentAccount }) {
                       onChange={(event) => setEditForm({ ...editForm, status: event.target.value })}
                       className={FIELD}
                     >
-                      <option value="executed" className="bg-white dark:bg-[#12121b]">Executed</option>
-                      <option value="pending" className="bg-white dark:bg-[#12121b]">Pending / open</option>
+                      <option value="executed" className="bg-white dark:bg-[#0a1f44]">Executed</option>
+                      <option value="pending" className="bg-white dark:bg-[#0a1f44]">Pending / open</option>
                     </select>
                   </div>
                   <div>
@@ -3263,9 +3263,9 @@ export default function Trades({ currentAccount }) {
                       onChange={(event) => setEditForm({ ...editForm, playbookId: event.target.value })}
                       className={FIELD}
                     >
-                      <option value="" className="bg-white dark:bg-[#12121b]">No playbook</option>
+                      <option value="" className="bg-white dark:bg-[#0a1f44]">No playbook</option>
                       {playbooks.map((playbook) => (
-                        <option key={playbook.id} value={playbook.id} className="bg-white dark:bg-[#12121b]">
+                        <option key={playbook.id} value={playbook.id} className="bg-white dark:bg-[#0a1f44]">
                           {playbook.name}
                         </option>
                       ))}
@@ -3345,7 +3345,7 @@ export default function Trades({ currentAccount }) {
                   />
                 </div>
 
-                <div className="flex gap-2.5 border-t border-[#e6e8f2] dark:border-[#1f1f2b] pt-4">
+                <div className="flex gap-2.5 border-t border-[#e2e7f0] dark:border-[#0d2650] pt-4">
                   <button type="submit" className={`${PRIMARY} flex-1`}>
                     Save changes
                   </button>
@@ -3391,7 +3391,7 @@ export default function Trades({ currentAccount }) {
 }
 
 // ─── Inline confluence editor ────────────────────────────────────────────────
-function ConfluenceTags({ tags, onChange, accent = "#6C47FF" }) {
+function ConfluenceTags({ tags, onChange, accent = "#1776d6" }) {
   const [inputValue, setInputValue] = useState("");
 
   const commit = () => {
@@ -3402,7 +3402,7 @@ function ConfluenceTags({ tags, onChange, accent = "#6C47FF" }) {
   };
 
   return (
-    <div className="rounded-lg border border-[#e6e8f2] dark:border-[#262633] bg-white dark:bg-[#0f0f18] p-2.5">
+    <div className="rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0f0f18] p-2.5">
       <div className="flex flex-wrap gap-1.5">
         {tags.length === 0 ? (
           <span className="text-[11px]" style={{ color: "var(--app-faint)" }}>
@@ -3420,7 +3420,7 @@ function ConfluenceTags({ tags, onChange, accent = "#6C47FF" }) {
                 type="button"
                 onClick={() => onChange(tags.filter((item) => item !== tag))}
                 aria-label={`Remove ${tag}`}
-                className="rounded hover:text-[#14142b] dark:hover:text-white"
+                className="rounded hover:text-[#0a1f44] dark:hover:text-white"
               >
                 <X size={10} />
               </button>
@@ -3439,7 +3439,7 @@ function ConfluenceTags({ tags, onChange, accent = "#6C47FF" }) {
             }
           }}
           placeholder="Add a confluence and press Enter"
-          className="h-8 flex-1 rounded-md border border-[#e6e8f2] dark:border-[#262633] bg-white dark:bg-[#101018] px-2.5 text-[11.5px] text-[#14142b] dark:text-[#e9e9f2] outline-none placeholder:text-[#8a8fb5] dark:placeholder:text-[#5d6078] focus:border-[#6C47FF]"
+          className="h-8 flex-1 rounded-md border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#101018] px-2.5 text-[11.5px] text-[#0a1f44] dark:text-[#eef2f8] outline-none placeholder:text-[#9db1cf] dark:placeholder:text-[#5d6078] focus:border-[#1776d6]"
         />
         <button type="button" onClick={commit} className={`${GHOST} !h-8 !px-2.5`}>
           Add

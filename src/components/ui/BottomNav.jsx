@@ -14,7 +14,7 @@ export default function BottomNav({ onMenuClick }) {
   return (
     <nav
       className="md:hidden fixed bottom-0 left-0 right-0 z-[900] flex items-stretch justify-around
-                 border-t border-[#e6e8f2] bg-white/95 backdrop-blur dark:border-[#262645] dark:bg-[#0b0b19]/95"
+                 border-t border-[#e2e7f0] bg-white/95 backdrop-blur dark:border-[#1c3a68] dark:bg-[#050b1a]/95"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {tabs.map(({ to, icon: Icon, label }) => (
@@ -25,8 +25,8 @@ export default function BottomNav({ onMenuClick }) {
           className={({ isActive }) =>
             `flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold transition-colors ${
               isActive
-                ? "text-[#6C47FF] dark:text-[#9b7bff]"
-                : "text-[#6b7090] dark:text-[#8a8fb5]"
+                ? "text-[#1776d6] dark:text-[#4da3ff]"
+                : "text-[#5b6b82] dark:text-[#9db1cf]"
             }`
           }
         >
@@ -36,7 +36,7 @@ export default function BottomNav({ onMenuClick }) {
       ))}
       <button
         onClick={onMenuClick}
-        className="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-[#6b7090] dark:text-[#8a8fb5]"
+        className="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-[#5b6b82] dark:text-[#9db1cf]"
       >
         <Menu size={22} />
         More

@@ -53,7 +53,7 @@ const NOTE_TAGS = [
 const PRIORITY_STYLE = {
   high: "text-[#d93a57] dark:text-[#ff6b86] border-[#f2556e]/40 bg-[#f2556e]/10",
   medium: "text-[#b45309] dark:text-[#fbbf24] border-amber-500/40 bg-amber-500/10",
-  low: "text-[#6b7090] dark:text-[#8a8fb5] border-[#e6e8f2] dark:border-[#262645] bg-[#f7f8fc] dark:bg-[#101024]",
+  low: "text-[#5b6b82] dark:text-[#9db1cf] border-[#e2e7f0] dark:border-[#1c3a68] bg-[#fbfcfd] dark:bg-[#0a1f44]",
 };
 
 const MarkdownRenderer = ({ text, accent }) => {
@@ -291,7 +291,7 @@ export default function Notebook({ currentAccount }) {
   // ─── If no account selected ────────────────────────────────────────
   if (!currentAccount) {
     return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-[#f4f5fa] p-8 dark:bg-[#0b0b19]">
+      <div className="flex min-h-screen w-full items-center justify-center bg-[#f6f7f9] p-8 dark:bg-[#050b1a]">
         <Card className={`${CARD} max-w-md p-8 text-center`}>
           <AlertCircle size={40} className="mx-auto mb-4 text-amber-500" />
           <h2 className={`mb-2 text-xl font-bold ${HEAD}`}>No account selected</h2>
@@ -310,7 +310,7 @@ export default function Notebook({ currentAccount }) {
 
   return (
     <div
-      className={`min-h-screen w-full bg-[#f4f5fa] p-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:p-6 lg:p-8`}
+      className={`min-h-screen w-full bg-[#f6f7f9] p-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:p-6 lg:p-8`}
     >
       <div className="mx-auto max-w-[1600px] space-y-4">
         {/* Header */}
@@ -413,7 +413,7 @@ export default function Notebook({ currentAccount }) {
         {/* Filters */}
         <Card className={`${CARD} p-3 sm:p-4`}>
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            <div className={`flex flex-1 items-center gap-2 rounded-lg border px-3 py-2 ${DIVIDER} bg-white dark:bg-[#101024]`}>
+            <div className={`flex flex-1 items-center gap-2 rounded-lg border px-3 py-2 ${DIVIDER} bg-white dark:bg-[#0a1f44]`}>
               <Search size={15} className={MUTED} />
               <input
                 type="text"
@@ -429,7 +429,7 @@ export default function Notebook({ currentAccount }) {
               )}
             </div>
 
-            <div className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${DIVIDER} bg-white dark:bg-[#101024]`}>
+            <div className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${DIVIDER} bg-white dark:bg-[#0a1f44]`}>
               <Tag size={15} className={MUTED} />
               <select
                 value={filterTag}
@@ -445,7 +445,7 @@ export default function Notebook({ currentAccount }) {
               </select>
             </div>
 
-            <div className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${DIVIDER} bg-white dark:bg-[#101024]`}>
+            <div className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${DIVIDER} bg-white dark:bg-[#0a1f44]`}>
               <SortAsc size={15} className={MUTED} />
               <select
                 value={sortBy}
@@ -469,7 +469,7 @@ export default function Notebook({ currentAccount }) {
         {loading ? (
           <div className="flex h-72 items-center justify-center">
             <div
-              className="h-10 w-10 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]"
+              className="h-10 w-10 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]"
               style={{ borderTopColor: ac.hex }}
               role="progressbar"
               aria-label="Loading notes"
@@ -571,7 +571,7 @@ export default function Notebook({ currentAccount }) {
                           <button
                             onClick={() => startEdit(note)}
                             aria-label="Edit note"
-                            className={`rounded-md p-1.5 transition-colors ${MUTED} hover:bg-[#f1f2f8] hover:text-[#14142b] dark:hover:bg-[#1e1e3a] dark:hover:text-white ${FOCUS}`}
+                            className={`rounded-md p-1.5 transition-colors ${MUTED} hover:bg-[#eef1f6] hover:text-[#0a1f44] dark:hover:bg-[#0d2650] dark:hover:text-white ${FOCUS}`}
                           >
                             <Edit size={15} />
                           </button>

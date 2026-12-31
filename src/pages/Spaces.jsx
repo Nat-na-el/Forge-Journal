@@ -163,9 +163,9 @@ export default function Spaces({ currentAccount }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f4f5fa] dark:bg-[#0b0b19]">
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f7f9] dark:bg-[#050b1a]">
         <div
-          className="h-10 w-10 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]"
+          className="h-10 w-10 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]"
           style={{ borderTopColor: ac.hex }}
           role="progressbar"
         />
@@ -174,7 +174,7 @@ export default function Spaces({ currentAccount }) {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#f4f5fa] p-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full bg-[#f6f7f9] p-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:p-6 lg:p-8">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="mb-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">

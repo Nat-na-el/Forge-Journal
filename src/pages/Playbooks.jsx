@@ -47,17 +47,17 @@ import {
 } from "lucide-react";
 
 // --- Palette ---------------------------------------------------------------
-const ACCENT = "#6C47FF";
+const ACCENT = "#1776d6";
 
 const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9d86ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a10]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9d86ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050b1a]";
 
-const FIELD = `w-full rounded-md border border-[#e6e8f2] dark:border-[#262636] bg-white dark:bg-[#10101a] px-3 py-2 text-[13px] text-[#14142b] dark:text-[#e8e8f4] placeholder:text-[#8a8fb5] dark:text-[#5f5f78] outline-none transition-colors focus:border-[#6C47FF] focus:ring-1 focus:ring-[#6C47FF] ${FOCUS}`;
-const LABEL = "mb-1.5 block text-[11.5px] font-semibold text-[#5a5f7a] dark:text-[#b9b9cf]";
+const FIELD = `w-full rounded-md border border-[#e2e7f0] dark:border-[#262636] bg-white dark:bg-[#10101a] px-3 py-2 text-[13px] text-[#0a1f44] dark:text-[#e8e8f4] placeholder:text-[#9db1cf] dark:text-[#5f5f78] outline-none transition-colors focus:border-[#1776d6] focus:ring-1 focus:ring-[#1776d6] ${FOCUS}`;
+const LABEL = "mb-1.5 block text-[11.5px] font-semibold text-[#47597a] dark:text-[#b9b9cf]";
 const GHOST =
-  "inline-flex items-center justify-center gap-1.5 rounded-md border border-[#e6e8f2] dark:border-[#2a2a3c] bg-transparent px-3 py-2 text-[12px] font-semibold text-[#3b3f5e] dark:text-[#c9c9dc] transition-colors hover:bg-white/5 hover:text-[#14142b] dark:hover:text-white";
+  "inline-flex items-center justify-center gap-1.5 rounded-md border border-[#e2e7f0] dark:border-[#22457a] bg-transparent px-3 py-2 text-[12px] font-semibold text-[#24365c] dark:text-[#c9c9dc] transition-colors hover:bg-white/5 hover:text-[#0a1f44] dark:hover:text-white";
 const PRIMARY =
-  "inline-flex items-center justify-center gap-1.5 rounded-md bg-[#6C47FF] px-3.5 py-2 text-[12px] font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-md bg-[#1776d6] px-3.5 py-2 text-[12px] font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50";
 
 // --- Icons and colours -----------------------------------------------------
 const ICON_OPTIONS = [
@@ -79,7 +79,7 @@ const iconFor = (key) =>
   (ICON_OPTIONS.find((option) => option.key === key) || ICON_OPTIONS[0]).Icon;
 
 const COLOURS = [
-  { key: "violet", hex: "#6C47FF" },
+  { key: "violet", hex: "#1776d6" },
   { key: "blue", hex: "#3B82F6" },
   { key: "teal", hex: "#14B8A6" },
   { key: "green", hex: "#22C55E" },
@@ -127,7 +127,7 @@ const TEMPLATES = [
       "One attempt per side per session",
       "Flat before the close",
     ],
-    color: "#6C47FF",
+    color: "#1776d6",
     icon: "bolt",
   },
   {
@@ -329,7 +329,7 @@ function Popover({ trigger, children, width = "w-60", align = "right" }) {
           role="menu"
           className={`absolute top-[calc(100%+6px)] z-50 ${width} ${
             align === "right" ? "right-0" : "left-0"
-          } overflow-hidden rounded-lg border border-[#e6e8f2] dark:border-[#2a2a3c] bg-white dark:bg-[#14141f] p-1.5 shadow-2xl shadow-black/60`}
+          } overflow-hidden rounded-lg border border-[#e2e7f0] dark:border-[#22457a] bg-white dark:bg-[#14141f] p-1.5 shadow-2xl shadow-black/60`}
         >
           {children({ close: () => setOpen(false) })}
         </div>
@@ -347,8 +347,8 @@ function MenuItem({ icon: Icon, children, onClick, active = false, tone = "" }) 
       className={`flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[12.5px] font-medium transition-colors ${FOCUS} ${
         tone === "danger"
           ? "text-[#fb7185] hover:bg-[#fb7185]/10"
-          : "text-[#3b3f5e] dark:text-[#c9c9dc] hover:bg-white/5 hover:text-[#14142b] dark:hover:text-white"
-      } ${active ? "bg-[#eceef6] text-[#14142b] dark:bg-white/[0.06] dark:text-white" : ""}`}
+          : "text-[#24365c] dark:text-[#c9c9dc] hover:bg-white/5 hover:text-[#0a1f44] dark:hover:text-white"
+      } ${active ? "bg-[#eef1f6] text-[#0a1f44] dark:bg-white/[0.06] dark:text-white" : ""}`}
     >
       {Icon ? <Icon size={14} className="shrink-0 opacity-80" /> : null}
       <span className="min-w-0 truncate">{children}</span>
@@ -374,8 +374,8 @@ function StepBar({ filled, step }) {
 function Chip({ children, tone = "muted" }) {
   const styles =
     tone === "accent"
-      ? "border-[#6C47FF]/40 bg-[#6C47FF]/15 text-[#c3b5ff]"
-      : "border-[#e6e8f2] dark:border-[#2a2a3c] bg-white dark:bg-[#161622] text-[#3b3f5e] dark:text-[#a4a6bd]";
+      ? "border-[#1776d6]/40 bg-[#1776d6]/15 text-[#c3b5ff]"
+      : "border-[#e2e7f0] dark:border-[#22457a] bg-white dark:bg-[#161622] text-[#24365c] dark:text-[#a4a6bd]";
   return (
     <span
       className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10.5px] font-medium ${styles}`}
@@ -400,7 +400,7 @@ function EmptyArt() {
       <rect x="61" y="76" width="50" height="4" rx="2" fill="#31314a" />
       <rect x="61" y="92" width="28" height="4" rx="2" fill="#2a2a40" />
       <rect x="61" y="106" width="36" height="4" rx="2" fill="#2a2a40" />
-      <circle cx="124" cy="42" r="17" fill="#6C47FF" />
+      <circle cx="124" cy="42" r="17" fill="#1776d6" />
       <path d="M124 33v18M115 42h18" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
       <rect x="52" y="132" width="70" height="3" rx="1.5" fill="#23233a" />
       <circle cx="146" cy="118" r="5" fill="#23233a" />
@@ -412,17 +412,17 @@ function EmptyState({ onCreate, onExplain, explainOpen }) {
   return (
     <div className="flex min-h-[calc(100vh-16rem)] flex-col items-center justify-center px-4 py-12 text-center">
       <EmptyArt />
-      <h2 className="mt-4 text-[22px] font-bold tracking-tight text-[#14142b] dark:text-white sm:text-[26px]">
+      <h2 className="mt-4 text-[22px] font-bold tracking-tight text-[#0a1f44] dark:text-white sm:text-[26px]">
         Create your first playbook
       </h2>
-      <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+      <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
         Write down the setup you repeat, then track how it actually performs.
       </p>
       <button
         type="button"
         onClick={onExplain}
         aria-expanded={explainOpen}
-        className={`mt-3 rounded text-[12.5px] font-medium text-[#a48fff] underline-offset-4 hover:text-[#14142b] dark:hover:text-white hover:underline ${FOCUS}`}
+        className={`mt-3 rounded text-[12.5px] font-medium text-[#a48fff] underline-offset-4 hover:text-[#0a1f44] dark:hover:text-white hover:underline ${FOCUS}`}
       >
         {explainOpen ? "Hide how playbooks work" : "See how playbooks work"}
       </button>
@@ -434,9 +434,9 @@ function EmptyState({ onCreate, onExplain, explainOpen }) {
             ["Rules you can audit", "List what must be true before you enter, and check yourself against it later."],
             ["Stats that follow", "Tag a trade with a playbook and its win rate, profit factor and net P&L update here."],
           ].map(([title, body]) => (
-            <div key={title} className="rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-white dark:bg-[#101019] p-3.5">
-              <div className="text-[12.5px] font-semibold text-[#14142b] dark:text-white">{title}</div>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">{body}</p>
+            <div key={title} className="rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-white dark:bg-[#101019] p-3.5">
+              <div className="text-[12.5px] font-semibold text-[#0a1f44] dark:text-white">{title}</div>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">{body}</p>
             </div>
           ))}
         </div>
@@ -452,11 +452,11 @@ function EmptyState({ onCreate, onExplain, explainOpen }) {
 function SharedEmpty({ hasPlaybooks, onGoMine, onExplain, explainOpen }) {
   return (
     <div className="flex min-h-[calc(100vh-16rem)] flex-col items-center justify-center px-4 py-12 text-center">
-      <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#e6e8f2] dark:border-[#2a2a3c] bg-white dark:bg-[#13131d]">
+      <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#e2e7f0] dark:border-[#22457a] bg-white dark:bg-[#13131d]">
         <Share2 size={26} className="text-[#a48fff]" />
       </span>
-      <h2 className="mt-4 text-[21px] font-bold tracking-tight text-[#14142b] dark:text-white">Nothing shared yet</h2>
-      <p className="mt-2 max-w-md text-[13px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+      <h2 className="mt-4 text-[21px] font-bold tracking-tight text-[#0a1f44] dark:text-white">Nothing shared yet</h2>
+      <p className="mt-2 max-w-md text-[13px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
         {hasPlaybooks
           ? "Open a playbook and switch on Share to keep your published plans together here."
           : "Create a playbook first, then share it to keep the published version in one place."}
@@ -465,12 +465,12 @@ function SharedEmpty({ hasPlaybooks, onGoMine, onExplain, explainOpen }) {
         type="button"
         onClick={onExplain}
         aria-expanded={explainOpen}
-        className={`mt-3 rounded text-[12.5px] font-medium text-[#a48fff] underline-offset-4 hover:text-[#14142b] dark:hover:text-white hover:underline ${FOCUS}`}
+        className={`mt-3 rounded text-[12.5px] font-medium text-[#a48fff] underline-offset-4 hover:text-[#0a1f44] dark:hover:text-white hover:underline ${FOCUS}`}
       >
         {explainOpen ? "Hide what sharing does" : "What does sharing do?"}
       </button>
       {explainOpen ? (
-        <p className="mt-4 max-w-lg rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-white dark:bg-[#101019] px-4 py-3 text-[12px] leading-relaxed text-[#3b3f5e] dark:text-[#a4a6bd]">
+        <p className="mt-4 max-w-lg rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-white dark:bg-[#101019] px-4 py-3 text-[12px] leading-relaxed text-[#24365c] dark:text-[#a4a6bd]">
           Sharing marks a playbook as published and moves it onto this tab. It does not change the rules or the
           stats, and you can stop sharing at any time. Copy plan puts the whole plan on your clipboard so you can
           paste it wherever you coach.
@@ -487,16 +487,16 @@ function SkeletonGrid() {
   return (
     <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
       {[0, 1, 2].map((index) => (
-        <div key={index} className="rounded-xl border border-[#e6e8f2] dark:border-[#1c1c28] bg-white dark:bg-[#101019] p-4">
+        <div key={index} className="rounded-xl border border-[#e2e7f0] dark:border-[#0d2650] bg-white dark:bg-[#101019] p-4">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 animate-pulse rounded-lg bg-[#e6e8f2] dark:bg-[#1c1c2a]" />
+            <div className="h-10 w-10 animate-pulse rounded-lg bg-[#e2e7f0] dark:bg-[#1c1c2a]" />
             <div className="flex-1 space-y-2">
-              <div className="h-3 w-2/3 animate-pulse rounded bg-[#e6e8f2] dark:bg-[#1c1c2a]" />
-              <div className="h-2.5 w-1/3 animate-pulse rounded bg-[#e6e8f2] dark:bg-[#191926]" />
+              <div className="h-3 w-2/3 animate-pulse rounded bg-[#e2e7f0] dark:bg-[#1c1c2a]" />
+              <div className="h-2.5 w-1/3 animate-pulse rounded bg-[#e2e7f0] dark:bg-[#191926]" />
             </div>
           </div>
-          <div className="mt-4 h-2.5 w-full animate-pulse rounded bg-[#e6e8f2] dark:bg-[#191926]" />
-          <div className="mt-2 h-2.5 w-4/5 animate-pulse rounded bg-[#e6e8f2] dark:bg-[#191926]" />
+          <div className="mt-4 h-2.5 w-full animate-pulse rounded bg-[#e2e7f0] dark:bg-[#191926]" />
+          <div className="mt-2 h-2.5 w-4/5 animate-pulse rounded bg-[#e2e7f0] dark:bg-[#191926]" />
           <div className="mt-4 grid grid-cols-3 gap-2">
             {[0, 1, 2].map((cell) => (
               <div key={cell} className="h-12 animate-pulse rounded-md bg-[#ffffff] dark:bg-[#15151f]" />
@@ -510,8 +510,8 @@ function SkeletonGrid() {
 
 function PageHeader({ rangeKey, rangeLabel, onRangeChange, accountName, onManageAccounts, currentAccount }) {
   return (
-    <div className="-mx-3 flex flex-col justify-between gap-3 border-b border-[#e6e8f2] dark:border-[#1c1c28] px-3 py-4 sm:-mx-6 sm:px-6 lg:flex-row lg:items-center">
-      <h1 className="text-[21px] font-bold tracking-tight text-[#14142b] dark:text-white sm:text-[22px]">Playbook</h1>
+    <div className="-mx-3 flex flex-col justify-between gap-3 border-b border-[#e2e7f0] dark:border-[#0d2650] px-3 py-4 sm:-mx-6 sm:px-6 lg:flex-row lg:items-center">
+      <h1 className="text-[21px] font-bold tracking-tight text-[#0a1f44] dark:text-white sm:text-[22px]">Playbook</h1>
 
       <div className="flex flex-wrap items-center gap-2">
         <Popover
@@ -521,7 +521,7 @@ function PageHeader({ rangeKey, rangeLabel, onRangeChange, accountName, onManage
               type="button"
               onClick={toggle}
               aria-label={`Date range ${rangeLabel}`}
-              className={`flex h-8 items-center gap-1.5 rounded-md border border-[#e6e8f2] dark:border-[#2a2a3c] bg-[#f4f5fa] dark:bg-[#11111a] px-2.5 text-[11.5px] font-medium tabular-nums text-[#5a5f7a] dark:text-[#b9b9cf] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
+              className={`flex h-8 items-center gap-1.5 rounded-md border border-[#e2e7f0] dark:border-[#22457a] bg-[#f6f7f9] dark:bg-[#0a1f44] px-2.5 text-[11.5px] font-medium tabular-nums text-[#47597a] dark:text-[#b9b9cf] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
             >
               <CalendarDays size={13} className="text-[#9d86ff]" />
               {rangeLabel}
@@ -531,7 +531,7 @@ function PageHeader({ rangeKey, rangeLabel, onRangeChange, accountName, onManage
         >
           {({ close }) => (
             <>
-              <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#6f6f87]">
+              <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#6f6f87]">
                 Stats range
               </div>
               {RANGE_PRESETS.map((preset) => (
@@ -558,7 +558,7 @@ function PageHeader({ rangeKey, rangeLabel, onRangeChange, accountName, onManage
               type="button"
               onClick={toggle}
               aria-label="Account filter"
-              className={`flex h-8 items-center gap-1.5 rounded-md border border-[#e6e8f2] dark:border-[#2a2a3c] bg-[#f4f5fa] dark:bg-[#11111a] px-2.5 text-[11.5px] font-medium text-[#5a5f7a] dark:text-[#b9b9cf] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
+              className={`flex h-8 items-center gap-1.5 rounded-md border border-[#e2e7f0] dark:border-[#22457a] bg-[#f6f7f9] dark:bg-[#0a1f44] px-2.5 text-[11.5px] font-medium text-[#47597a] dark:text-[#b9b9cf] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
             >
               <Wallet size={13} className="text-[#9d86ff]" />
               <span className="max-w-[130px] truncate">{accountName}</span>
@@ -568,18 +568,18 @@ function PageHeader({ rangeKey, rangeLabel, onRangeChange, accountName, onManage
         >
           {({ close }) => (
             <>
-              <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#6f6f87]">
+              <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#6f6f87]">
                 Account
               </div>
               <MenuItem icon={Check} active onClick={close}>
                 {accountName}
               </MenuItem>
               {currentAccount?.current_balance != null || currentAccount?.starting_balance != null ? (
-                <div className="px-2.5 pb-1.5 text-[11px] tabular-nums text-[#6b7090] dark:text-[#74748c]">
+                <div className="px-2.5 pb-1.5 text-[11px] tabular-nums text-[#5b6b82] dark:text-[#64748f]">
                   {money(currentAccount.current_balance ?? currentAccount.starting_balance, false)} balance
                 </div>
               ) : null}
-              <div className="my-1.5 border-t border-[#e6e8f2] dark:border-[#2a2a3c]" />
+              <div className="my-1.5 border-t border-[#e2e7f0] dark:border-[#22457a]" />
               <MenuItem icon={Plus} onClick={() => { close(); onManageAccounts(); }}>
                 Manage accounts
               </MenuItem>
@@ -605,15 +605,15 @@ function TabsBar({ tab, onChange, sharedCount, onCreate, showCreate }) {
             onClick={() => onChange(entry.key)}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12px] font-semibold transition-colors ${FOCUS} ${
               active
-                ? "bg-[#6C47FF] text-white"
-                : "border border-[#e6e8f2] dark:border-[#242432] bg-[#f4f5fa] dark:bg-[#11111a] text-[#5a5f7a] dark:text-[#b9b9cf] hover:bg-[#eceef6] dark:hover:bg-[#191924] hover:text-[#14142b] dark:hover:text-white"
+                ? "bg-[#1776d6] text-white"
+                : "border border-[#e2e7f0] dark:border-[#242432] bg-[#f6f7f9] dark:bg-[#0a1f44] text-[#47597a] dark:text-[#b9b9cf] hover:bg-[#eef1f6] dark:hover:bg-[#191924] hover:text-[#0a1f44] dark:hover:text-white"
             }`}
           >
             {entry.label}
             {entry.key === "shared" && sharedCount > 0 ? (
               <span
                 className={`rounded px-1 text-[10px] font-bold tabular-nums ${
-                  active ? "bg-white/20 text-white" : "bg-[#eceef6] dark:bg-[#1e1e2c] text-[#a48fff]"
+                  active ? "bg-white/20 text-white" : "bg-[#eef1f6] dark:bg-[#1e1e2c] text-[#a48fff]"
                 }`}
               >
                 {sharedCount}
@@ -641,7 +641,7 @@ function PlaybookCard({ item, onOpen, onEdit, onShare, onDelete, onCopy }) {
   const colour = colourOf(playbook);
 
   return (
-    <article className="flex flex-col rounded-xl border border-[#e6e8f2] dark:border-[#21212f] bg-white dark:bg-[#101019] p-4 transition-colors hover:border-[#d8dbea] dark:hover:border-[#34344d]">
+    <article className="flex flex-col rounded-xl border border-[#e2e7f0] dark:border-[#21212f] bg-white dark:bg-[#101019] p-4 transition-colors hover:border-[#cbd6e6] dark:hover:border-[#34344d]">
       <div className="flex items-start gap-3">
         <span
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white"
@@ -652,7 +652,7 @@ function PlaybookCard({ item, onOpen, onEdit, onShare, onDelete, onCopy }) {
         </span>
 
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-[14px] font-semibold text-[#14142b] dark:text-white">{playbook.name}</h3>
+          <h3 className="truncate text-[14px] font-semibold text-[#0a1f44] dark:text-white">{playbook.name}</h3>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             {playbook.market ? <Chip>{playbook.market}</Chip> : null}
             {playbook.timeframe ? <Chip>{playbook.timeframe}</Chip> : null}
@@ -672,7 +672,7 @@ function PlaybookCard({ item, onOpen, onEdit, onShare, onDelete, onCopy }) {
               type="button"
               onClick={toggle}
               aria-label={`Actions for ${playbook.name}`}
-              className={`-mr-1 -mt-1 rounded-md p-1.5 text-[#6b7090] dark:text-[#74748c] transition-colors hover:bg-white/5 hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+              className={`-mr-1 -mt-1 rounded-md p-1.5 text-[#5b6b82] dark:text-[#64748f] transition-colors hover:bg-white/5 hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
             >
               <span className="block leading-none">&#8942;</span>
             </button>
@@ -707,7 +707,7 @@ function PlaybookCard({ item, onOpen, onEdit, onShare, onDelete, onCopy }) {
               >
                 Copy plan
               </MenuItem>
-              <div className="my-1.5 border-t border-[#e6e8f2] dark:border-[#2a2a3c]" />
+              <div className="my-1.5 border-t border-[#e2e7f0] dark:border-[#22457a]" />
               <MenuItem
                 tone="danger"
                 icon={Trash2}
@@ -724,22 +724,22 @@ function PlaybookCard({ item, onOpen, onEdit, onShare, onDelete, onCopy }) {
       </div>
 
       {playbook.description ? (
-        <p className="mt-3 line-clamp-2 text-[11.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">{playbook.description}</p>
+        <p className="mt-3 line-clamp-2 text-[11.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">{playbook.description}</p>
       ) : (
-        <p className="mt-3 text-[11.5px] italic leading-relaxed text-[#8a8fb5] dark:text-[#5f5f78]">No description yet.</p>
+        <p className="mt-3 text-[11.5px] italic leading-relaxed text-[#9db1cf] dark:text-[#5f5f78]">No description yet.</p>
       )}
 
-      <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-md border border-[#e6e8f2] dark:border-[#21212f] bg-[#e6e8f2] dark:bg-[#21212f]">
-        <div className="bg-[#f7f8fc] dark:bg-[#0d0d15] px-2.5 py-2">
-          <div className="text-[10px] font-medium text-[#6b7090] dark:text-[#74748c]">Trades</div>
-          <div className="text-[13px] font-bold tabular-nums text-[#14142b] dark:text-white">{stats.count}</div>
+      <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-md border border-[#e2e7f0] dark:border-[#21212f] bg-[#e2e7f0] dark:bg-[#21212f]">
+        <div className="bg-[#fbfcfd] dark:bg-[#0d0d15] px-2.5 py-2">
+          <div className="text-[10px] font-medium text-[#5b6b82] dark:text-[#64748f]">Trades</div>
+          <div className="text-[13px] font-bold tabular-nums text-[#0a1f44] dark:text-white">{stats.count}</div>
         </div>
-        <div className="bg-[#f7f8fc] dark:bg-[#0d0d15] px-2.5 py-2">
-          <div className="text-[10px] font-medium text-[#6b7090] dark:text-[#74748c]">Win rate</div>
-          <div className="text-[13px] font-bold tabular-nums text-[#14142b] dark:text-white">{pct(stats.winRate)}</div>
+        <div className="bg-[#fbfcfd] dark:bg-[#0d0d15] px-2.5 py-2">
+          <div className="text-[10px] font-medium text-[#5b6b82] dark:text-[#64748f]">Win rate</div>
+          <div className="text-[13px] font-bold tabular-nums text-[#0a1f44] dark:text-white">{pct(stats.winRate)}</div>
         </div>
-        <div className="bg-[#f7f8fc] dark:bg-[#0d0d15] px-2.5 py-2">
-          <div className="text-[10px] font-medium text-[#6b7090] dark:text-[#74748c]">Net</div>
+        <div className="bg-[#fbfcfd] dark:bg-[#0d0d15] px-2.5 py-2">
+          <div className="text-[10px] font-medium text-[#5b6b82] dark:text-[#64748f]">Net</div>
           <div className={`text-[13px] font-bold tabular-nums ${stats.net >= 0 ? "text-[#34d399]" : "text-[#fb7185]"}`}>
             {money(stats.net)}
           </div>
@@ -761,7 +761,7 @@ function Breadcrumb({ current, onRoot }) {
       <button
         type="button"
         onClick={onRoot}
-        className={`rounded text-[#6b7090] dark:text-[#7c7c95] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+        className={`rounded text-[#5b6b82] dark:text-[#7c7c95] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
       >
         Playbook
       </button>
@@ -776,7 +776,7 @@ function Breadcrumb({ current, onRoot }) {
 function TemplateTab({ onUse }) {
   return (
     <div>
-      <p className="mb-4 max-w-2xl text-[12.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+      <p className="mb-4 max-w-2xl text-[12.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
         Start from an outline and make it yours. A template opens in the editor with the market, risk and rules
         already filled in - nothing is saved until you press Create.
       </p>
@@ -786,7 +786,7 @@ function TemplateTab({ onUse }) {
           return (
             <article
               key={template.id}
-              className="flex flex-col rounded-xl border border-[#e6e8f2] dark:border-[#21212f] bg-white dark:bg-[#101019] p-4 transition-colors hover:border-[#d8dbea] dark:hover:border-[#34344d]"
+              className="flex flex-col rounded-xl border border-[#e2e7f0] dark:border-[#21212f] bg-white dark:bg-[#101019] p-4 transition-colors hover:border-[#cbd6e6] dark:hover:border-[#34344d]"
             >
               <div className="flex items-start gap-3">
                 <span
@@ -797,7 +797,7 @@ function TemplateTab({ onUse }) {
                   <Icon size={18} />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-[14px] font-semibold text-[#14142b] dark:text-white">{template.name}</h3>
+                  <h3 className="text-[14px] font-semibold text-[#0a1f44] dark:text-white">{template.name}</h3>
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
                     <Chip>{template.market}</Chip>
                     <Chip>{template.timeframe}</Chip>
@@ -806,17 +806,17 @@ function TemplateTab({ onUse }) {
                 </div>
               </div>
 
-              <p className="mt-3 text-[11.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">{template.tagline}</p>
+              <p className="mt-3 text-[11.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">{template.tagline}</p>
 
               <ul className="mt-3 space-y-1">
                 {template.rules.slice(0, 3).map((rule, index) => (
-                  <li key={index} className="flex items-start gap-1.5 text-[11px] leading-relaxed text-[#3b3f5e] dark:text-[#a4a6bd]">
-                    <Check size={11} className="mt-0.5 shrink-0 text-[#6C47FF]" />
+                  <li key={index} className="flex items-start gap-1.5 text-[11px] leading-relaxed text-[#24365c] dark:text-[#a4a6bd]">
+                    <Check size={11} className="mt-0.5 shrink-0 text-[#1776d6]" />
                     <span className="line-clamp-1">{rule}</span>
                   </li>
                 ))}
                 {template.rules.length > 3 ? (
-                  <li className="pl-4 text-[10.5px] text-[#8a8fb5] dark:text-[#5f5f78]">
+                  <li className="pl-4 text-[10.5px] text-[#9db1cf] dark:text-[#5f5f78]">
                     +{template.rules.length - 3} more rules
                   </li>
                 ) : null}
@@ -896,15 +896,15 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
 
   return (
     <div className="mx-auto w-full max-w-[920px] pb-16">
-      <form onSubmit={submit} className="overflow-hidden rounded-xl border border-[#e6e8f2] dark:border-[#232332] bg-white dark:bg-[#0e0e16] shadow-2xl shadow-black/40">
+      <form onSubmit={submit} className="overflow-hidden rounded-xl border border-[#e2e7f0] dark:border-[#102c58] bg-white dark:bg-[#0e0e16] shadow-2xl shadow-black/40">
         <div className="grid gap-x-8 gap-y-9 px-5 pb-8 pt-7 sm:px-8 md:grid-cols-2">
           {/* General information */}
           <section className="min-w-0" aria-labelledby="wizard-general">
             <StepBar filled={!stepOne || mode === "edit"} step={1} />
-            <h2 id="wizard-general" className="mt-3 text-[15px] font-semibold text-[#14142b] dark:text-white">
+            <h2 id="wizard-general" className="mt-3 text-[15px] font-semibold text-[#0a1f44] dark:text-white">
               General information
             </h2>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+            <p className="mt-1 text-[11.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
               Pick a mark and a colour, then name the setup in your own words.
             </p>
 
@@ -919,7 +919,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                         type="button"
                         onClick={toggle}
                         aria-haspopup="menu"
-                        className={`flex items-center gap-2 rounded-md border border-[#e6e8f2] dark:border-[#2a2a3c] bg-[#f4f5fa] dark:bg-[#11111a] px-2.5 py-2 text-[12px] font-semibold text-[#d6d6e4] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
+                        className={`flex items-center gap-2 rounded-md border border-[#e2e7f0] dark:border-[#22457a] bg-[#f6f7f9] dark:bg-[#0a1f44] px-2.5 py-2 text-[12px] font-semibold text-[#d6d6e4] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
                       >
                         <span
                           className="flex h-6 w-6 items-center justify-center rounded text-white"
@@ -935,7 +935,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                   >
                     {({ close }) => (
                       <div>
-                        <div className="px-1.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#6f6f87]">
+                        <div className="px-1.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#6f6f87]">
                           Icon
                         </div>
                         <div className="grid grid-cols-6 gap-1">
@@ -951,8 +951,8 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                               }}
                               className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${FOCUS} ${
                                 values.icon === option.key
-                                  ? "bg-[#6C47FF] text-white"
-                                  : "text-[#3b3f5e] dark:text-[#a4a6bd] hover:bg-white/5 hover:text-[#14142b] dark:hover:text-white"
+                                  ? "bg-[#1776d6] text-white"
+                                  : "text-[#24365c] dark:text-[#a4a6bd] hover:bg-white/5 hover:text-[#0a1f44] dark:hover:text-white"
                               }`}
                             >
                               <option.Icon size={15} />
@@ -971,7 +971,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                         type="button"
                         onClick={toggle}
                         aria-haspopup="menu"
-                        className={`flex items-center gap-2 rounded-md border border-[#e6e8f2] dark:border-[#2a2a3c] bg-[#f4f5fa] dark:bg-[#11111a] px-2.5 py-2 text-[12px] font-semibold text-[#d6d6e4] transition-colors hover:bg-[#eceef6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
+                        className={`flex items-center gap-2 rounded-md border border-[#e2e7f0] dark:border-[#22457a] bg-[#f6f7f9] dark:bg-[#0a1f44] px-2.5 py-2 text-[12px] font-semibold text-[#d6d6e4] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#1a1a27] ${FOCUS}`}
                       >
                         <span
                           className="h-5 w-5 rounded border border-white/20"
@@ -985,7 +985,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                   >
                     {({ close }) => (
                       <div>
-                        <div className="px-1.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#6f6f87]">
+                        <div className="px-1.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#6f6f87]">
                           Color
                         </div>
                         <div className="grid grid-cols-4 gap-1.5">
@@ -1013,7 +1013,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                   </Popover>
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-[#6b7090] dark:text-[#6f6f87]">
+                <p className="text-[11px] leading-relaxed text-[#5b6b82] dark:text-[#6f6f87]">
                   The icon and colour appear on the card and at the top of the playbook.
                 </p>
 
@@ -1057,7 +1057,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                 </div>
               </div>
             ) : (
-              <div className="mt-5 rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-[#f4f5fa] dark:bg-[#11111a] p-4">
+              <div className="mt-5 rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-[#f6f7f9] dark:bg-[#0a1f44] p-4">
                 <div className="flex items-start gap-3">
                   <span
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white"
@@ -1067,8 +1067,8 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                     <Icon size={18} />
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate text-[13.5px] font-semibold text-[#14142b] dark:text-white">{values.name}</div>
-                    <p className="mt-0.5 line-clamp-3 text-[11.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+                    <div className="truncate text-[13.5px] font-semibold text-[#0a1f44] dark:text-white">{values.name}</div>
+                    <p className="mt-0.5 line-clamp-3 text-[11.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
                       {values.description || "No description yet."}
                     </p>
                   </div>
@@ -1076,7 +1076,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className={`mt-3 inline-flex items-center gap-1 rounded text-[11.5px] font-semibold text-[#a48fff] transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+                  className={`mt-3 inline-flex items-center gap-1 rounded text-[11.5px] font-semibold text-[#a48fff] transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
                 >
                   <Pencil size={11} /> Edit details
                 </button>
@@ -1087,17 +1087,17 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
           {/* Trading playbook rules */}
           <section className="min-w-0" aria-labelledby="wizard-rules">
             <StepBar filled={!stepOne} step={2} />
-            <h2 id="wizard-rules" className="mt-3 text-[15px] font-semibold text-[#14142b] dark:text-white">
+            <h2 id="wizard-rules" className="mt-3 text-[15px] font-semibold text-[#0a1f44] dark:text-white">
               Trading playbook rules
             </h2>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+            <p className="mt-1 text-[11.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
               List the rules you follow and the stats you want to hold yourself to.
             </p>
 
             {stepOne ? (
               <div className="mt-5 space-y-4">
-                <div className="rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-[#f7f8fc] dark:bg-[#0c0c14] p-4">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#6f6f87]">
+                <div className="rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-[#fbfcfd] dark:bg-[#0c0c14] p-4">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#6f6f87]">
                     Next step
                   </div>
                   <ul className="mt-2.5 space-y-2">
@@ -1107,9 +1107,9 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                       "Entry and exit rules",
                       "A checklist to score the setup",
                     ].map((line) => (
-                      <li key={line} className="flex items-center gap-2 text-[12px] text-[#3b3f5e] dark:text-[#a4a6bd]">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#d8dbea] dark:border-[#34344a]">
-                          <Check size={9} className="text-[#6C47FF]" />
+                      <li key={line} className="flex items-center gap-2 text-[12px] text-[#24365c] dark:text-[#a4a6bd]">
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#cbd6e6] dark:border-[#34344a]">
+                          <Check size={9} className="text-[#1776d6]" />
                         </span>
                         {line}
                       </li>
@@ -1117,7 +1117,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                   </ul>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-white dark:bg-[#101019] px-3 py-2.5">
+                <div className="flex items-center gap-3 rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-white dark:bg-[#101019] px-3 py-2.5">
                   <span
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white"
                     style={{ backgroundColor: colour }}
@@ -1126,10 +1126,10 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                     <Icon size={15} />
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate text-[12px] font-semibold text-[#14142b] dark:text-white">
+                    <div className="truncate text-[12px] font-semibold text-[#0a1f44] dark:text-white">
                       {values.name.trim() || "Your playbook name"}
                     </div>
-                    <div className="text-[10.5px] text-[#6b7090] dark:text-[#74748c]">Live preview</div>
+                    <div className="text-[10.5px] text-[#5b6b82] dark:text-[#64748f]">Live preview</div>
                   </div>
                 </div>
               </div>
@@ -1156,7 +1156,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                       </select>
                       <ChevronDown
                         size={13}
-                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6b7090] dark:text-[#74748c]"
+                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5b6b82] dark:text-[#64748f]"
                       />
                     </div>
                   </div>
@@ -1180,7 +1180,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                       </select>
                       <ChevronDown
                         size={13}
-                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6b7090] dark:text-[#74748c]"
+                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5b6b82] dark:text-[#64748f]"
                       />
                     </div>
                   </div>
@@ -1233,8 +1233,8 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
 
                 <div>
                   <div className="mb-1.5 flex items-center justify-between">
-                    <span className="text-[11.5px] font-semibold text-[#5a5f7a] dark:text-[#b9b9cf]">Rules checklist</span>
-                    <span className="text-[10.5px] tabular-nums text-[#6b7090] dark:text-[#6f6f87]">
+                    <span className="text-[11.5px] font-semibold text-[#47597a] dark:text-[#b9b9cf]">Rules checklist</span>
+                    <span className="text-[10.5px] tabular-nums text-[#5b6b82] dark:text-[#6f6f87]">
                       {values.rules.length} added
                     </span>
                   </div>
@@ -1242,7 +1242,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                     {values.rules.map((rule, index) => (
                       <div
                         key={index}
-                        className="flex items-center gap-2 rounded-md border border-[#e6e8f2] dark:border-[#262636] bg-white dark:bg-[#10101a] px-2.5 py-1.5"
+                        className="flex items-center gap-2 rounded-md border border-[#e2e7f0] dark:border-[#262636] bg-white dark:bg-[#10101a] px-2.5 py-1.5"
                       >
                         <span className="w-4 shrink-0 text-[11px] font-bold tabular-nums text-[#9d86ff]">
                           {index + 1}
@@ -1257,20 +1257,20 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
                             })
                           }
                           aria-label={`Rule ${index + 1}`}
-                          className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[#14142b] dark:text-[#e8e8f4] outline-none"
+                          className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[#0a1f44] dark:text-[#e8e8f4] outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => removeRule(index)}
                           aria-label={`Remove rule ${index + 1}`}
-                          className={`rounded p-1 text-[#6b7090] dark:text-[#6f6f87] transition-colors hover:bg-white/5 hover:text-[#fb7185] ${FOCUS}`}
+                          className={`rounded p-1 text-[#5b6b82] dark:text-[#6f6f87] transition-colors hover:bg-white/5 hover:text-[#fb7185] ${FOCUS}`}
                         >
                           <X size={12} />
                         </button>
                       </div>
                     ))}
                     {values.rules.length === 0 ? (
-                      <p className="rounded-md border border-dashed border-[#e6e8f2] dark:border-[#2a2a3c] px-3 py-2.5 text-[11.5px] text-[#6b7090] dark:text-[#6f6f87]">
+                      <p className="rounded-md border border-dashed border-[#e2e7f0] dark:border-[#22457a] px-3 py-2.5 text-[11.5px] text-[#5b6b82] dark:text-[#6f6f87]">
                         No rules yet. Add the first one below.
                       </p>
                     ) : null}
@@ -1305,7 +1305,7 @@ function PlaybookWizard({ mode, initial, saving, error, onCancel, onSave }) {
           </div>
         ) : null}
 
-        <div className="flex items-center justify-end gap-2 border-t border-[#e6e8f2] dark:border-[#22222f] bg-[#f4f5fa] dark:bg-[#0b0b12] px-5 py-3.5 sm:px-8">
+        <div className="flex items-center justify-end gap-2 border-t border-[#e2e7f0] dark:border-[#22222f] bg-[#f6f7f9] dark:bg-[#071228] px-5 py-3.5 sm:px-8">
           {stepOne ? (
             <>
               <button type="button" onClick={onCancel} className={GHOST}>
@@ -1344,9 +1344,9 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
   );
 
   const mainStats = [
-    ["Trades", String(stats.count), "text-[#14142b] dark:text-white"],
-    ["Win rate", pct(stats.winRate), "text-[#14142b] dark:text-white"],
-    ["Profit factor", ratio(stats.profitFactor), "text-[#14142b] dark:text-white"],
+    ["Trades", String(stats.count), "text-[#0a1f44] dark:text-white"],
+    ["Win rate", pct(stats.winRate), "text-[#0a1f44] dark:text-white"],
+    ["Profit factor", ratio(stats.profitFactor), "text-[#0a1f44] dark:text-white"],
     ["Net P&L", money(stats.net), stats.net >= 0 ? "text-[#34d399]" : "text-[#fb7185]"],
   ];
 
@@ -1359,8 +1359,8 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
 
   return (
     <div className="mx-auto w-full max-w-[1060px] pb-16">
-      <div className="overflow-hidden rounded-xl border border-[#e6e8f2] dark:border-[#232332] bg-white dark:bg-[#0e0e16] shadow-2xl shadow-black/30">
-        <div className="flex flex-col gap-4 border-b border-[#e6e8f2] dark:border-[#22222f] p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
+      <div className="overflow-hidden rounded-xl border border-[#e2e7f0] dark:border-[#102c58] bg-white dark:bg-[#0e0e16] shadow-2xl shadow-black/30">
+        <div className="flex flex-col gap-4 border-b border-[#e2e7f0] dark:border-[#22222f] p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
           <div className="flex min-w-0 items-start gap-3.5">
             <span
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white"
@@ -1370,7 +1370,7 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
               <Icon size={22} />
             </span>
             <div className="min-w-0">
-              <h2 className="truncate text-[19px] font-bold tracking-tight text-[#14142b] dark:text-white sm:text-[21px]">
+              <h2 className="truncate text-[19px] font-bold tracking-tight text-[#0a1f44] dark:text-white sm:text-[21px]">
                 {playbook.name}
               </h2>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -1396,8 +1396,8 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
               aria-pressed={!!playbook.shared}
               className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-[12px] font-semibold transition-colors ${FOCUS} ${
                 playbook.shared
-                  ? "border-[#6C47FF]/50 bg-[#6C47FF]/15 text-[#c3b5ff]"
-                  : "border-[#e6e8f2] dark:border-[#2a2a3c] text-[#3b3f5e] dark:text-[#c9c9dc] hover:bg-white/5 hover:text-[#14142b] dark:hover:text-white"
+                  ? "border-[#1776d6]/50 bg-[#1776d6]/15 text-[#c3b5ff]"
+                  : "border-[#e2e7f0] dark:border-[#22457a] text-[#24365c] dark:text-[#c9c9dc] hover:bg-white/5 hover:text-[#0a1f44] dark:hover:text-white"
               }`}
             >
               <Share2 size={13} /> {playbook.shared ? "Shared" : "Share"}
@@ -1406,7 +1406,7 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
               type="button"
               onClick={onCopy}
               aria-label="Copy plan"
-              className={`rounded-md border border-[#e6e8f2] dark:border-[#2a2a3c] p-2 text-[#3b3f5e] dark:text-[#a4a6bd] transition-colors hover:bg-white/5 hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+              className={`rounded-md border border-[#e2e7f0] dark:border-[#22457a] p-2 text-[#24365c] dark:text-[#a4a6bd] transition-colors hover:bg-white/5 hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
             >
               <Copy size={14} />
             </button>
@@ -1424,10 +1424,10 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-px border-b border-[#e6e8f2] dark:border-[#22222f] bg-[#e6e8f2] dark:bg-[#22222f] sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px border-b border-[#e2e7f0] dark:border-[#22222f] bg-[#e2e7f0] dark:bg-[#22222f] sm:grid-cols-4">
           {mainStats.map(([label, value, tone]) => (
             <div key={label} className="bg-white dark:bg-[#0e0e16] px-4 py-3.5">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#74748c]">{label}</div>
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#64748f]">{label}</div>
               <div className={`mt-0.5 text-[17px] font-bold tabular-nums ${tone}`}>{value}</div>
             </div>
           ))}
@@ -1435,16 +1435,16 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
 
         <div className="space-y-6 p-5 sm:p-6">
           {playbook.description ? (
-            <p className="max-w-3xl text-[13px] leading-relaxed text-[#3b3f5e] dark:text-[#a4a6bd]">{playbook.description}</p>
+            <p className="max-w-3xl text-[13px] leading-relaxed text-[#24365c] dark:text-[#a4a6bd]">{playbook.description}</p>
           ) : (
-            <p className="text-[12.5px] italic text-[#8a8fb5] dark:text-[#5f5f78]">No description yet. Edit the playbook to add one.</p>
+            <p className="text-[12.5px] italic text-[#9db1cf] dark:text-[#5f5f78]">No description yet. Edit the playbook to add one.</p>
           )}
 
           {(playbook.entryCriteria || playbook.exitCriteria) && (
             <div className="grid gap-4 sm:grid-cols-2">
               {playbook.entryCriteria ? (
-                <div className="rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-[#f4f5fa] dark:bg-[#11111a] p-4">
-                  <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#74748c]">
+                <div className="rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-[#f6f7f9] dark:bg-[#0a1f44] p-4">
+                  <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#64748f]">
                     <ArrowRight size={11} className="text-[#34d399]" /> Entry
                   </div>
                   <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-[#d6d6e4]">
@@ -1453,8 +1453,8 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
                 </div>
               ) : null}
               {playbook.exitCriteria ? (
-                <div className="rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-[#f4f5fa] dark:bg-[#11111a] p-4">
-                  <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#74748c]">
+                <div className="rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-[#f6f7f9] dark:bg-[#0a1f44] p-4">
+                  <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#64748f]">
                     <ArrowLeft size={11} className="text-[#fb7185]" /> Exit
                   </div>
                   <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-[#d6d6e4]">
@@ -1465,10 +1465,10 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#e6e8f2] dark:border-[#232332] bg-[#e6e8f2] dark:bg-[#232332] sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#e2e7f0] dark:border-[#102c58] bg-[#e2e7f0] dark:bg-[#102c58] sm:grid-cols-4">
             {extraStats.map(([label, value, tone]) => (
-              <div key={label} className="bg-[#f4f5fa] dark:bg-[#11111a] px-3 py-2.5">
-                <div className="text-[10px] font-medium text-[#6b7090] dark:text-[#74748c]">{label}</div>
+              <div key={label} className="bg-[#f6f7f9] dark:bg-[#0a1f44] px-3 py-2.5">
+                <div className="text-[10px] font-medium text-[#5b6b82] dark:text-[#64748f]">{label}</div>
                 <div className={`text-[12.5px] font-bold tabular-nums ${tone}`}>{value}</div>
               </div>
             ))}
@@ -1476,13 +1476,13 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
 
           {playbook.rules?.length ? (
             <div>
-              <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#74748c]">
+              <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#64748f]">
                 <ListChecks size={12} /> Rules checklist
               </div>
               <ol className="space-y-1.5">
                 {playbook.rules.map((rule, index) => (
                   <li key={index} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-[#d6d6e4]">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6C47FF]/15 text-[10px] font-bold tabular-nums text-[#b7a6ff]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1776d6]/15 text-[10px] font-bold tabular-nums text-[#8fc1f9]">
                       {index + 1}
                     </span>
                     {rule}
@@ -1494,32 +1494,32 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
 
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7090] dark:text-[#74748c]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5b6b82] dark:text-[#64748f]">
                 Linked trades ({linked.length})
               </span>
               {linked.length ? (
-                <span className="text-[10.5px] text-[#8a8fb5] dark:text-[#5f5f78]">Newest first</span>
+                <span className="text-[10.5px] text-[#9db1cf] dark:text-[#5f5f78]">Newest first</span>
               ) : null}
             </div>
             {linked.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#e6e8f2] dark:border-[#2a2a3c] px-4 py-5 text-center text-[12px] leading-relaxed text-[#6b7090] dark:text-[#74748c]">
+              <p className="rounded-lg border border-dashed border-[#e2e7f0] dark:border-[#22457a] px-4 py-5 text-center text-[12px] leading-relaxed text-[#5b6b82] dark:text-[#64748f]">
                 No trades yet. Pick this playbook when you log a trade and its numbers will appear here.
               </p>
             ) : (
-              <div className="overflow-hidden rounded-lg border border-[#e6e8f2] dark:border-[#232332]">
+              <div className="overflow-hidden rounded-lg border border-[#e2e7f0] dark:border-[#102c58]">
                 {recent.slice(0, 12).map((trade) => {
                   const pnl = Number(trade.pnl) || 0;
                   const when = tradeDate(trade);
                   return (
                     <div
                       key={trade.id}
-                      className="flex items-center gap-3 border-b border-[#e6e8f2] dark:border-[#1f1f2c] px-3 py-2 text-[12px] last:border-0"
+                      className="flex items-center gap-3 border-b border-[#e2e7f0] dark:border-[#1f1f2c] px-3 py-2 text-[12px] last:border-0"
                     >
-                      <span className="min-w-0 flex-1 truncate font-semibold text-[#14142b] dark:text-[#e8e8f4]">
+                      <span className="min-w-0 flex-1 truncate font-semibold text-[#0a1f44] dark:text-[#e8e8f4]">
                         {trade.pair || "—"}
-                        <span className="font-normal text-[#6b7090] dark:text-[#74748c]"> · {trade.direction || "—"}</span>
+                        <span className="font-normal text-[#5b6b82] dark:text-[#64748f]"> · {trade.direction || "—"}</span>
                       </span>
-                      <span className="hidden shrink-0 tabular-nums text-[#6b7090] dark:text-[#74748c] sm:block">
+                      <span className="hidden shrink-0 tabular-nums text-[#5b6b82] dark:text-[#64748f] sm:block">
                         {when ? fmtDay(when) : "—"}
                       </span>
                       <span
@@ -1533,7 +1533,7 @@ function PlaybookDetail({ playbook, linked, stats, onEdit, onShare, onDelete, on
                   );
                 })}
                 {linked.length > 12 ? (
-                  <div className="px-3 py-2 text-[11px] text-[#6b7090] dark:text-[#74748c]">+{linked.length - 12} more trades</div>
+                  <div className="px-3 py-2 text-[11px] text-[#5b6b82] dark:text-[#64748f]">+{linked.length - 12} more trades</div>
                 ) : null}
               </div>
             )}
@@ -1559,12 +1559,12 @@ function ConfirmDialog({ playbook, tradeCount, busy, onCancel, onConfirm }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-playbook-title"
-        className="w-full max-w-md rounded-xl border border-[#e6e8f2] dark:border-[#2a2a3c] bg-white dark:bg-[#12121c] p-5 shadow-2xl"
+        className="w-full max-w-md rounded-xl border border-[#e2e7f0] dark:border-[#22457a] bg-white dark:bg-[#12121c] p-5 shadow-2xl"
       >
-        <h2 id="delete-playbook-title" className="text-[15px] font-semibold text-[#14142b] dark:text-white">
+        <h2 id="delete-playbook-title" className="text-[15px] font-semibold text-[#0a1f44] dark:text-white">
           Delete &ldquo;{playbook.name}&rdquo;?
         </h2>
-        <p className="mt-2 text-[12.5px] leading-relaxed text-[#3b3f5e] dark:text-[#a4a6bd]">
+        <p className="mt-2 text-[12.5px] leading-relaxed text-[#24365c] dark:text-[#a4a6bd]">
           The plan and its rules are removed. {tradeCount} linked trade{tradeCount === 1 ? "" : "s"} stay in your
           journal, but they will no longer point at this playbook.
         </p>
@@ -1866,8 +1866,8 @@ export default function Playbooks({ currentAccount }) {
     content = <SkeletonGrid />;
   } else if (error) {
     content = (
-      <div className="rounded-xl border border-[#e6e8f2] dark:border-[#2a2a3c] bg-white dark:bg-[#0e0e16] p-8 text-center">
-        <p className="text-[13px] font-semibold text-[#14142b] dark:text-white">{error}</p>
+      <div className="rounded-xl border border-[#e2e7f0] dark:border-[#22457a] bg-white dark:bg-[#0e0e16] p-8 text-center">
+        <p className="text-[13px] font-semibold text-[#0a1f44] dark:text-white">{error}</p>
         <button type="button" onClick={load} className={`mt-4 ${PRIMARY}`}>
           Try again
         </button>
@@ -1875,10 +1875,10 @@ export default function Playbooks({ currentAccount }) {
     );
   } else if (noAccount) {
     content = (
-      <div className="rounded-xl border border-[#e6e8f2] dark:border-[#2a2a3c] bg-white dark:bg-[#0e0e16] p-8 text-center">
-        <Wallet size={28} className="mx-auto text-[#6b7090] dark:text-[#6f6f87]" />
-        <p className="mt-3 text-[15px] font-semibold text-[#14142b] dark:text-white">Connect an account first</p>
-        <p className="mx-auto mt-1 max-w-md text-[12.5px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+      <div className="rounded-xl border border-[#e2e7f0] dark:border-[#22457a] bg-white dark:bg-[#0e0e16] p-8 text-center">
+        <Wallet size={28} className="mx-auto text-[#5b6b82] dark:text-[#6f6f87]" />
+        <p className="mt-3 text-[15px] font-semibold text-[#0a1f44] dark:text-white">Connect an account first</p>
+        <p className="mx-auto mt-1 max-w-md text-[12.5px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
           Playbooks live inside an account. Add or pick one and this page will fill in.
         </p>
         <button type="button" onClick={() => navigate("/add-trade")} className={`mt-5 ${PRIMARY}`}>
@@ -1891,7 +1891,7 @@ export default function Playbooks({ currentAccount }) {
   } else if (tab === "shared") {
     content = sharedCards.length ? (
       <>
-        <p className="mb-4 max-w-2xl text-[12px] leading-relaxed text-[#6b7090] dark:text-[#8f8fa6]">
+        <p className="mb-4 max-w-2xl text-[12px] leading-relaxed text-[#5b6b82] dark:text-[#9db1cf]">
           {sharedCards.length} shared playbook{sharedCards.length === 1 ? "" : "s"}. Sharing marks a plan as
           published and lists it here. Copy plan puts the whole plan on your clipboard.
         </p>
@@ -1928,7 +1928,7 @@ export default function Playbooks({ currentAccount }) {
   } else {
     content = (
       <>
-        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11.5px] text-[#6b7090] dark:text-[#7c7c95]">
+        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11.5px] text-[#5b6b82] dark:text-[#7c7c95]">
           <span>
             {cards.length} playbook{cards.length === 1 ? "" : "s"}
           </span>
@@ -1955,7 +1955,7 @@ export default function Playbooks({ currentAccount }) {
   }
 
   return (
-    <div className="-m-1 min-h-screen bg-[#f4f5fa] text-[#14142b] dark:bg-[#0a0a10] dark:text-[#e9e9f2] sm:-m-3">
+    <div className="-m-1 min-h-screen bg-[#f6f7f9] text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#eef2f8] sm:-m-3">
       <div className="mx-auto w-full max-w-[1600px] px-3 pb-20 sm:px-6">
         <PageHeader
           rangeKey={rangeKey}
@@ -2022,7 +2022,7 @@ export default function Playbooks({ currentAccount }) {
       {toast ? (
         <div
           role="status"
-          className="pointer-events-none fixed bottom-5 left-1/2 z-[900] -translate-x-1/2 rounded-lg border border-[#e6e8f2] dark:border-[#2a2a3c] bg-white dark:bg-[#161622] px-4 py-2 text-[12px] font-medium text-[#14142b] dark:text-white shadow-xl"
+          className="pointer-events-none fixed bottom-5 left-1/2 z-[900] -translate-x-1/2 rounded-lg border border-[#e2e7f0] dark:border-[#22457a] bg-white dark:bg-[#161622] px-4 py-2 text-[12px] font-medium text-[#0a1f44] dark:text-white shadow-xl"
         >
           {toast}
         </div>

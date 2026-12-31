@@ -227,7 +227,7 @@ export default function Pricing() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#f4f5fa] p-3 text-[#14142b] dark:bg-[#0b0b19] dark:text-[#e8e9f7] sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full bg-[#f6f7f9] p-3 text-[#0a1f44] dark:bg-[#050b1a] dark:text-[#f2f6ff] sm:p-6 lg:p-8">
       <div className="mx-auto max-w-[1200px]">
         {/* Header */}
         <div className="mb-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
@@ -316,9 +316,9 @@ export default function Pricing() {
                   CARD +
                   " p-0 overflow-hidden relative " +
                   (isPopular
-                    ? "ring-2 ring-[#6C47FF] shadow-lg"
+                    ? "ring-2 ring-[#1776d6] shadow-lg"
                     : "") +
-                  (isCurrent ? " border-[#6C47FF]/50" : " border-transparent")
+                  (isCurrent ? " border-[#1776d6]/50" : " border-transparent")
                 }
               >
                 <div className={"px-4 py-4 border-b " + DIVIDER}>
@@ -332,7 +332,7 @@ export default function Pricing() {
                       </h3>
                     </div>
                     {isPopular && (
-                      <div className="rounded-md bg-[#6C47FF] px-2 py-0.5 text-xs font-semibold text-white">
+                      <div className="rounded-md bg-[#1776d6] px-2 py-0.5 text-xs font-semibold text-white">
                         Popular
                       </div>
                     )}
@@ -512,7 +512,7 @@ export default function Pricing() {
       {/* Subscribe / coming-soon dialog */}
       {dialog && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#e6e8f2] bg-white text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white">
+          <div className="w-full max-w-md rounded-2xl border border-[#e2e7f0] bg-white text-[#0a1f44] shadow-2xl dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white">
             <div className={"flex items-center justify-between border-b px-4 py-3 " + DIVIDER}>
               <h2 className={"text-[15px] font-semibold " + HEAD}>
                 {dialog.mode === "coming-soon" ? "Coming soon" : "Upgrade to Pro"}
@@ -520,7 +520,7 @@ export default function Pricing() {
               <button
                 onClick={() => setDialog(null)}
                 aria-label="Close"
-                className={"rounded-md p-1.5 " + MUTED + " hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] " + FOCUS}
+                className={"rounded-md p-1.5 " + MUTED + " hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] " + FOCUS}
               >
                 <X size={18} />
               </button>

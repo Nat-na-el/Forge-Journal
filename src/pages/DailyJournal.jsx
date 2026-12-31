@@ -109,26 +109,26 @@ const POS = "#22c493";
 const NEG = "#f2556e";
 const POS_T = "text-[#0e9f77] dark:text-[#2dd4a0]";
 const NEG_T = "text-[#d93a57] dark:text-[#ff6b86]";
-const MUTED = "text-[#6b7090] dark:text-[#8a8fb5]";
-const HEAD = "text-[#14142b] dark:text-white";
-const DIVIDER = "border-[#e6e8f2] dark:border-[#262645]";
+const MUTED = "text-[#5b6b82] dark:text-[#9db1cf]";
+const HEAD = "text-[#0a1f44] dark:text-white";
+const DIVIDER = "border-[#e2e7f0] dark:border-[#1c3a68]";
 const CARD =
-  "gap-0 rounded-[10px] bg-white dark:bg-[#15152b] border border-[#e6e8f2] dark:border-[#262645] shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:shadow-none";
+  "gap-0 rounded-[10px] bg-white dark:bg-[#0a1f44] border border-[#e2e7f0] dark:border-[#1c3a68] shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:shadow-none";
 const FIELD =
-  "w-full h-10 rounded-lg border border-[#e6e8f2] dark:border-[#262645] bg-white dark:bg-[#101024] px-3 text-sm outline-none focus:ring-2 focus:ring-[#6C47FF]";
+  "w-full h-10 rounded-lg border border-[#e2e7f0] dark:border-[#1c3a68] bg-white dark:bg-[#0a1f44] px-3 text-sm outline-none focus:ring-2 focus:ring-[#1776d6]";
 const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C47FF]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1776d6]";
 const TOOL_BTN =
-  "inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e6e8f2] bg-white px-2.5 text-[12px] font-medium text-[#475467] transition-colors hover:bg-[#f9fafb] dark:border-[#262645] dark:bg-[#15152b] dark:text-[#c9ccea] dark:hover:bg-[#1e1e3a] " +
+  "inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e2e7f0] bg-white px-2.5 text-[12px] font-medium text-[#475467] transition-colors hover:bg-[#f9fafb] dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-[#c3d2e8] dark:hover:bg-[#0d2650] " +
   FOCUS;
 const CARD_BTN =
-  "inline-flex h-7 items-center gap-1.5 rounded-md border border-[#e6e8f2] bg-white px-2 text-[11.5px] font-medium text-[#344054] transition-colors hover:bg-[#f9fafb] dark:border-[#262645] dark:bg-[#15152b] dark:text-[#e8e9f7] dark:hover:bg-[#1e1e3a] " +
+  "inline-flex h-7 items-center gap-1.5 rounded-md border border-[#e2e7f0] bg-white px-2 text-[11.5px] font-medium text-[#344054] transition-colors hover:bg-[#f9fafb] dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-[#f2f6ff] dark:hover:bg-[#0d2650] " +
   FOCUS;
 
 // Same accent palette + storage key as the Dashboard and Sidebar
 const ACCENTS = {
-  zella: { name: "Zella", hex: "#6C47FF", hex2: "#9b7bff" },
-  indigo: { name: "Indigo", hex: "#6366f1", hex2: "#a855f7" },
+  zella: { name: "Zella", hex: "#1776d6", hex2: "#4da3ff" },
+  indigo: { name: "Indigo", hex: "#2563eb", hex2: "#1e90ff" },
   emerald: { name: "Emerald", hex: "#10b981", hex2: "#06b6d4" },
   cyan: { name: "Ocean", hex: "#06b6d4", hex2: "#3b82f6" },
   amber: { name: "Amber", hex: "#f59e0b", hex2: "#ef4444" },
@@ -327,7 +327,7 @@ const ConfluenceTags = ({ tags, onChange, accent }) => {
 
   return (
     <div className="space-y-1.5">
-      <div className={`flex flex-wrap items-center gap-2 rounded-lg border p-2 min-h-[48px] bg-white dark:bg-[#101024] ${DIVIDER}`}>
+      <div className={`flex flex-wrap items-center gap-2 rounded-lg border p-2 min-h-[48px] bg-white dark:bg-[#0a1f44] ${DIVIDER}`}>
         {tags.map((tag) => (
           <span
             key={tag}
@@ -447,9 +447,9 @@ const DayNoteModal = ({ dateKey, saved, stats, accent, onSave, onClose }) => {
     ["plusMinus", 'The "Plus/Minus"'],
   ];
 
-  const headerBtn = `inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${DIVIDER} ${HEAD} ${FOCUS}`;
+  const headerBtn = `inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${DIVIDER} ${HEAD} ${FOCUS}`;
   const toolIcon = `flex h-7 w-7 items-center justify-center rounded-md ${MUTED}`;
-  const area = `w-full resize-y rounded-lg border bg-[#f7f8fc] px-3 py-2 text-[12.5px] leading-relaxed outline-none focus:ring-2 focus:ring-[#6C47FF] dark:bg-[#101024] ${DIVIDER}`;
+  const area = `w-full resize-y rounded-lg border bg-[#fbfcfd] px-3 py-2 text-[12.5px] leading-relaxed outline-none focus:ring-2 focus:ring-[#1776d6] dark:bg-[#0a1f44] ${DIVIDER}`;
 
   const renderItem = (group, key, label) => {
     const value = group === "plan" ? plan[key] : recap[key];
@@ -460,7 +460,7 @@ const DayNoteModal = ({ dateKey, saved, stats, accent, onSave, onClose }) => {
           type="button"
           onClick={() => toggleItem(key)}
           aria-expanded={open}
-          className={`flex w-full items-center gap-1.5 rounded-md py-1.5 pl-4 pr-2 text-left text-[12.5px] font-medium transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${HEAD} ${FOCUS}`}
+          className={`flex w-full items-center gap-1.5 rounded-md py-1.5 pl-4 pr-2 text-left text-[12.5px] font-medium transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${HEAD} ${FOCUS}`}
         >
           <ChevronRight size={12} className={`shrink-0 transition-transform ${MUTED} ${open ? "rotate-90" : ""}`} />
           <span className="min-w-0 flex-1 truncate">{label}</span>
@@ -496,7 +496,7 @@ const DayNoteModal = ({ dateKey, saved, stats, accent, onSave, onClose }) => {
         role="dialog"
         aria-modal="true"
         aria-label={`Day view for ${format(dateObj, "d MMMM yyyy")}`}
-        className={`relative w-full max-w-3xl overflow-hidden rounded-2xl border bg-white shadow-2xl dark:bg-[#15152b] ${DIVIDER}`}
+        className={`relative w-full max-w-3xl overflow-hidden rounded-2xl border bg-white shadow-2xl dark:bg-[#0a1f44] ${DIVIDER}`}
       >
         {/* Header */}
         <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3 sm:px-5 ${DIVIDER}`}>
@@ -512,18 +512,18 @@ const DayNoteModal = ({ dateKey, saved, stats, accent, onSave, onClose }) => {
                 <LayoutTemplate size={13} /> Templates
               </button>
               {templatesOpen ? (
-                <div className={`absolute right-0 top-full z-10 mt-1 w-56 overflow-hidden rounded-lg border bg-white shadow-xl dark:bg-[#15152b] ${DIVIDER}`}>
+                <div className={`absolute right-0 top-full z-10 mt-1 w-56 overflow-hidden rounded-lg border bg-white shadow-xl dark:bg-[#0a1f44] ${DIVIDER}`}>
                   <button
                     type="button"
                     onClick={() => applyTemplate("plan")}
-                    className={`block w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${HEAD}`}
+                    className={`block w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${HEAD}`}
                   >
                     Pre-market plan
                   </button>
                   <button
                     type="button"
                     onClick={() => applyTemplate("recap")}
-                    className={`block w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${HEAD}`}
+                    className={`block w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${HEAD}`}
                   >
                     End-of-day review
                   </button>
@@ -546,7 +546,7 @@ const DayNoteModal = ({ dateKey, saved, stats, accent, onSave, onClose }) => {
               aria-pressed={reviewed}
               aria-label={reviewed ? "Remove reviewed mark" : "Mark day as reviewed"}
               title={reviewed ? "Marked as reviewed" : "Mark day as reviewed"}
-              className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${DIVIDER} ${FOCUS}`}
+              className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${DIVIDER} ${FOCUS}`}
               style={{ color: reviewed ? accent : undefined }}
             >
               <Star size={14} fill={reviewed ? "currentColor" : "none"} />
@@ -557,19 +557,19 @@ const DayNoteModal = ({ dateKey, saved, stats, accent, onSave, onClose }) => {
                 onClick={() => setMoreOpen((open) => !open)}
                 aria-expanded={moreOpen}
                 aria-label="More options"
-                className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${DIVIDER} ${MUTED} ${FOCUS}`}
+                className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${DIVIDER} ${MUTED} ${FOCUS}`}
               >
                 <MoreHorizontal size={15} />
               </button>
               {moreOpen ? (
-                <div className={`absolute right-0 top-full z-10 mt-1 w-52 overflow-hidden rounded-lg border bg-white shadow-xl dark:bg-[#15152b] ${DIVIDER}`}>
+                <div className={`absolute right-0 top-full z-10 mt-1 w-52 overflow-hidden rounded-lg border bg-white shadow-xl dark:bg-[#0a1f44] ${DIVIDER}`}>
                   <button
                     type="button"
                     onClick={() => {
                       setReviewed((value) => !value);
                       setMoreOpen(false);
                     }}
-                    className={`block w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${HEAD}`}
+                    className={`block w-full px-3 py-2 text-left text-[12px] font-medium hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${HEAD}`}
                   >
                     {reviewed ? "Remove reviewed mark" : "Mark day as reviewed"}
                   </button>
@@ -593,7 +593,7 @@ const DayNoteModal = ({ dateKey, saved, stats, accent, onSave, onClose }) => {
               type="button"
               onClick={onClose}
               aria-label="Close day view"
-              className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${MUTED} ${FOCUS}`}
+              className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${MUTED} ${FOCUS}`}
             >
               <X size={17} />
             </button>
@@ -1159,10 +1159,10 @@ export default function DailyJournal({ currentAccount }) {
 
   // ─── Chart theming ───────────────────────────────────────────────────
   const tooltipBase = {
-    backgroundColor: isDark ? "#0b0b19" : "#ffffff",
-    titleColor: isDark ? "#ffffff" : "#14142b",
-    bodyColor: isDark ? "#c9ccea" : "#3b3f5e",
-    borderColor: isDark ? "#262645" : "#e6e8f2",
+    backgroundColor: isDark ? "#050b1a" : "#ffffff",
+    titleColor: isDark ? "#ffffff" : "#0a1f44",
+    bodyColor: isDark ? "#c3d2e8" : "#24365c",
+    borderColor: isDark ? "#1c3a68" : "#e2e7f0",
     borderWidth: 1,
     padding: 10,
     cornerRadius: 8,
@@ -1185,7 +1185,7 @@ export default function DailyJournal({ currentAccount }) {
         grid: { color: isDark ? "rgba(255,255,255,0.05)" : "#eef0f4", drawTicks: false },
         border: { display: false },
         ticks: {
-          color: isDark ? "#6b7090" : "#98a2b3",
+          color: isDark ? "#5b6b82" : "#98a2b3",
           font: { size: 10 },
           maxTicksLimit: 4,
           padding: 6,
@@ -1219,7 +1219,7 @@ export default function DailyJournal({ currentAccount }) {
           pointRadius: values.length > 12 ? 0 : 3,
           pointHoverRadius: 5,
           pointBackgroundColor: color,
-          pointBorderColor: isDark ? "#15152b" : "#fff",
+          pointBorderColor: isDark ? "#0a1f44" : "#fff",
         },
       ],
     };
@@ -1409,7 +1409,7 @@ export default function DailyJournal({ currentAccount }) {
   // ─── If no account selected ───────────────────────────────────────
   if (!currentAccount) {
     return (
-      <div className={`${isDark ? "dark bg-[#0b0b19]" : "bg-[#f4f5fa]"} min-h-screen w-full p-8 flex items-center justify-center`}>
+      <div className={`${isDark ? "dark bg-[#050b1a]" : "bg-[#f6f7f9]"} min-h-screen w-full p-8 flex items-center justify-center`}>
         <Card className={`${CARD} p-8 max-w-md text-center`}>
           <AlertCircle size={44} className="mx-auto text-amber-500 mb-4" />
           <h2 className={`text-xl font-bold mb-2 ${HEAD}`}>No account selected</h2>
@@ -1437,7 +1437,7 @@ export default function DailyJournal({ currentAccount }) {
 
   return (
     <div
-      className={`${isDark ? "dark bg-[#0b0b19] text-[#e8e9f7]" : "bg-[#f8f9fc] text-[#14142b]"} min-h-screen w-full p-3 sm:p-5 lg:p-6`}
+      className={`${isDark ? "dark bg-[#050b1a] text-[#f2f6ff]" : "bg-[#f8f9fc] text-[#0a1f44]"} min-h-screen w-full p-3 sm:p-5 lg:p-6`}
     >
       <div className="mx-auto max-w-[1600px]">
         {/* ───────── Page header + toolbar ───────── */}
@@ -1486,7 +1486,7 @@ export default function DailyJournal({ currentAccount }) {
               {filterOpen && (
                 <>
                   <div className="fixed inset-0 z-30" onClick={() => setFilterOpen(false)} />
-                  <div className={`absolute right-0 top-full z-40 mt-1 w-60 rounded-lg border bg-white p-2 shadow-xl dark:bg-[#15152b] ${DIVIDER}`}>
+                  <div className={`absolute right-0 top-full z-40 mt-1 w-60 rounded-lg border bg-white p-2 shadow-xl dark:bg-[#0a1f44] ${DIVIDER}`}>
                     <div className={`flex items-center gap-2 rounded-md border px-2 py-1.5 ${DIVIDER}`}>
                       <Search size={13} className={MUTED} />
                       <input
@@ -1507,7 +1507,7 @@ export default function DailyJournal({ currentAccount }) {
                             setFilter(key);
                             setFilterOpen(false);
                           }}
-                          className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-[12px] transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${
+                          className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-[12px] transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${
                             filter === key ? "font-semibold" : ""
                           } ${HEAD} ${FOCUS}`}
                         >
@@ -1546,8 +1546,8 @@ export default function DailyJournal({ currentAccount }) {
 
         {/* ───────── Announcement ───────── */}
         {bannerOpen && (
-          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-[#ddd6fe] bg-gradient-to-r from-[#f6f3ff] via-white to-white px-3 py-2 dark:border-[#392f66] dark:from-[#191233] dark:via-[#15152b] dark:to-[#15152b]">
-            <span className="rounded bg-[#6C47FF] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-[#ddd6fe] bg-gradient-to-r from-[#f6f3ff] via-white to-white px-3 py-2 dark:border-[#392f66] dark:from-[#191233] dark:via-[#0a1f44] dark:to-[#0a1f44]">
+            <span className="rounded bg-[#1776d6] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
               New
             </span>
             <p className={`min-w-0 flex-1 text-[12.5px] ${HEAD}`}>
@@ -1570,7 +1570,7 @@ export default function DailyJournal({ currentAccount }) {
                 } catch {}
               }}
               aria-label="Dismiss announcement"
-              className={`${MUTED} transition-colors hover:text-[#14142b] dark:hover:text-white ${FOCUS}`}
+              className={`${MUTED} transition-colors hover:text-[#0a1f44] dark:hover:text-white ${FOCUS}`}
             >
               <X size={15} />
             </button>
@@ -1602,7 +1602,7 @@ export default function DailyJournal({ currentAccount }) {
                     type="button"
                     onClick={() => setViewMonth(subMonths(viewMonth, 1))}
                     aria-label="Previous month"
-                    className={`flex h-6 w-6 items-center justify-center rounded-md ${MUTED} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                    className={`flex h-6 w-6 items-center justify-center rounded-md ${MUTED} hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
                   >
                     <ChevronLeft size={14} />
                   </button>
@@ -1611,7 +1611,7 @@ export default function DailyJournal({ currentAccount }) {
                     type="button"
                     onClick={() => setViewMonth(addMonths(viewMonth, 1))}
                     aria-label="Next month"
-                    className={`flex h-6 w-6 items-center justify-center rounded-md ${MUTED} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                    className={`flex h-6 w-6 items-center justify-center rounded-md ${MUTED} hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
                   >
                     <ChevronRight size={14} />
                   </button>
@@ -1649,7 +1649,7 @@ export default function DailyJournal({ currentAccount }) {
                           style={{
                             backgroundColor: sel
                               ? isDark
-                                ? "#101024"
+                                ? "#0a1f44"
                                 : "#ffffff"
                               : tone,
                             boxShadow: sel
@@ -1671,7 +1671,7 @@ export default function DailyJournal({ currentAccount }) {
             {/* ───────── Day feed ───────── */}
             <div className="flex min-w-0 flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className={`flex items-center gap-0.5 rounded-md border ${DIVIDER} bg-white p-0.5 dark:bg-[#15152b]`}>
+                <div className={`flex items-center gap-0.5 rounded-md border ${DIVIDER} bg-white p-0.5 dark:bg-[#0a1f44]`}>
                   {[
                     ["day", "Day"],
                     ["week", "Week"],
@@ -1683,7 +1683,7 @@ export default function DailyJournal({ currentAccount }) {
                       aria-pressed={viewMode === key}
                       className={`rounded-[4px] px-3 py-1.5 text-[12px] transition-colors ${FOCUS} ${
                         viewMode === key
-                          ? "bg-[#f2f3f7] font-medium dark:bg-[#1e1e3a] " + HEAD
+                          ? "bg-[#f2f3f7] font-medium dark:bg-[#0d2650] " + HEAD
                           : MUTED
                       }`}
                     >
@@ -1706,8 +1706,8 @@ export default function DailyJournal({ currentAccount }) {
                   </button>
                   <button
                     onClick={() => navigate("/settings")}
-                    className={`flex h-8 w-8 items-center justify-center rounded-md border text-[#6b7090] transition-colors hover:bg-[#f9fafb] hover:text-[#14142b] dark:border-[#262645] dark:text-[#8a8fb5] dark:hover:bg-[#1e1e3a] dark:hover:text-white ${
-                      isDark ? "border-[#262645]" : "border-[#e6e8f2]"
+                    className={`flex h-8 w-8 items-center justify-center rounded-md border text-[#5b6b82] transition-colors hover:bg-[#f9fafb] hover:text-[#0a1f44] dark:border-[#1c3a68] dark:text-[#9db1cf] dark:hover:bg-[#0d2650] dark:hover:text-white ${
+                      isDark ? "border-[#1c3a68]" : "border-[#e2e7f0]"
                     } ${FOCUS}`}
                     aria-label="Settings"
                   >
@@ -1719,7 +1719,7 @@ export default function DailyJournal({ currentAccount }) {
               {loading ? (
                 <div className="flex h-60 items-center justify-center">
                   <div
-                    className="h-9 w-9 animate-spin rounded-full border-2 border-[#e6e8f2] dark:border-[#262645]"
+                    className="h-9 w-9 animate-spin rounded-full border-2 border-[#e2e7f0] dark:border-[#1c3a68]"
                     style={{ borderTopColor: ac.hex }}
                     role="progressbar"
                     aria-label="Loading journal"
@@ -1747,7 +1747,7 @@ export default function DailyJournal({ currentAccount }) {
                         setFilter("all");
                         setSearch("");
                       }}
-                      className={`rounded-lg border ${DIVIDER} px-4 py-2 text-sm font-semibold ${HEAD} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                      className={`rounded-lg border ${DIVIDER} px-4 py-2 text-sm font-semibold ${HEAD} hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
                     >
                       Clear filters
                     </button>
@@ -1850,7 +1850,7 @@ export default function DailyJournal({ currentAccount }) {
                             }}
                             aria-label={`Day note for ${format(dateObj, "d MMMM")}`}
                             title={noted ? "Open day note" : "Write day note"}
-                            className={`ml-0.5 flex h-7 w-7 items-center justify-center rounded-md ${MUTED} transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                            className={`ml-0.5 flex h-7 w-7 items-center justify-center rounded-md ${MUTED} transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
                           >
                             <FileText size={14} />
                           </button>
@@ -1930,7 +1930,7 @@ export default function DailyJournal({ currentAccount }) {
                                       return (
                                         <React.Fragment key={entry.id}>
                                           <tr
-                                            className={`border-b ${DIVIDER} ${extras ? "border-b-0" : ""} transition-colors hover:bg-[#f7f8fc] dark:hover:bg-[#1b1b36]`}
+                                            className={`border-b ${DIVIDER} ${extras ? "border-b-0" : ""} transition-colors hover:bg-[#fbfcfd] dark:hover:bg-[#1b1b36]`}
                                           >
                                             <td className={`whitespace-nowrap px-4 py-2.5 tabular-nums sm:px-5 ${MUTED}`}>
                                               {timeOf(entry)}
@@ -1967,7 +1967,7 @@ export default function DailyJournal({ currentAccount }) {
                                                 <button
                                                   onClick={() => openEdit(entry)}
                                                   aria-label="Edit entry"
-                                                  className={`rounded-md p-1.5 ${MUTED} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                                                  className={`rounded-md p-1.5 ${MUTED} hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
                                                 >
                                                   <Pencil size={13} />
                                                 </button>
@@ -2116,10 +2116,10 @@ export default function DailyJournal({ currentAccount }) {
               role="dialog"
               aria-modal="true"
               aria-label={editingEntry ? "Edit entry" : "Add entry"}
-              className={`w-full max-w-2xl overflow-hidden rounded-t-2xl sm:rounded-2xl border bg-white dark:bg-[#15152b] shadow-2xl ${DIVIDER}`}
+              className={`w-full max-w-2xl overflow-hidden rounded-t-2xl sm:rounded-2xl border bg-white dark:bg-[#0a1f44] shadow-2xl ${DIVIDER}`}
             >
               <div className="max-h-[92dvh] overflow-y-auto">
-                <div className={`sticky top-0 z-10 flex items-center justify-between border-b bg-white dark:bg-[#15152b] px-5 sm:px-6 py-4 ${DIVIDER}`}>
+                <div className={`sticky top-0 z-10 flex items-center justify-between border-b bg-white dark:bg-[#0a1f44] px-5 sm:px-6 py-4 ${DIVIDER}`}>
                   <div>
                     <h2 className={`text-lg font-bold ${HEAD}`}>{editingEntry ? "Edit entry" : "Add entry"}</h2>
                     <p className={`text-xs mt-0.5 ${MUTED}`}>You can paste a chart screenshot anywhere in this window.</p>
@@ -2127,7 +2127,7 @@ export default function DailyJournal({ currentAccount }) {
                   <button
                     onClick={() => setModalOpen(false)}
                     aria-label="Close"
-                    className={`rounded-lg p-2 ${MUTED} hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                    className={`rounded-lg p-2 ${MUTED} hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
                   >
                     <X size={20} />
                   </button>
@@ -2252,8 +2252,8 @@ export default function DailyJournal({ currentAccount }) {
                   </div>
 
                   {/* Auto results */}
-                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-[#e6e8f2] dark:bg-[#262645]">
-                    <div className="bg-[#f7f8fc] dark:bg-[#101024] px-4 py-3">
+                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-[#e2e7f0] dark:bg-[#1c3a68]">
+                    <div className="bg-[#fbfcfd] dark:bg-[#0a1f44] px-4 py-3">
                       <div className={`text-[11px] font-medium ${MUTED}`}>P&L (auto)</div>
                       <div
                         className={`mt-0.5 text-lg font-bold tabular-nums ${
@@ -2263,7 +2263,7 @@ export default function DailyJournal({ currentAccount }) {
                         {form.status === "pending" ? "Pending" : form.pnl ? money(form.pnl) : "—"}
                       </div>
                     </div>
-                    <div className="bg-[#f7f8fc] dark:bg-[#101024] px-4 py-3">
+                    <div className="bg-[#fbfcfd] dark:bg-[#0a1f44] px-4 py-3">
                       <div className={`text-[11px] font-medium ${MUTED}`}>R:R (auto)</div>
                       <div className={`mt-0.5 text-lg font-bold tabular-nums ${HEAD}`}>
                         {form.status === "pending" ? "—" : form.rr || "—"}
@@ -2392,7 +2392,7 @@ export default function DailyJournal({ currentAccount }) {
                               return (
                                 <li key={rule}>
                                   <label
-                                    className={`flex cursor-pointer items-start gap-2 rounded-md px-1.5 py-1.5 text-[12px] leading-snug transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${
+                                    className={`flex cursor-pointer items-start gap-2 rounded-md px-1.5 py-1.5 text-[12px] leading-snug transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${
                                       done ? MUTED : HEAD
                                     }`}
                                   >
@@ -2488,7 +2488,7 @@ export default function DailyJournal({ currentAccount }) {
                       placeholder="What went well? What to improve? Emotional state? Market context?"
                       value={form.notes}
                       onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                      className={`w-full min-h-[96px] resize-y rounded-lg border bg-white dark:bg-[#101024] p-3 text-sm outline-none focus:ring-2 focus:ring-[#6C47FF] ${DIVIDER}`}
+                      className={`w-full min-h-[96px] resize-y rounded-lg border bg-white dark:bg-[#0a1f44] p-3 text-sm outline-none focus:ring-2 focus:ring-[#1776d6] ${DIVIDER}`}
                     />
                   </div>
 

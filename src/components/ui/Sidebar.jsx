@@ -31,16 +31,16 @@ import useIsMobile from "../../hooks/useIsMobile";
 // For a flush, full-height sidebar like Tradezella use: "left-0 top-0 h-[100dvh]"
 const DESKTOP_POS = "left-0 top-0 h-[100dvh]";
 
-const SHELL_BG = "linear-gradient(180deg, #0b0b12 0%, #08080d 100%)";
-const NAV_IDLE = "text-[#8b8ba3] hover:bg-white/[0.06] hover:text-white";
-const NAV_ACTIVE = "bg-white/[0.09] text-white";
+const SHELL_BG = "linear-gradient(180deg, #0a1f44 0%, #050b1a 100%)";
+const NAV_IDLE = "text-[#9db1cf] hover:bg-white/[0.06] hover:text-white";
+const NAV_ACTIVE = "bg-white/[0.09] text-white ring-1 ring-inset ring-[#1e90ff]/70";
 const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b6cff]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e90ff]";
 
 // Same accent list and storage key the Dashboard and Daily Journal use
 const ACCENT_HEX = {
-  zella: "#6C47FF",
-  indigo: "#6366f1",
+  zella: "#1e90ff",
+  indigo: "#2563eb",
   emerald: "#10b981",
   cyan: "#06b6d4",
   amber: "#f59e0b",
@@ -80,7 +80,7 @@ const LogoMark = ({ size = 28 }) => (
     <defs>
       <linearGradient id="forgex-mark" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#b9a2ff" />
-        <stop offset="1" stopColor="#6C47FF" />
+        <stop offset="1" stopColor="#1776d6" />
       </linearGradient>
     </defs>
     <rect width="32" height="32" rx="9" fill="url(#forgex-mark)" opacity="0.18" />
@@ -172,11 +172,11 @@ export default function Sidebar({
       }`}
     >
       <div className="border-b border-white/10 px-4 py-3">
-        <div className="text-[11px] font-medium text-[#a99fd1]">Active account</div>
+        <div className="text-[11px] font-medium text-[#a8c2e4]">Active account</div>
         <div className="mt-0.5 flex items-center justify-between gap-2">
           <span className="truncate text-sm font-semibold text-white">{currentAccount?.name || "Account"}</span>
           {currentAccount?.starting_balance && (
-            <span className="text-xs tabular-nums text-[#a99fd1]">
+            <span className="text-xs tabular-nums text-[#a8c2e4]">
               ${Number(currentAccount.starting_balance).toLocaleString()}
             </span>
           )}
@@ -185,7 +185,7 @@ export default function Sidebar({
 
       <div className="max-h-48 overflow-y-auto p-1.5">
         {accounts.length === 0 ? (
-          <div className="p-3 text-center text-xs text-[#a99fd1]">No accounts yet</div>
+          <div className="p-3 text-center text-xs text-[#a8c2e4]">No accounts yet</div>
         ) : (
           accounts.map((account) => {
             const active = currentAccount?.id === account.id;
@@ -241,7 +241,7 @@ export default function Sidebar({
       >
         {/* Background lives on its own layer so the account menu can overflow the sidebar */}
         <div
-          className={`absolute inset-0 overflow-hidden border border-[#1e1e28] shadow-2xl shadow-black/40 ${
+          className={`absolute inset-0 overflow-hidden border border-[#0d2650] shadow-2xl shadow-black/40 ${
             ""
           }`}
           style={{ background: SHELL_BG }}
@@ -250,7 +250,7 @@ export default function Sidebar({
         <div className="relative flex h-full">
           {/* ───────── Icon rail ───────── */}
           <div
-            className={`relative flex shrink-0 flex-col items-center gap-1.5 border-r border-[#1e1e28] bg-black/20 py-3 ${
+            className={`relative flex shrink-0 flex-col items-center gap-1.5 border-r border-[#0d2650] bg-black/20 py-3 ${
               open ? "w-11" : "w-full"
             } ${isMobile ? "" : "rounded-l-2xl"} ${!open && !isMobile ? "rounded-r-2xl" : ""}`}
           >
@@ -319,7 +319,7 @@ export default function Sidebar({
                 <button
                   onClick={toggleSidebar}
                   aria-label={isMobile ? "Close menu" : "Collapse sidebar"}
-                  className={`rounded-md p-1 text-[#a99fd1] transition-colors hover:bg-white/[0.08] hover:text-white ${FOCUS}`}
+                  className={`rounded-md p-1 text-[#a8c2e4] transition-colors hover:bg-white/[0.08] hover:text-white ${FOCUS}`}
                 >
                   {isMobile ? <X size={18} /> : <ChevronsLeft size={18} />}
                 </button>
@@ -355,12 +355,12 @@ export default function Sidebar({
                     {currentAccount?.name || "Account"}
                   </span>
                   {currentAccount?.starting_balance && (
-                    <span className="block text-[10px] tabular-nums text-[#a99fd1]">
+                    <span className="block text-[10px] tabular-nums text-[#a8c2e4]">
                       ${Number(currentAccount.starting_balance).toLocaleString()}
                     </span>
                   )}
                 </span>
-                <ChevronDown size={14} className="shrink-0 text-[#a99fd1]" />
+                <ChevronDown size={14} className="shrink-0 text-[#a8c2e4]" />
               </button>
             </div>
           )}

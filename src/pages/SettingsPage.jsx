@@ -44,7 +44,7 @@ const prefsKey = (uid) => `fj_prefs_${uid}`;
 
 const switchBtn = (active) =>
   `rounded-md px-4 py-1.5 text-xs font-semibold transition-colors ${FOCUS} ${
-    active ? "text-white shadow-sm" : `${MUTED} hover:text-[#14142b] dark:hover:text-white`
+    active ? "text-white shadow-sm" : `${MUTED} hover:text-[#0a1f44] dark:hover:text-white`
   }`;
 
 const NOTIFICATIONS = [
@@ -250,7 +250,7 @@ export default function SettingsPage() {
 
   return (
     <div
-      className={`${isDark ? "dark bg-[#0b0b19] text-[#e8e9f7]" : "bg-[#f4f5fa] text-[#14142b]"} min-h-screen w-full p-3 sm:p-6 lg:p-8`}
+      className={`${isDark ? "dark bg-[#050b1a] text-[#f2f6ff]" : "bg-[#f6f7f9] text-[#0a1f44]"} min-h-screen w-full p-3 sm:p-6 lg:p-8`}
     >
       <div className="mx-auto max-w-5xl">
         {/* Header */}
@@ -345,7 +345,7 @@ export default function SettingsPage() {
               <div className="space-y-5 p-4 sm:p-5">
                 <div>
                   <div className={`mb-2 text-xs font-semibold ${MUTED}`}>Theme</div>
-                  <div className="flex w-fit rounded-lg bg-[#e9eaf4] p-1 dark:bg-[#101024]" role="group" aria-label="Theme">
+                  <div className="flex w-fit rounded-lg bg-[#e9eaf4] p-1 dark:bg-[#0a1f44]" role="group" aria-label="Theme">
                     <button
                       type="button"
                       onClick={() => setTheme("light")}

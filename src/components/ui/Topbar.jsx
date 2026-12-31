@@ -27,8 +27,8 @@ import useIsMobile from "../../hooks/useIsMobile";
 // Same palette as Dashboard / Daily Journal / Sidebar
 // ────────────────────────────────────────────────
 const ACCENT_HEX = {
-  zella: "#6C47FF",
-  indigo: "#6366f1",
+  zella: "#1776d6",
+  indigo: "#2563eb",
   emerald: "#10b981",
   cyan: "#06b6d4",
   amber: "#f59e0b",
@@ -43,8 +43,8 @@ const readAccent = () => {
 };
 
 const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C47FF]";
-const ICON_BTN = `flex h-9 w-9 items-center justify-center rounded-lg text-[#6b7090] transition-colors hover:bg-[#f1f2f8] hover:text-[#14142b] dark:text-[#8a8fb5] dark:hover:bg-[#1e1e3a] dark:hover:text-white ${FOCUS}`;
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1776d6]";
+const ICON_BTN = `flex h-9 w-9 items-center justify-center rounded-lg text-[#5b6b82] transition-colors hover:bg-[#eef1f6] hover:text-[#0a1f44] dark:text-[#9db1cf] dark:hover:bg-[#0d2650] dark:hover:text-white ${FOCUS}`;
 
 const PAGE_TITLES = {
   "/": "Dashboard",
@@ -135,7 +135,7 @@ export default function Topbar({
   return (
     <>
       <header
-        className="fixed right-0 top-0 z-50 flex h-14 items-center justify-between gap-3 border-b border-[#e6e8f2] bg-white/90 px-3 backdrop-blur-md transition-[left] duration-300 dark:border-[#262645] dark:bg-[#0b0b19]/90 sm:px-6"
+        className="fixed right-0 top-0 z-50 flex h-14 items-center justify-between gap-3 border-b border-[#e2e7f0] bg-white/90 px-3 backdrop-blur-md transition-[left] duration-300 dark:border-[#1c3a68] dark:bg-[#050b1a]/90 sm:px-6"
         style={{ left }}
       >
         {/* Left – menu button (phones) + page title */}
@@ -150,7 +150,7 @@ export default function Topbar({
             </button>
           )}
           <h1
-            className={`truncate text-[15px] font-semibold tracking-tight text-[#14142b] dark:text-white sm:text-base ${
+            className={`truncate text-[15px] font-semibold tracking-tight text-[#0a1f44] dark:text-white sm:text-base ${
               hideTitle ? "hidden" : ""
             }`}
           >
@@ -161,20 +161,20 @@ export default function Topbar({
         {/* Right – account, add trade, theme, settings, profile */}
         <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Active account pill */}
-          <div className="hidden items-center gap-2 rounded-lg border border-[#e6e8f2] bg-[#f7f8fc] px-3 py-1.5 dark:border-[#262645] dark:bg-[#101024] md:flex">
+          <div className="hidden items-center gap-2 rounded-lg border border-[#e2e7f0] bg-[#fbfcfd] px-3 py-1.5 dark:border-[#1c3a68] dark:bg-[#0a1f44] md:flex">
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                currentAccount?.mt5Connected ? "bg-[#22c493]" : "bg-[#8a8fb5]"
+                currentAccount?.mt5Connected ? "bg-[#22c493]" : "bg-[#9db1cf]"
               }`}
             />
-            <span className="max-w-[140px] truncate text-[13px] font-semibold text-[#14142b] dark:text-white">
+            <span className="max-w-[140px] truncate text-[13px] font-semibold text-[#0a1f44] dark:text-white">
               {accountName}
             </span>
             {currentAccount?.mt5Connected && (
               <Plug size={12} className="text-[#22c493]" aria-label="MT5 connected" />
             )}
             {currentAccount && (
-              <span className="border-l border-[#e6e8f2] pl-2 text-xs font-medium tabular-nums text-[#6b7090] dark:border-[#262645] dark:text-[#8a8fb5]">
+              <span className="border-l border-[#e2e7f0] pl-2 text-xs font-medium tabular-nums text-[#5b6b82] dark:border-[#1c3a68] dark:text-[#9db1cf]">
                 {money(currentAccount.current_balance ?? currentAccount.starting_balance)}
               </span>
             )}
@@ -213,7 +213,7 @@ export default function Topbar({
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setMenuOpen((o) => !o)}
-              className={`flex h-9 items-center gap-1 rounded-lg pl-1 pr-1.5 transition-colors hover:bg-[#f1f2f8] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+              className={`flex h-9 items-center gap-1 rounded-lg pl-1 pr-1.5 transition-colors hover:bg-[#eef1f6] dark:hover:bg-[#0d2650] ${FOCUS}`}
               aria-haspopup="menu"
               aria-expanded={menuOpen}
               aria-label="Account menu"
@@ -226,21 +226,21 @@ export default function Topbar({
               </span>
               <ChevronDown
                 size={14}
-                className="hidden text-[#6b7090] dark:text-[#8a8fb5] sm:block"
+                className="hidden text-[#5b6b82] dark:text-[#9db1cf] sm:block"
               />
             </button>
 
             {menuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 top-11 w-60 overflow-hidden rounded-xl border border-[#e6e8f2] bg-white shadow-xl dark:border-[#262645] dark:bg-[#15152b] dark:shadow-black/50"
+                className="absolute right-0 top-11 w-60 overflow-hidden rounded-xl border border-[#e2e7f0] bg-white shadow-xl dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:shadow-black/50"
               >
-                <div className="border-b border-[#e6e8f2] px-4 py-3 dark:border-[#262645]">
-                  <div className="truncate text-sm font-semibold text-[#14142b] dark:text-white">
+                <div className="border-b border-[#e2e7f0] px-4 py-3 dark:border-[#1c3a68]">
+                  <div className="truncate text-sm font-semibold text-[#0a1f44] dark:text-white">
                     {user?.displayName || accountName}
                   </div>
                   {user?.email && (
-                    <div className="truncate text-xs text-[#6b7090] dark:text-[#8a8fb5]">
+                    <div className="truncate text-xs text-[#5b6b82] dark:text-[#9db1cf]">
                       {user.email}
                     </div>
                   )}
@@ -252,7 +252,7 @@ export default function Topbar({
                       setMenuOpen(false);
                       navigate("/settings");
                     }}
-                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] text-[#3b3f5e] transition-colors hover:bg-[#f1f2f8] dark:text-[#c9ccea] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] text-[#24365c] transition-colors hover:bg-[#eef1f6] dark:text-[#c3d2e8] dark:hover:bg-[#0d2650] ${FOCUS}`}
                   >
                     <Settings size={15} /> Settings
                   </button>
@@ -275,17 +275,17 @@ export default function Topbar({
 
       {/* Logout confirmation */}
       <Dialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
-        <DialogContent className="max-w-sm rounded-2xl border border-[#e6e8f2] bg-white p-6 text-[#14142b] shadow-2xl dark:border-[#262645] dark:bg-[#15152b] dark:text-white">
+        <DialogContent className="max-w-sm rounded-2xl border border-[#e2e7f0] bg-white p-6 text-[#0a1f44] shadow-2xl dark:border-[#1c3a68] dark:bg-[#0a1f44] dark:text-white">
           <DialogHeader>
             <DialogTitle>Log out of Forge Journal?</DialogTitle>
-            <DialogDescription className="text-[#6b7090] dark:text-[#8a8fb5]">
+            <DialogDescription className="text-[#5b6b82] dark:text-[#9db1cf]">
               You will need to sign in again to see your journal.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 pt-2 sm:space-x-0">
             <button
               onClick={() => setShowLogoutDialog(false)}
-              className={`h-9 rounded-lg border border-[#e6e8f2] px-4 text-sm font-semibold text-[#3b3f5e] transition-colors hover:bg-[#f1f2f8] dark:border-[#262645] dark:text-[#c9ccea] dark:hover:bg-[#1e1e3a] ${FOCUS}`}
+              className={`h-9 rounded-lg border border-[#e2e7f0] px-4 text-sm font-semibold text-[#24365c] transition-colors hover:bg-[#eef1f6] dark:border-[#1c3a68] dark:text-[#c3d2e8] dark:hover:bg-[#0d2650] ${FOCUS}`}
             >
               Cancel
             </button>
