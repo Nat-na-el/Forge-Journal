@@ -23,6 +23,7 @@ import {
   Check,
 } from "lucide-react";
 import useIsMobile from "../../hooks/useIsMobile";
+import { ACCENT_MIGRATION_KEY, resolveAccentKey } from "../../lib/uiTokens";
 
 // ────────────────────────────────────────────────
 // Look & feel (Tradezella-style: always dark purple, in light and dark mode)
@@ -31,9 +32,10 @@ import useIsMobile from "../../hooks/useIsMobile";
 // For a flush, full-height sidebar like Tradezella use: "left-0 top-0 h-[100dvh]"
 const DESKTOP_POS = "left-0 top-0 h-[100dvh]";
 
-const SHELL_BG = "linear-gradient(180deg, #0a1f44 0%, #050b1a 100%)";
-const NAV_IDLE = "text-[#9db1cf] hover:bg-white/[0.06] hover:text-white";
-const NAV_ACTIVE = "bg-white/[0.09] text-white ring-1 ring-inset ring-[#1e90ff]/70";
+const NAV_IDLE =
+  "text-[#5b6b82] hover:bg-[#eef1f6] hover:text-[#0a1f44] dark:text-[#9db1cf] dark:hover:bg-white/[0.06] dark:hover:text-white";
+const NAV_ACTIVE =
+  "bg-[#e8f2fe] text-[#0a1f44] ring-1 ring-inset ring-[#1e90ff] dark:bg-white/[0.09] dark:text-white dark:ring-[#1e90ff]/70";
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e90ff]";
 
@@ -48,8 +50,8 @@ const ACCENT_HEX = {
 };
 const readAccent = () => {
   try {
-    const saved = localStorage.getItem("forgexAccent");
-    return ACCENT_HEX[saved] || ACCENT_HEX.zella;
+    const key = resolveAccentKey(localStorage.getItem("forgexAccent"), localStorage.getItem(ACCENT_MIGRATION_KEY));
+    return ACCENT_HEX[key] || ACCENT_HEX.zella;
   } catch {
     return ACCENT_HEX.zella;
   }
@@ -167,16 +169,16 @@ export default function Sidebar({
       ref={popoverRef}
       role="menu"
       aria-label="Accounts"
-      className={`absolute bottom-0 z-[1100] w-64 overflow-hidden rounded-xl border border-white/10 bg-[#140a30] shadow-2xl shadow-black/50 ${
+      className={`absolute bottom-0 z-[1100] w-64 overflow-hidden rounded-xl border border-[#e2e7f0] bg-white shadow-2xl shadow-black/20 dark:border-white/10 dark:bg-[#0a1f44] dark:shadow-black/50 ${
         isMobile ? "left-12" : "left-[calc(100%+0.5rem)]"
       }`}
     >
-      <div className="border-b border-white/10 px-4 py-3">
-        <div className="text-[11px] font-medium text-[#a8c2e4]">Active account</div>
+      <div className="border-b border-[#e2e7f0] px-4 py-3 dark:border-white/10">
+        <div className="text-[11px] font-medium text-[#5b6b82] dark:text-[#a8c2e4]">Active account</div>
         <div className="mt-0.5 flex items-center justify-between gap-2">
-          <span className="truncate text-sm font-semibold text-white">{currentAccount?.name || "Account"}</span>
+          <span className="truncate text-sm font-semibold text-[#0a1f44] dark:text-white">{currentAccount?.name || "Account"}</span>
           {currentAccount?.starting_balance && (
-            <span className="text-xs tabular-nums text-[#a8c2e4]">
+            <span className="text-xs tabular-nums text-[#5b6b82] dark:text-[#a8c2e4]">
               ${Number(currentAccount.starting_balance).toLocaleString()}
             </span>
           )}
@@ -185,7 +187,7 @@ export default function Sidebar({
 
       <div className="max-h-48 overflow-y-auto p-1.5">
         {accounts.length === 0 ? (
-          <div className="p-3 text-center text-xs text-[#a8c2e4]">No accounts yet</div>
+          <div className="p-3 text-center text-xs text-[#5b6b82] dark:text-[#a8c2e4]">No accounts yet</div>
         ) : (
           accounts.map((account) => {
             const active = currentAccount?.id === account.id;
@@ -208,7 +210,7 @@ export default function Sidebar({
                   {account.mt5Connected && <Plug size={12} className="shrink-0 text-emerald-400" aria-label="MT5 connected" />}
                 </span>
                 {account.starting_balance && (
-                  <span className="text-[11px] tabular-nums text-[#8579b8]">
+                  <span className="text-[11px] tabular-nums text-[#5b6b82] dark:text-[#a8c2e4]">
                     ${Number(account.starting_balance).toLocaleString()}
                   </span>
                 )}
@@ -218,7 +220,7 @@ export default function Sidebar({
         )}
       </div>
 
-      <div className="space-y-1.5 border-t border-white/10 p-2.5" />
+      <div className="space-y-1.5 border-t border-[#e2e7f0] p-2.5 dark:border-white/10" />
     </div>
   );
 
@@ -241,16 +243,13 @@ export default function Sidebar({
       >
         {/* Background lives on its own layer so the account menu can overflow the sidebar */}
         <div
-          className={`absolute inset-0 overflow-hidden border border-[#0d2650] shadow-2xl shadow-black/40 ${
-            ""
-          }`}
-          style={{ background: SHELL_BG }}
+          className="absolute inset-0 overflow-hidden border border-[#e2e7f0] bg-[linear-gradient(180deg,#ffffff_0%,#eef1f6_100%)] shadow-2xl shadow-black/10 dark:border-[#0d2650] dark:bg-[linear-gradient(180deg,#0a1f44_0%,#050b1a_100%)] dark:shadow-black/40"
         />
 
         <div className="relative flex h-full">
           {/* ───────── Icon rail ───────── */}
           <div
-            className={`relative flex shrink-0 flex-col items-center gap-1.5 border-r border-[#0d2650] bg-black/20 py-3 ${
+            className={`relative flex shrink-0 flex-col items-center gap-1.5 border-r border-[#e2e7f0] bg-[#eef1f6]/70 dark:border-[#0d2650] dark:bg-black/20 py-3 ${
               open ? "w-11" : "w-full"
             } ${isMobile ? "" : "rounded-l-2xl"} ${!open && !isMobile ? "rounded-r-2xl" : ""}`}
           >
@@ -311,7 +310,7 @@ export default function Sidebar({
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex items-center justify-between px-3 pb-2 pt-4">
                 <span
-                  className="select-none font-serif text-[15px] uppercase text-[#cfc6f0]"
+                  className="select-none font-serif text-[15px] uppercase text-[#0a1f44] dark:text-[#cfc6f0]"
                   style={{ letterSpacing: "0.22em" }}
                 >
                   Forge Journal
@@ -319,7 +318,7 @@ export default function Sidebar({
                 <button
                   onClick={toggleSidebar}
                   aria-label={isMobile ? "Close menu" : "Collapse sidebar"}
-                  className={`rounded-md p-1 text-[#a8c2e4] transition-colors hover:bg-white/[0.08] hover:text-white ${FOCUS}`}
+                  className={`rounded-md p-1 text-[#5b6b82] transition-colors hover:bg-[#eef1f6] hover:text-[#0a1f44] dark:text-[#a8c2e4] dark:hover:bg-white/[0.08] dark:hover:text-white ${FOCUS}`}
                 >
                   {isMobile ? <X size={18} /> : <ChevronsLeft size={18} />}
                 </button>
@@ -328,8 +327,8 @@ export default function Sidebar({
               <div className="px-2.5 pb-3">
                 <button
                   onClick={goAddAccount}
-                  className={`flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-white/10 text-[13px] font-semibold text-white transition hover:brightness-125 ${FOCUS}`}
-                  style={{ backgroundColor: accent + "99" }}
+                  className={`flex h-9 w-full items-center justify-center gap-2 rounded-lg text-[13px] font-semibold text-white transition hover:brightness-110 ${FOCUS}`}
+                  style={{ backgroundColor: accent }}
                 >
                   <Plus size={15} />
                   Add Account
@@ -338,29 +337,29 @@ export default function Sidebar({
 
               <nav className="flex-1 overflow-y-auto px-2.5 pb-4" aria-label="Pages">
                 <div className="flex flex-col gap-0.5">{MAIN_NAV.map((item) => navLink(item))}</div>
-                <div className="my-3 border-t border-white/10" />
+                <div className="my-3 border-t border-[#e2e7f0] dark:border-white/10" />
                 <div className="flex flex-col gap-0.5">{MORE_NAV.map((item) => navLink(item))}</div>
               </nav>
 
               {/* Account summary */}
               <button
                 onClick={() => setIsAccountDropdownOpen((v) => !v)}
-                className={`mx-2.5 mb-3 flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.08] ${FOCUS}`}
+                className={`mx-2.5 mb-3 flex items-center gap-2.5 rounded-lg border border-[#e2e7f0] bg-white px-2.5 py-2 text-left transition-colors hover:bg-[#eef1f6] dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] ${FOCUS}`}
                 aria-label="Switch account"
                 data-account-toggle
               >
                 {accountAvatar}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-semibold text-white">
+                  <span className="block truncate text-xs font-semibold text-[#0a1f44] dark:text-white">
                     {currentAccount?.name || "Account"}
                   </span>
                   {currentAccount?.starting_balance && (
-                    <span className="block text-[10px] tabular-nums text-[#a8c2e4]">
+                    <span className="block text-[10px] tabular-nums text-[#5b6b82] dark:text-[#a8c2e4]">
                       ${Number(currentAccount.starting_balance).toLocaleString()}
                     </span>
                   )}
                 </span>
-                <ChevronDown size={14} className="shrink-0 text-[#a8c2e4]" />
+                <ChevronDown size={14} className="shrink-0 text-[#5b6b82] dark:text-[#a8c2e4]" />
               </button>
             </div>
           )}

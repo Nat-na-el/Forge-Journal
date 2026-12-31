@@ -1,6 +1,7 @@
 // src/pages/DailyJournal.jsx
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { ACCENT_MIGRATION_KEY, resolveAccentKey } from "../lib/uiTokens";
 import {
   Trash2,
   Plus,
@@ -774,7 +775,7 @@ export default function DailyJournal({ currentAccount }) {
   const [accent] = useState(() => {
     try {
       const saved = localStorage.getItem("forgexAccent");
-      return ACCENTS[saved] ? saved : "zella";
+      return resolveAccentKey(saved, localStorage.getItem(ACCENT_MIGRATION_KEY));
     } catch {
       return "zella";
     }
@@ -803,6 +804,7 @@ export default function DailyJournal({ currentAccount }) {
   useEffect(() => {
     try {
       localStorage.setItem("forgexAccent", accent);
+      localStorage.setItem(ACCENT_MIGRATION_KEY, "1");
     } catch {}
   }, [accent]);
 

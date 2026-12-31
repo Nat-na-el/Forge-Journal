@@ -21,6 +21,7 @@ import {
 } from "./dialog";
 import { auth } from "../../lib/backend";
 import useIsMobile from "../../hooks/useIsMobile";
+import { ACCENT_MIGRATION_KEY, resolveAccentKey } from "../../lib/uiTokens";
 
 // ────────────────────────────────────────────────
 // Look & feel (Tradezella-style: slim, flat, sits beside the sidebar)
@@ -36,7 +37,8 @@ const ACCENT_HEX = {
 };
 const readAccent = () => {
   try {
-    return ACCENT_HEX[localStorage.getItem("forgexAccent")] || ACCENT_HEX.zella;
+    const key = resolveAccentKey(localStorage.getItem("forgexAccent"), localStorage.getItem(ACCENT_MIGRATION_KEY));
+    return ACCENT_HEX[key] || ACCENT_HEX.zella;
   } catch {
     return ACCENT_HEX.zella;
   }
